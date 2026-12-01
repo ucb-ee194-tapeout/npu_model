@@ -447,6 +447,11 @@ an output automatically reassembled by the regeneration script.
 # All 80 source files, from the model directory.
 bash scripts/assemble_all.sh
 
+# Or every .S file in another directory. Outputs go to programs/{bin,hex}
+# unless an output directory is given, in which case they go to OUT_DIR/{bin,hex}.
+bash scripts/assemble_all.sh npu_model/configs/programs/energy/asm
+bash scripts/assemble_all.sh npu_model/configs/programs/energy/asm npu_model/configs/programs/energy
+
 # Or regenerate one changed workload.
 uv run python scripts/assemble.py \
   -p npu_model/configs/programs/asm/gemma_mlp.S \

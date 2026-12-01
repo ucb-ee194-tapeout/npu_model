@@ -12,6 +12,7 @@ Options:
 """
 
 import argparse
+import os
 import npu_model
 import struct
 
@@ -49,20 +50,20 @@ Examples:
 
     args = parser.parse_args()
 
-    # Try getting the program internally
+    # Prefer an existing file path; otherwise look the program up by class name.
+    # (Checking the path first avoids eval() choking on paths that aren't valid
+    # Python expressions, e.g. absolute paths or names containing '-'.)
     try:
-        program = eval(args.program)()
-    except NameError:
-        try:
-            # If that doesn't work, try opening it as a file and parsing it
+        if os.path.isfile(args.program):
             with open(args.program) as f:
                 program = input_to_program(f)
-
-        except (FileNotFoundError, ValueError):
-            print(f"Program '{args.program}' not found.")
-            print("available options are a .S file or:")
-            print(f"  {', '.join(npu_model.configs.programs.__all__)}")  # type: ignore
-            return
+        else:
+            program = eval(args.program)()
+    except (NameError, SyntaxError, FileNotFoundError, ValueError):
+        print(f"Program '{args.program}' not found.")
+        print("available options are a .S file or:")
+        print(f"  {', '.join(npu_model.configs.programs.__all__)}")  # type: ignore
+        return
 
     code = program.assemble()
 
