@@ -517,6 +517,14 @@ class Named():
     def format_arg(self, allow_label: bool = False):
         return f"{self.inner.format_arg(self.name)}{' or label' if self.label_support and allow_label else ''}"
     
+    def format_token(self, instruction: object) -> str:
+        """Render this operand using the same field and type as parse_token."""
+        value = int(getattr(instruction, self.repr))
+        if issubclass(self.inner, Shamt):
+            # SRAI stores fixed opcode bits above the five-bit shift operand.
+            value &= self.inner.upper_bound - 1
+        return f"{self.inner.fmt}{value}" if issubclass(self.inner, RegBase) else str(value)
+
     def parse_token(self, val: str | int, resolve: Callable[[str], int]) -> dict[str, BoundedInt]:
         """Parse a single token according to this Named parameter's inner type."""
         if self.label_support and isinstance(val, str) and self.is_label.match(val):
@@ -567,6 +575,9 @@ class Bundled(Named):
     
     def format_arg(self, allow_label: bool = False):
         return f"{self.imm.format_arg(allow_label)}({self.reg.format_arg(allow_label)})"
+
+    def format_token(self, instruction: object) -> str:
+        return f"{self.imm.format_token(instruction)}({self.reg.format_token(instruction)})"
 
     def parse_token(self, val: str | int, resolve: Callable[[str], int]) -> dict[str, BoundedInt]:
         """Parse a single token according to this Named parameter's inner type."""

@@ -1,3 +1,6 @@
+from eventtrace import Const, Identity, Lifecycle, Mutable, TracedObject, U32, U64, event, object_type
+from ..logging.types import AbortCause, Location, StallCause
+
 from ..isa import Instruction
 from ..isa_types import ScalarReg, ScalarRegL, ExponentReg, ExponentRegL, MatrixReg, MatrixRegL, Accumulator, AccumulatorL, WeightBuffer, WeightBufferL
 
@@ -78,14 +81,46 @@ def acc(val: AccumulatorL) -> Accumulator:
     """
     return Accumulator(val)
 
-class Uop():
+@object_type(name="instruction")
+class Uop(TracedObject):
     """
     A dynamic instruction instance that is executing in the simulation
     """
 
+    id: Identity[U64]
+    pc: Const[U32]
+    location: Mutable[Location]
     _next_id: int = 0
 
-    def __init__(self, insn: Instruction, pc: int = 0) -> None:
+    @property
+    def bits(self) -> Const[U32]:
+        return self.insn.to_bytecode()
+
+    # Fetch finishes at this edge; the instruction occupies S1 next cycle.
+    @event(lifecycle=Lifecycle.CREATE, location=Location.S1)
+    def fetch(self, cycle: int): ...
+
+    # Observe current S1 processing without assigning another future transition.
+    @event
+    def enter_s1(self, cycle: int): ...
+
+    @event
+    def issue(self, cycle: int, location: Location, unit: Location): ...
+
+    @event
+    def retire(self, cycle: int): ...
+
+    @event(blocks=True)
+    def blocked(self, cycle: int, cause: StallCause): ...
+
+    @event(lifecycle=Lifecycle.COMPLETE)
+    def complete(self, cycle: int): ...
+
+    @event(lifecycle=Lifecycle.ABORT)
+    def abort_trace(self, cycle: int, cause: AbortCause): ...
+
+    def __init__(self, insn: Instruction, pc: int = 0, *, trace=None) -> None:
+        self.bind_trace(trace, scope="npu.core")
         self.id = Uop._next_id
         Uop._next_id += 1
         self.insn = insn

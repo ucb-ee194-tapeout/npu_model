@@ -107,37 +107,37 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-cublas" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-cuda-runtime" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-cufft" },
 ]
 cufile = [
-    { name = "nvidia-cufile", marker = "sys_platform == 'linux'" },
+    { name = "nvidia-cufile" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-cuda-cupti" },
 ]
 curand = [
-    { name = "nvidia-curand", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-curand" },
 ]
 cusolver = [
-    { name = "nvidia-cusolver", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-cusolver" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-cusparse" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-nvjitlink" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-cuda-nvrtc" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { name = "nvidia-nvtx" },
 ]
 
 [[package]]
@@ -157,6 +157,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/96/8e/709914eb2b5749865
 wheels = [
     { url = "https://files.pythonhosted.org/packages/33/6b/e0547afaf41bf2c42e52430072fa5658766e3d65bd4b03a563d1b6336f57/distlib-0.4.0-py2.py3-none-any.whl", hash = "sha256:9659f7d87e46584a30b5780e43ac7a2143098441670ff0a49d5f9034c54a6c16", size = 469047, upload-time = "2025-07-17T16:51:58.613Z" },
 ]
+
+[[package]]
+name = "eventtrace"
+version = "1.0.0"
+source = { git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv1.0.0#01c1ae2c26a42bbbfb94503a89a33a703c688638" }
 
 [[package]]
 name = "filelock"
@@ -418,6 +423,7 @@ name = "npu-model"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "eventtrace" },
     { name = "iree-base-compiler", marker = "sys_platform == 'linux'" },
     { name = "iree-base-runtime", marker = "sys_platform == 'linux'" },
     { name = "matplotlib" },
@@ -435,6 +441,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "eventtrace", git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv1.0.0" },
     { name = "iree-base-compiler", marker = "sys_platform == 'linux'" },
     { name = "iree-base-runtime", marker = "sys_platform == 'linux'" },
     { name = "matplotlib", specifier = ">=3.8.0" },

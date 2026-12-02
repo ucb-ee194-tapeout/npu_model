@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING, TypeIs, Any, cast
+from typing import TYPE_CHECKING, TypeIs, Any, ClassVar, cast
 from abc import ABC, abstractmethod
 from npu_model.isa_types import *
 if TYPE_CHECKING:
@@ -27,10 +27,30 @@ class Instruction(ABC):
     opcode: Opcode = NotImplemented
     exu: EXU       = NotImplemented
     functional: bool = True
+    params: ClassVar[list[Named]]
 
     def __str__(self):
         values = [str(v) for v in self.__dict__.values()]
         return f"{self.mnemonic} {', '.join(values)}"
+
+    def to_asm(self) -> str:
+        """Render true assembly from the parser's ordered operand descriptors.
+
+        Source labels, aliases, comments and pseudoinstructions have already
+        been resolved or expanded. Other numeric operands retain their stored
+        values; B/J immediates are converted back to signed word offsets.
+        """
+        operands = []
+        for param in self.params:
+            if isinstance(self, (SBType, UJType)) and param.repr == "imm":
+                width = 13 if isinstance(self, SBType) else 21
+                immediate = int(self.imm) & ((1 << width) - 1)
+                if immediate & (1 << (width - 1)):
+                    immediate -= 1 << width
+                operands.append(str(immediate // 2))
+            else:
+                operands.append(param.format_token(self))
+        return self.mnemonic + (" " + ", ".join(operands) if operands else "")
 
     @abstractmethod
     def to_bytecode(self) -> int:

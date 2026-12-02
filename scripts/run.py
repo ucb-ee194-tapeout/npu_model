@@ -7,7 +7,7 @@ Usage:
 
 Options:
     -o, --output    Output trace file
-    --logger        Logger backend: kanata or perfetto
+    --output        Raw EventTrace recording (.eventtrace or .eventtrace.gz)
     --max-cycles    Maximum cycles to simulate
     --numerics      Instruction arithmetic: pytorch (default) or rtl (bit-exact)
 """
@@ -33,7 +33,7 @@ def main():
         epilog="""
 Examples:
     python scripts/run.py
-    python scripts/run.py -o my_trace.json
+    python scripts/run.py -o my_trace.eventtrace
     python scripts/run.py --max-cycles 5000
         """,
     )
@@ -51,7 +51,7 @@ Examples:
         help="Program to run",
     )
     parser.add_argument(
-        "-o", "--output", default="trace.json", help="Output trace file"
+        "-o", "--output", default="trace.eventtrace", help="Raw EventTrace output (.gz enables gzip)"
     )
     parser.add_argument(
         "--max-cycles", type=int, default=10000, help="Maximum cycles to simulate"

@@ -87,7 +87,6 @@ class VectorExecutionUnit(ExecutionUnit):
     def reset(self) -> None:
         self.cycle = 0
         self.operations: list[_VectorOperation] = []
-        self._pending_completions: list[Uop] = []
         self._complete_count = 0
         self._total_instructions = 0
         self._busy_cycles = 0
@@ -101,7 +100,6 @@ class VectorExecutionUnit(ExecutionUnit):
         for op in self.operations:
             self.arch_state.conflict_checker.release_mreg(op.owner)
         self.operations.clear()
-        self._pending_completions.clear()
         self._complete_count = 0
 
     @staticmethod
@@ -168,7 +166,7 @@ class VectorExecutionUnit(ExecutionUnit):
         self.operations.append(op)
         uop.execute_delay = latency
         self._total_instructions += 1
-        self.logger.log_stage_start(uop.id, "E", lane=self.lane_id, cycle=self.cycle)
+        uop.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
 
     def _read(self, op: _VectorOperation, bank: int, row: int, *, sample: bool) -> None:
         key = (bank, row)
@@ -226,13 +224,12 @@ class VectorExecutionUnit(ExecutionUnit):
         op.uop.execute_delay = max(0, op.write_last - age)
         if age == op.write_last:
             self.arch_state.conflict_checker.release_mreg(op.owner)
-            self._pending_completions.append(op.uop)
+            op.uop.complete(self.cycle)
             self._complete_count += 1
 
     def tick(self, uop: Uop | None) -> None:
         self.cycle += 1
         self.arch_state.conflict_checker.begin_cycle(self.cycle)
-        self.flush_completions()
         self._complete_count = 0
         self._read_cache = {}
         if uop is not None:
@@ -242,12 +239,6 @@ class VectorExecutionUnit(ExecutionUnit):
         for op in self.operations:
             self._advance(op)
         self.operations = [op for op in self.operations if self.cycle - op.issued < op.write_last]
-
-    def flush_completions(self) -> None:
-        for uop in self._pending_completions:
-            self.logger.log_stage_end(uop.id, "E", lane=self.lane_id, cycle=self.cycle)
-            self.logger.log_retire(uop.id)
-        self._pending_completions.clear()
 
     def is_busy(self) -> bool:
         return bool(self.operations)

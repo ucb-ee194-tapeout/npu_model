@@ -52,7 +52,6 @@ class LoadStoreUnit(ExecutionUnit):
         self._scalar: list[_Operation] = []
         self._vload: _Operation | None = None
         self._vstore: _Operation | None = None
-        self._pending_completions: list[Uop] = []
         self._complete_count = 0
         self._total_instructions = 0
         self._busy_cycles = 0
@@ -66,7 +65,6 @@ class LoadStoreUnit(ExecutionUnit):
         self._scalar = []
         self._vload = None
         self._vstore = None
-        self._pending_completions = []
         self.vmem_port_banks = frozenset()
 
     @property
@@ -82,7 +80,7 @@ class LoadStoreUnit(ExecutionUnit):
 
     def _finish(self, op: _Operation) -> None:
         self._complete_count += 1
-        self._pending_completions.append(op.uop)
+        op.uop.complete(self.cycle)
 
     def _accept(self, uop: Uop) -> None:
         insn = uop.insn
@@ -137,7 +135,7 @@ class LoadStoreUnit(ExecutionUnit):
             self._scalar.append(op)
         uop.execute_delay = self._get_latency(uop)
         self._total_instructions += 1
-        self.logger.log_stage_start(uop.id, "E", lane=self.lane_id, cycle=self.cycle)
+        uop.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
 
     def _vmem_accesses_at(self, cycle: int) -> list[tuple[str, int]]:
         """(mnemonic, byte address) of every LSU VMEM port request on ``cycle``.
@@ -255,7 +253,6 @@ class LoadStoreUnit(ExecutionUnit):
     def tick(self, uop: Uop | None) -> None:
         self.cycle += 1
         self.arch_state.conflict_checker.begin_cycle(self.cycle)
-        self.flush_completions()
         self._complete_count = 0
         # Validate against pre-edge busy flags, including the final row cycle.
         if uop is not None:
@@ -268,12 +265,6 @@ class LoadStoreUnit(ExecutionUnit):
         self._tick_vector(self._vload, load=True)
         self._tick_vector(self._vstore, load=False)
         self._announce_vmem_ports()
-
-    def flush_completions(self) -> None:
-        for uop in self._pending_completions:
-            self.logger.log_stage_end(uop.id, "E", lane=self.lane_id, cycle=self.cycle)
-            self.logger.log_retire(uop.id)
-        self._pending_completions = []
 
     def is_busy(self) -> bool:
         return self.has_in_flight
