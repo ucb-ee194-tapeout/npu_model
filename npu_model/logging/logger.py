@@ -1,8 +1,17 @@
+"""Recording session. Events are written by the model's decorated methods.
+
+The Logger/LoggerConfig names are retained for existing simulation callers;
+this module no longer builds Chrome Trace JSON or tracks instruction lifetimes.
+"""
+
+import os
 from dataclasses import dataclass
 from enum import Enum
 
-import json
-from typing import Any
+from eventtrace import U16, U64, Counter, TraceSource, Writer, event
+
+from ..software.instruction import Uop
+from .types import RegisterFile
 
 
 class LaneType(Enum):
@@ -11,174 +20,47 @@ class LaneType(Enum):
 
 
 class RetireType(Enum):
-    """Instruction retirement type."""
-
     RETIRE = 0
     FLUSH = 1
 
 
 @dataclass
 class LoggerConfig:
-    filename: str = "trace.json"
+    filename: str | None = "trace.eventtrace"
+
+
+class RegisterTrace(TraceSource):
+    @event
+    def write(
+        self, cycle: int, regfile: RegisterFile, index: U16, value: Counter[U64]
+    ): ...
 
 
 class Logger:
-    """
-    Perfetto (Chrome Trace Event) Logger.
-
-    - Each lane becomes a separate track (thread).
-    - Stage start/end is recorded as a complete event ("X") over time.
-    - log_cycle advances the timestamp counter.
-    """
-
-    FU_PID = 0
-    ARCH_PID = 1
+    writer = None
+    registers = None
 
     def __init__(
-        self,
-        config: LoggerConfig,
-        process_name: str = "NPU",
-        lane_names: dict[int, str] | None = None,
-    ) -> None:
+        self, config: LoggerConfig, process_name="NPU", lane_names=None, *, program=None
+    ):
         self.config = config
-        self.file = open(config.filename, "w")
-        self._closed = False
-        self.first_event = True
-        self.insn_labels: dict[int, str] = {}
-        self.active: dict[tuple[int, str, int], int] = {}
-        self.lane_names = lane_names or {}
-        self.arch_threads: dict[tuple[str, int], tuple[int, str]] = {}
-        self.ts = 1
-
-        self.file.write("[")
-        self._write_event(
-            {
-                "name": "process_name",
-                "ph": "M",
-                "pid": Logger.FU_PID,
-                "tid": 0,
-                "args": {"name": process_name},
-            }
-        )
-        for lane in sorted(self.lane_names):
-            self._write_event(
-                {
-                    "name": "thread_name",
-                    "ph": "M",
-                    "pid": Logger.FU_PID,
-                    "tid": lane,
-                    "args": {"name": self.lane_names[lane]},
-                }
-            )
-        self._write_event(
-            {
-                "name": "process_name",
-                "ph": "M",
-                "pid": Logger.ARCH_PID,
-                "tid": 0,
-                "args": {"name": "ArchState"},
-            }
-        )
-
-    def close(self) -> None:
-        """Close the trace file."""
-        if self._closed:
+        self.writer = None
+        self.manifest_path = None
+        self.registers = RegisterTrace().bind_trace(None, scope="npu.core")
+        if config.filename is None or config.filename == os.devnull:
             return
-        self.file.write("]\n")
-        self.file.close()
-        self._closed = True
-
-    def _write_event(self, event: dict[str, Any]) -> None:
-        if not self.first_event:
-            self.file.write(",\n")
-        else:
-            self.first_event = False
-        self.file.write(json.dumps(event, separators=(",", ":")))
-
-    def log_cycle(self, elapsed: int) -> None:
-        self.ts += elapsed
-
-    def log_insn(self, insn_id: int, label: str, thread_id: int = 0) -> None:
-        """Record instruction label for later display."""
-        self.insn_labels[insn_id] = f"{insn_id}: {label}"
-
-    def log_retire(
-        self, insn_id: int, retire_type: RetireType = RetireType.RETIRE
-    ) -> None:
-        pass
-
-    def log_stage_start(
-        self, insn_id: int, stage: str, lane: int = 0, cycle: int = 0
-    ) -> None:
-        """Mark the start of a stage on the given lane."""
-        key = (insn_id, stage, lane)
-        if key in self.active:
-            return
-        self.active[key] = cycle
-
-    def log_stage_end(
-        self, insn_id: int, stage: str, lane: int = 0, cycle: int = 0
-    ) -> None:
-        """Mark the end of a stage on the given lane."""
-        key = (insn_id, stage, lane)
-        if key not in self.active:
-            return
-        start_ts = self.active.pop(key)
-        dur = cycle - start_ts
-        if dur < 0:
-            dur = 0
-        label = self.insn_labels.get(insn_id, f"insn-{insn_id}")
-        self._write_event(
-            {
-                "name": label,
-                "cat": stage,
-                "ph": "X",
-                "pid": Logger.FU_PID,
-                "tid": lane,
-                "ts": start_ts,
-                "dur": dur,
-                "args": {"insn_id": insn_id, "stage": stage},
-            }
+        labels = {}
+        if program is not None:
+            labels = {str(i.to_bytecode()): i.to_asm() for i in program.instructions}
+        text = {"instruction": {"field": "bits", "values": labels}} if labels else None
+        self.writer = Writer(
+            config.filename,
+            sources=[(Uop, "npu.core"), (RegisterTrace, "npu.core")],
+            instruction_text=text,
         )
+        self.registers = RegisterTrace().bind_trace(self.writer, scope="npu.core")
+        self.manifest_path = self.writer.manifest_path
 
-    def log_dependency(
-        self, consumer_insn_id: int, producer_insn_id: int, dep_type: int = 0
-    ) -> None:
-        """Optional dependency logging (currently no-op)."""
-        return
-
-    def log_arch_value(self, regfile: str, index: int, value: int) -> None:
-        # print(f"Logging architectural state value: {regfile}[{index}] = {value}")
-        """Log architectural state value changes as counter events."""
-        key = (regfile, index)
-        if key not in self.arch_threads:
-            if regfile == "xrf":
-                tid = index
-                name = f"{regfile}[{index:02d}]"
-            elif regfile == "pc":
-                tid = 1000
-                name = "pc"
-            else:
-                tid = 2000 + index
-                name = f"{regfile}[{index:02d}]"
-            self.arch_threads[key] = (tid, name)
-            self._write_event(
-                {
-                    "name": "thread_name",
-                    "ph": "M",
-                    "pid": Logger.ARCH_PID,
-                    "tid": tid,
-                    "args": {"name": name},
-                }
-            )
-        tid, name = self.arch_threads[key]
-        self._write_event(
-            {
-                "name": name,
-                "ph": "C",
-                "pid": Logger.ARCH_PID,
-                "tid": tid,
-                "ts": self.ts,
-                "args": {"value": value},
-            }
-        )
+    def close(self):
+        if self.writer is not None:
+            self.writer.close()

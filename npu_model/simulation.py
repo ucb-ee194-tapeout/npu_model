@@ -55,7 +55,7 @@ class Simulation:
         lane_names = {LaneType.IFU.value: "IFU"}
         for idx, exu_name in enumerate(hardware_config.execution_units.keys()):
             lane_names[LaneType.EXU_BASE.value + idx] = exu_name
-        self.logger = Logger(logger_config, lane_names=lane_names)
+        self.logger = Logger(logger_config, lane_names=lane_names, program=program)
 
         isa = self.hardware_config.isa
         if self.verbose:
@@ -85,6 +85,14 @@ class Simulation:
             print("-" * 60)
 
     def run(self, max_cycles: int = 10000):
+        """Run and finalize the recording, including on an exception."""
+        try:
+            return self._run(max_cycles)
+        finally:
+            if self.logger is not None:
+                self.logger.close()
+
+    def _run(self, max_cycles: int):
         """Run simulation until completion or max_cycles."""
         if self.core is None:
             raise ValueError("Attempted to run without a core.")
@@ -144,7 +152,8 @@ class Simulation:
 
             print("\n" + "=" * 60)
             print(f"\nTrace written to: {self.logger_config.filename}")
-            print("Open with Perfetto (https://ui.perfetto.dev)")
+            print(f"Manifest: {self.logger.manifest_path}")
+            print("Convert with: eventtrace perfetto <view.json> <manifest> <trace> run.perfetto-trace")
 
     def close(self) -> None:
         if self.core is not None:

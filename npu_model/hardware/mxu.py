@@ -80,7 +80,6 @@ class _MatrixExecutionUnit(ExecutionUnit):
     def reset(self) -> None:
         self.cycle = 0
         self._ops: list[_Operation] = []
-        self._pending_completions: list[Uop] = []
         self._complete_count = 0
         self._total_instructions = 0
         self._busy_cycles = 0
@@ -94,7 +93,6 @@ class _MatrixExecutionUnit(ExecutionUnit):
         for op in self._ops:
             self.arch_state.conflict_checker.release_mreg(op.owner)
         self._ops = []
-        self._pending_completions = []
 
     def _execution_latency(self, uop: Uop) -> int:
         return MXU_OP_LATENCIES[uop.insn.mnemonic]
@@ -177,7 +175,7 @@ class _MatrixExecutionUnit(ExecutionUnit):
             self._last_compute[weight] = self.cycle
         uop.execute_delay = self._execution_latency(uop)
         self._total_instructions += 1
-        self.logger.log_stage_start(uop.id, "E", lane=self.lane_id, cycle=self.cycle)
+        uop.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
 
     def _sample(self, op: _Operation, row: int) -> None:
         state = self.arch_state
@@ -223,7 +221,6 @@ class _MatrixExecutionUnit(ExecutionUnit):
     def tick(self, uop: Uop | None) -> None:
         self.cycle += 1
         self.arch_state.conflict_checker.begin_cycle(self.cycle)
-        self.flush_completions()
         self._complete_count = 0
         if uop is not None:
             self._accept(uop)
@@ -280,16 +277,10 @@ class _MatrixExecutionUnit(ExecutionUnit):
             last = self.compute_first + 31 if op.kind == "compute" else 32
             if age == last:
                 self._complete_count += 1
-                self._pending_completions.append(op.uop)
+                op.uop.complete(self.cycle)
             else:
                 remaining.append(op)
         self._ops = remaining
-
-    def flush_completions(self) -> None:
-        for uop in self._pending_completions:
-            self.logger.log_stage_end(uop.id, "E", lane=self.lane_id, cycle=self.cycle)
-            self.logger.log_retire(uop.id)
-        self._pending_completions = []
 
     def is_busy(self) -> bool:
         return self.has_in_flight

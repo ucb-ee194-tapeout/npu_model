@@ -45,7 +45,7 @@ def run_simulation(
             ),
         )
     with tempfile.NamedTemporaryFile(
-        mode="w", suffix=".json", delete=False
+        mode="w", suffix=".eventtrace", delete=False
     ) as handle:
         trace_path = handle.name
 
@@ -69,6 +69,7 @@ def run_simulation(
     finally:
         try:
             Path(trace_path).unlink(missing_ok=True)
+            Path(trace_path + ".json").unlink(missing_ok=True)
         except (PermissionError, OSError):
             pass
 

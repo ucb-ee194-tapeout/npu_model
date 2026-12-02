@@ -104,7 +104,7 @@ scratchpad behavior, and the functional interpreter/API.
 Run a simulation with default configuration:
 
 ```bash
-uv run ./scripts/run.py --program MatmulProgram --hardware_config DefaultHardwareConfig -o matmul.json
+uv run ./scripts/run.py --program MatmulProgram --hardware_config DefaultHardwareConfig -o matmul.eventtrace
 ```
 
 `DefaultHardwareConfig` maps DRAM as the EE290 simulation target does: `64 GiB`
@@ -119,23 +119,60 @@ are offsets from `Program.dram_base = 4 GiB`.
 Specify hardware configuration and program:
 
 ```bash
-uv run scripts/run.py --hardware_config DefaultHardwareConfig -p AddiProgram -o trace.json
+uv run scripts/run.py --hardware_config DefaultHardwareConfig -p AddiProgram -o trace.eventtrace
 ```
 
 ### Command-Line Options
 
 - `--hardware_config`: Hardware configuration class (default: `DefaultHardwareConfig`)
 - `-p, --program`: Program to execute (default: `AddiProgram`)
-- `-o, --output`: Output trace file (default: `trace.json`)
+- `-o, --output`: Output trace file (default: `trace.eventtrace`)
 - `--max-cycles`: Maximum simulation cycles (default: `1000`)
 - `--numerics`: Instruction arithmetic, `pytorch` or `rtl` (bit-exact with the RTL); timing is identical (default: `pytorch`)
 
 ### Viewing Traces
 
-1. Run simulation to generate trace file
-2. Open https://ui.perfetto.dev
-3. Load the generated trace file (`.json`)
-4. Explore cycle-by-cycle execution flow
+The model writes an EventTrace trace and an automatically generated manifest
+(`run.eventtrace` and `run.eventtrace.json`). A `.gz` output suffix compresses the
+recording. `LoggerConfig(filename=None)` or `/dev/null` disables recording for
+profiling. The SDK is a local dependency at
+`../event-tracing-chipyard/tools/eventtrace/software/python`; adjust `[tool.uv.sources]`
+when arranging these checkouts differently.
+
+`Uop` represents one dynamic instruction and supplies its existing ID. It records
+fetch, S1 entry, issue, architectural retirement, completion, stalls, and abnormal
+termination through decorated object methods. The model supplies global cycles;
+recorded events use the existing EventTrace convention that effects hold from
+the next cycle. Stalls emit once on entry (or a changed cause); the waterfall
+reader marks the observation's cycle as held and closes the wait before the
+stage-changing or completing progress cycle. Stage residence time alone is not a
+stall. Architectural counter events carry an explicit model cycle.
+
+A fetch at cycle `c` draws Fetch in `c` and assigns S1 from `c+1`. S1 processing
+is observed in its actual cycle. Scalar instructions and `dma.config` execute
+and complete in S1; their `issue` event preserves the execution `unit` as metadata.
+Asynchronous commands assign their unit location for the cycle after launch and
+record completion at the actual final execution edge. Completion timing is the
+same whether recording stops immediately or execution continues. For example,
+`delay 3; addi ...` draws the ADDI in S1 during cycles 3–6, with only 3–5 held
+and its register write at 6. These changes keep the waterfall format at v1 and
+require no viewer update; regenerate older NPU recordings to correct their timing.
+
+Build EventTrace's Rust reader, then convert the recording:
+
+```bash
+ET=../event-tracing-chipyard/tools/eventtrace
+cargo build --release --manifest-path "$ET/reader/Cargo.toml"
+"$ET/reader/target/release/eventtrace" perfetto npu_model/logging/view.json run.eventtrace.json run.eventtrace run.perfetto-trace
+```
+
+Open `run.perfetto-trace` at https://ui.perfetto.dev. The same raw recording can be
+converted with `waterfall` and opened in illilouette. Instruction labels use
+`Instruction.to_asm()`, which formats the parser's ordered operand descriptors
+(register/channel prefixes and memory syntax included). The label table is keyed
+by program encodings and registered before recording; host-written unknown
+instructions retain their PC and bits. An instruction still executing at the
+recording limit remains unfinished.
 
 ### Speed of Light
 

@@ -35,6 +35,7 @@ import torch
 
 from ..isa import EXU, RType
 from ..logging.logger import Logger
+from ..logging.types import Location as TraceLocation
 from ..software.instruction import Uop
 from .arch_state import ArchState
 from .config import HardwareConfig
@@ -177,7 +178,6 @@ class DmaExecutionUnit(ExecutionUnit):
         self._vmem_read_complete = False
         self._store_queue: deque[_StoreBeat] = deque()
         self._source_meta: dict[int, _BeatMeta] = {}
-        self._pending_completions: list[Uop] = []
         self._complete_count = 0
         self._total_instructions = 0
         self._busy_cycles = 0
@@ -187,15 +187,7 @@ class DmaExecutionUnit(ExecutionUnit):
         """Drop engine state after an explicitly ignored runtime fault."""
         for slot in self._slots:
             self.arch_state.clear_flag(slot.channel)
-        pending = self._pending_completions
         self.reset()
-        self._pending_completions = pending
-
-    def flush_completions(self) -> None:
-        for uop in self._pending_completions:
-            self.logger.log_stage_end(uop.id, "E", lane=self.lane_id, cycle=self.cycle)
-            self.logger.log_retire(uop.id)
-        self._pending_completions = []
 
     def is_busy(self) -> bool:
         return bool(self._slots)
@@ -290,16 +282,15 @@ class DmaExecutionUnit(ExecutionUnit):
         state = self.arch_state
         checker = state.conflict_checker
         checker.begin_cycle(cycle)
-        self.flush_completions()
         self._complete_count = 0
 
         # dma.config writes ScalarCore's base register at issue; no slot.
         if uop is not None and uop.insn.mnemonic.startswith("dma.config"):
             assert uop.insn.exu == EXU.DMA, "Invalid arguments passed to DMA Engine"
-            self.logger.log_stage_start(uop.id, "E", lane=self.lane_id, cycle=cycle)
+            uop.issue(cycle, location=TraceLocation.S1, unit=self.trace_location)
             uop.execute_delay = 1
             uop.insn.exec(state)
-            self._pending_completions.append(uop)
+            uop.complete(cycle)
             self._total_instructions += 1
             uop = None
 
@@ -416,7 +407,7 @@ class DmaExecutionUnit(ExecutionUnit):
         for slot in retired:
             self._slots.remove(slot)
             state.clear_flag(slot.channel)
-            self._pending_completions.append(slot.uop)
+            slot.uop.complete(cycle)
             self._complete_count += 1
 
         # Enqueue this cycle's launch; it is active from the next cycle.
@@ -433,6 +424,6 @@ class DmaExecutionUnit(ExecutionUnit):
             uop.execute_delay = slot.beats
             self._slots.append(slot)
             self._total_instructions += 1
-            self.logger.log_stage_start(uop.id, "E", lane=self.lane_id, cycle=cycle)
+            uop.issue(cycle, location=self.trace_location, unit=self.trace_location)
 
         self.last_cycle = record
