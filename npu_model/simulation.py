@@ -153,7 +153,12 @@ class Simulation:
             print("\n" + "=" * 60)
             print(f"\nTrace written to: {self.logger_config.filename}")
             print(f"Manifest: {self.logger.manifest_path}")
-            print("Convert with: eventtrace perfetto <view.json> <manifest> <trace> run.perfetto-trace")
+            trace = str(self.logger_config.filename)
+            name = trace.removesuffix(".gz").removesuffix(".eventtrace")
+            print(
+                "Convert with: eventtrace perfetto npu_model/logging/view.json "
+                f"{self.logger.manifest_path} {trace} {name}.perfetto-trace"
+            )
 
     def close(self) -> None:
         if self.core is not None:

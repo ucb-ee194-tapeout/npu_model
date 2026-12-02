@@ -6,14 +6,15 @@ Usage:
     uv run scripts/run.py [options]
 
 Options:
-    -o, --output    Output trace file
-    --output        Raw EventTrace recording (.eventtrace or .eventtrace.gz)
+    -o, --output    Raw EventTrace recording (.eventtrace or .eventtrace.gz);
+                    default: <program>.eventtrace
     --max-cycles    Maximum cycles to simulate
     --numerics      Instruction arithmetic: pytorch (default) or rtl (bit-exact)
 """
 
 import argparse
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 import npu_model
@@ -51,7 +52,9 @@ Examples:
         help="Program to run",
     )
     parser.add_argument(
-        "-o", "--output", default="trace.eventtrace", help="Raw EventTrace output (.gz enables gzip)"
+        "-o",
+        "--output",
+        help="Raw EventTrace output (.gz enables gzip); default: <program>.eventtrace",
     )
     parser.add_argument(
         "--max-cycles", type=int, default=10000, help="Maximum cycles to simulate"
@@ -101,7 +104,9 @@ Examples:
         
     sim = Simulation(
         hardware_config=hardware_config,
-        logger_config=LoggerConfig(filename=args.output),
+        logger_config=LoggerConfig(
+            filename=args.output or f"{Path(args.program).stem}.eventtrace"
+        ),
         program=program,
         ignore_runtime_errors=args.ignore_runtime_errors,
     )

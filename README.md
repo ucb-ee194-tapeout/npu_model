@@ -104,7 +104,7 @@ scratchpad behavior, and the functional interpreter/API.
 Run a simulation with default configuration:
 
 ```bash
-uv run ./scripts/run.py --program MatmulProgram --hardware_config DefaultHardwareConfig -o matmul.eventtrace
+uv run ./scripts/run.py --program MatmulProgram --hardware_config DefaultHardwareConfig
 ```
 
 `DefaultHardwareConfig` maps DRAM as the EE290 simulation target does: `64 GiB`
@@ -119,23 +119,23 @@ are offsets from `Program.dram_base = 4 GiB`.
 Specify hardware configuration and program:
 
 ```bash
-uv run scripts/run.py --hardware_config DefaultHardwareConfig -p AddiProgram -o trace.eventtrace
+uv run scripts/run.py --hardware_config DefaultHardwareConfig -p AddiProgram
 ```
 
 ### Command-Line Options
 
 - `--hardware_config`: Hardware configuration class (default: `DefaultHardwareConfig`)
 - `-p, --program`: Program to execute (default: `AddiProgram`)
-- `-o, --output`: Output trace file (default: `trace.eventtrace`)
+- `-o, --output`: Output trace file (default: `<program>.eventtrace`, named after `--program`)
 - `--max-cycles`: Maximum simulation cycles (default: `1000`)
 - `--numerics`: Instruction arithmetic, `pytorch` or `rtl` (bit-exact with the RTL); timing is identical (default: `pytorch`)
 
 ### Viewing Traces
 
-The model writes an EventTrace trace and an automatically generated manifest
-(`run.eventtrace` and `run.eventtrace.json`). A `.gz` output suffix compresses the
-recording. `LoggerConfig(filename=None)` or `/dev/null` disables recording for
-profiling. EventTrace's Python producer, the `eventtrace` package, comes from git at
+The model writes an EventTrace trace and an automatically generated manifest,
+named after the program (`MatmulProgram.eventtrace` and
+`MatmulProgram.eventtrace.json`). A `.gz` output suffix compresses the recording.
+`LoggerConfig(filename=None)` or `/dev/null` disables recording for profiling. EventTrace's Python producer, the `eventtrace` package, comes from git at
 the tag `python/v1.0.0` (`[tool.uv.sources]` in `pyproject.toml`); to work on the
 producer itself, point that source at a local checkout instead.
 
@@ -165,11 +165,12 @@ the recording:
 git clone --branch reader/v1.0.0 https://github.com/ucb-oet/eventtrace
 ET=eventtrace
 cargo build --release --manifest-path "$ET/reader/Cargo.toml"
-"$ET/reader/target/release/eventtrace" perfetto npu_model/logging/view.json run.eventtrace.json run.eventtrace run.perfetto-trace
+"$ET/reader/target/release/eventtrace" perfetto npu_model/logging/view.json \
+  MatmulProgram.eventtrace.json MatmulProgram.eventtrace MatmulProgram.perfetto-trace
 ```
 
-Open `run.perfetto-trace` at https://ui.perfetto.dev. The same raw recording can be
-converted with `waterfall` and opened in illilouette. Instruction labels use
+Open `MatmulProgram.perfetto-trace` at https://ui.perfetto.dev. The same raw
+recording can be converted with `waterfall` and opened in illilouette. Instruction labels use
 `Instruction.to_asm()`, which formats the parser's ordered operand descriptors
 (register/channel prefixes and memory syntax included). The label table is keyed
 by program encodings and registered before recording; host-written unknown

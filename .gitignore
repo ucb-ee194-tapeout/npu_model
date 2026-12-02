@@ -26,3 +26,10 @@ wheels/
 !tests/rtl/scala/**/*.scala
 !npu_model/configs/memory_curves/*.json
 !calibration/**/*.json
+
+# EventTrace recordings and the views converted from them
+*.eventtrace
+*.eventtrace.gz
+*.eventtrace.zst
+*.waterfall
+*.perfetto-trace
