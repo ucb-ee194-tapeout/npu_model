@@ -135,9 +135,9 @@ uv run scripts/run.py --hardware_config DefaultHardwareConfig -p AddiProgram -o 
 The model writes an EventTrace trace and an automatically generated manifest
 (`run.eventtrace` and `run.eventtrace.json`). A `.gz` output suffix compresses the
 recording. `LoggerConfig(filename=None)` or `/dev/null` disables recording for
-profiling. The SDK is a local dependency at
-`../event-tracing-chipyard/tools/eventtrace/software/python`; adjust `[tool.uv.sources]`
-when arranging these checkouts differently.
+profiling. EventTrace's Python producer, the `eventtrace` package, comes from git at
+the tag `python/v1.0.0` (`[tool.uv.sources]` in `pyproject.toml`); to work on the
+producer itself, point that source at a local checkout instead.
 
 `Uop` represents one dynamic instruction and supplies its existing ID. It records
 fetch, S1 entry, issue, architectural retirement, completion, stalls, and abnormal
@@ -158,10 +158,12 @@ same whether recording stops immediately or execution continues. For example,
 and its register write at 6. These changes keep the waterfall format at v1 and
 require no viewer update; regenerate older NPU recordings to correct their timing.
 
-Build EventTrace's Rust reader, then convert the recording:
+Build EventTrace's Rust reader from a checkout of its matching release, then convert
+the recording:
 
 ```bash
-ET=../event-tracing-chipyard/tools/eventtrace
+git clone --branch reader/v1.0.0 https://github.com/ucb-oet/eventtrace
+ET=eventtrace
 cargo build --release --manifest-path "$ET/reader/Cargo.toml"
 "$ET/reader/target/release/eventtrace" perfetto npu_model/logging/view.json run.eventtrace.json run.eventtrace run.perfetto-trace
 ```
