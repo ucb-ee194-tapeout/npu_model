@@ -132,9 +132,11 @@ uv run scripts/run.py --hardware_config DefaultHardwareConfig -p AddiProgram
 
 ### Viewing Traces
 
-The model writes an EventTrace trace and an automatically generated manifest,
-named after the program (`MatmulProgram.eventtrace` and
-`MatmulProgram.eventtrace.json`). A `.gz` output suffix compresses the recording.
+The model writes an EventTrace trace named after the program
+(`MatmulProgram.eventtrace`) and, beside it, the model's manifest,
+`atlas.eventtrace.json`. The manifest depends only on the model's declarations,
+so every recording in a directory shares it. A `.gz` output suffix compresses
+the recording.
 `LoggerConfig(filename=None)` or `/dev/null` disables recording for profiling. EventTrace's Python producer, the `eventtrace` package, comes from git at
 the tag `python/v1.0.0` (`[tool.uv.sources]` in `pyproject.toml`); to work on the
 producer itself, point that source at a local checkout instead.
@@ -158,6 +160,14 @@ same whether recording stops immediately or execution continues. For example,
 and its register write at 6. These changes keep the waterfall format at v1 and
 require no viewer update; regenerate older NPU recordings to correct their timing.
 
+Instruction labels come from `atlas-dasm`, the Atlas disassembler in
+[penguin-perfmodel](https://github.com/ucb-ee194-tapeout/penguin-perfmodel), which
+`npu_model/logging/view.json` names. Install it onto your `PATH`:
+
+```bash
+cargo install --git https://github.com/ucb-ee194-tapeout/penguin-perfmodel atlas-isa
+```
+
 Build EventTrace's Rust reader from a checkout of its matching release, then convert
 the recording:
 
@@ -166,16 +176,12 @@ git clone --branch reader/v1.0.0 https://github.com/ucb-oet/eventtrace
 ET=eventtrace
 cargo build --release --manifest-path "$ET/reader/Cargo.toml"
 "$ET/reader/target/release/eventtrace" perfetto npu_model/logging/view.json \
-  MatmulProgram.eventtrace.json MatmulProgram.eventtrace MatmulProgram.perfetto-trace
+  atlas.eventtrace.json MatmulProgram.eventtrace MatmulProgram.perfetto-trace
 ```
 
 Open `MatmulProgram.perfetto-trace` at https://ui.perfetto.dev. The same raw
-recording can be converted with `waterfall` and opened in illilouette. Instruction labels use
-`Instruction.to_asm()`, which formats the parser's ordered operand descriptors
-(register/channel prefixes and memory syntax included). The label table is keyed
-by program encodings and registered before recording; host-written unknown
-instructions retain their PC and bits. An instruction still executing at the
-recording limit remains unfinished.
+recording can be converted with `waterfall` and opened in illilouette. An
+instruction still executing at the recording limit remains unfinished.
 
 ### Speed of Light
 

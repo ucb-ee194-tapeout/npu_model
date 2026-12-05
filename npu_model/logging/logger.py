@@ -7,6 +7,7 @@ this module no longer builds Chrome Trace JSON or tracks instruction lifetimes.
 import os
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 
 from eventtrace import U16, U64, Counter, TraceSource, Writer, event
 
@@ -29,6 +30,12 @@ class LoggerConfig:
     filename: str | None = "trace.eventtrace"
 
 
+# The model's manifest, one for every recording, written beside each trace. Its
+# content depends only on the model's declarations, so recordings in one directory
+# share it.
+MANIFEST = "atlas.eventtrace.json"
+
+
 class RegisterTrace(TraceSource):
     @event
     def write(
@@ -40,23 +47,17 @@ class Logger:
     writer = None
     registers = None
 
-    def __init__(
-        self, config: LoggerConfig, process_name="NPU", lane_names=None, *, program=None
-    ):
+    def __init__(self, config: LoggerConfig, process_name="NPU", lane_names=None):
         self.config = config
         self.writer = None
         self.manifest_path = None
         self.registers = RegisterTrace().bind_trace(None, scope="npu.core")
         if config.filename is None or config.filename == os.devnull:
             return
-        labels = {}
-        if program is not None:
-            labels = {str(i.to_bytecode()): i.to_asm() for i in program.instructions}
-        text = {"instruction": {"field": "bits", "values": labels}} if labels else None
         self.writer = Writer(
             config.filename,
             sources=[(Uop, "npu.core"), (RegisterTrace, "npu.core")],
-            instruction_text=text,
+            manifest_path=Path(config.filename).parent / MANIFEST,
         )
         self.registers = RegisterTrace().bind_trace(self.writer, scope="npu.core")
         self.manifest_path = self.writer.manifest_path

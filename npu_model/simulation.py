@@ -55,7 +55,7 @@ class Simulation:
         lane_names = {LaneType.IFU.value: "IFU"}
         for idx, exu_name in enumerate(hardware_config.execution_units.keys()):
             lane_names[LaneType.EXU_BASE.value + idx] = exu_name
-        self.logger = Logger(logger_config, lane_names=lane_names, program=program)
+        self.logger = Logger(logger_config, lane_names=lane_names)
 
         isa = self.hardware_config.isa
         if self.verbose:

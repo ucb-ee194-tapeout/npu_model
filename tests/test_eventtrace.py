@@ -9,6 +9,7 @@ import pytest
 
 from npu_model.configs.hardware.default import DefaultHardwareConfig
 from npu_model.logging import Logger, LoggerConfig
+from npu_model.logging.logger import MANIFEST
 from npu_model.simulation import Simulation
 from npu_model.util.converter import input_to_program
 
@@ -21,7 +22,7 @@ def dump(path):
     binary = os.environ.get("EVENTTRACE_BIN")
     if binary is None:
         pytest.skip("set EVENTTRACE_BIN for raw reader interoperability")
-    manifest = Path(str(path).removesuffix(".gz") + ".json")
+    manifest = Path(path).parent / MANIFEST
     return subprocess.check_output(
         [binary, "dump", str(manifest), str(path)], text=True
     ).splitlines()
@@ -141,10 +142,12 @@ def views(path, tmp_path):
     binary = os.environ.get("EVENTTRACE_BIN")
     if binary is None or shutil.which("protoc") is None:
         pytest.skip("set EVENTTRACE_BIN and install protoc for exporter checks")
+    if shutil.which("atlas-dasm") is None:
+        pytest.skip("install atlas-dasm, which view.json names, for exporter checks")
     # EVENTTRACE_BIN is <checkout>/reader/target/release/eventtrace; that checkout's
     # proto/ holds the schemas of the outputs this reader writes.
     root = Path(binary).resolve().parents[3]
-    manifest = Path(str(path).removesuffix(".gz") + ".json")
+    manifest = Path(path).parent / MANIFEST
     decoded = {}
     for command, message in [
         ("waterfall", "illilouette.Waterfall"),
