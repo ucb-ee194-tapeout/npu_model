@@ -126,17 +126,16 @@ uv run scripts/run.py --hardware_config DefaultHardwareConfig -p AddiProgram
 
 - `--hardware_config`: Hardware configuration class (default: `DefaultHardwareConfig`)
 - `-p, --program`: Program to execute (default: `AddiProgram`)
-- `-o, --output`: Output trace file (default: `<program>.eventtrace`, named after `--program`)
+- `-o, --output`: Output trace file, in a folder of its own (default: `<program>/<program>.eventtrace`, named after `--program`)
 - `--max-cycles`: Maximum simulation cycles (default: `1000`)
 - `--numerics`: Instruction arithmetic, `pytorch` or `rtl` (bit-exact with the RTL); timing is identical (default: `pytorch`)
 
 ### Viewing Traces
 
-The model writes an EventTrace trace named after the program
-(`MatmulProgram.eventtrace`) and, beside it, the model's manifest,
-`atlas.eventtrace.json`. The manifest depends only on the model's declarations,
-so every recording in a directory shares it. A `.gz` output suffix compresses
-the recording.
+The model records an EventTrace bundle, a folder named after the program
+(`MatmulProgram/`): the trace, `MatmulProgram.eventtrace`, and beside it the
+model's manifest, `atlas.eventtrace.json`. Give each recording a folder of its
+own. A `.gz` output suffix compresses the recording.
 `LoggerConfig(filename=None)` or `/dev/null` disables recording for profiling. EventTrace's Python producer, the `eventtrace` package, comes from git at
 the tag `python/v1.0.0` (`[tool.uv.sources]` in `pyproject.toml`); to work on the
 producer itself, point that source at a local checkout instead.
@@ -169,17 +168,17 @@ cargo install --git https://github.com/ucb-ee194-tapeout/penguin-perfmodel atlas
 ```
 
 Build EventTrace's Rust reader from a checkout of its matching release, then convert
-the recording:
+the recording's bundle:
 
 ```bash
 git clone --branch reader/v1.0.0 https://github.com/ucb-oet/eventtrace
 ET=eventtrace
 cargo build --release --manifest-path "$ET/reader/Cargo.toml"
 "$ET/reader/target/release/eventtrace" perfetto npu_model/logging/view.json \
-  atlas.eventtrace.json MatmulProgram.eventtrace MatmulProgram.perfetto-trace
+  MatmulProgram MatmulProgram/MatmulProgram.perfetto-trace
 ```
 
-Open `MatmulProgram.perfetto-trace` at https://ui.perfetto.dev. The same raw
+Open `MatmulProgram/MatmulProgram.perfetto-trace` at https://ui.perfetto.dev. The same raw
 recording can be converted with `waterfall` and opened in illilouette. An
 instruction still executing at the recording limit remains unfinished.
 

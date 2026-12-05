@@ -7,7 +7,6 @@ this module no longer builds Chrome Trace JSON or tracks instruction lifetimes.
 import os
 from dataclasses import dataclass
 from enum import Enum
-from pathlib import Path
 
 from eventtrace import U16, U64, Counter, TraceSource, Writer, event
 
@@ -30,10 +29,10 @@ class LoggerConfig:
     filename: str | None = "trace.eventtrace"
 
 
-# The model's manifest, one for every recording, written beside each trace. Its
-# content depends only on the model's declarations, so recordings in one directory
-# share it.
-MANIFEST = "atlas.eventtrace.json"
+# The model's name, for its manifest, atlas.eventtrace.json, which the writer puts
+# beside each trace, so that the trace's folder is the recording's bundle.
+DESIGN = "atlas"
+MANIFEST = f"{DESIGN}.eventtrace.json"
 
 
 class RegisterTrace(TraceSource):
@@ -56,8 +55,8 @@ class Logger:
             return
         self.writer = Writer(
             config.filename,
+            design=DESIGN,
             sources=[(Uop, "npu.core"), (RegisterTrace, "npu.core")],
-            manifest_path=Path(config.filename).parent / MANIFEST,
         )
         self.registers = RegisterTrace().bind_trace(self.writer, scope="npu.core")
         self.manifest_path = self.writer.manifest_path

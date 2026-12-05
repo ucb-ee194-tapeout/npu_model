@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from pathlib import Path
 import sys
 from npu_model.hardware.config import HardwareConfig
 from npu_model.logging import LoggerConfig, Logger
@@ -153,11 +154,12 @@ class Simulation:
             print("\n" + "=" * 60)
             print(f"\nTrace written to: {self.logger_config.filename}")
             print(f"Manifest: {self.logger.manifest_path}")
-            trace = str(self.logger_config.filename)
-            name = trace.removesuffix(".gz").removesuffix(".eventtrace")
+            trace = Path(self.logger_config.filename)
+            bundle = trace.parent
+            name = trace.name.removesuffix(".gz").removesuffix(".eventtrace")
             print(
                 "Convert with: eventtrace perfetto npu_model/logging/view.json "
-                f"{self.logger.manifest_path} {trace} {name}.perfetto-trace"
+                f"{bundle} {bundle / name}.perfetto-trace"
             )
 
     def close(self) -> None:
