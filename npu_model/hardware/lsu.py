@@ -80,7 +80,7 @@ class LoadStoreUnit(ExecutionUnit):
 
     def _finish(self, op: _Operation) -> None:
         self._complete_count += 1
-        op.uop.complete(self.cycle)
+        op.uop.et.complete(self.cycle)
 
     def _accept(self, uop: Uop) -> None:
         insn = uop.insn
@@ -135,7 +135,7 @@ class LoadStoreUnit(ExecutionUnit):
             self._scalar.append(op)
         uop.execute_delay = self._get_latency(uop)
         self._total_instructions += 1
-        uop.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
+        uop.et.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
 
     def _vmem_accesses_at(self, cycle: int) -> list[tuple[str, int]]:
         """(mnemonic, byte address) of every LSU VMEM port request on ``cycle``.

@@ -132,7 +132,7 @@ class Core(Module):
 
         if self.issued_uop is not None:
             # RTL inst_retire counts S1 launches, not asynchronous completions.
-            self.issued_uop.retire(self.cycle_count)
+            self.issued_uop.et.retire(self.cycle_count)
             self.total_completed += 1
         if state.redirect_requested:
             state.in_delay_slot = True
@@ -191,7 +191,7 @@ class Core(Module):
         if self.s1_uop is None:
             self.s1_uop = self.ifu.output.claim()
             if self.s1_uop is not None:
-                self.s1_uop.enter_s1(self.cycle_count)
+                self.s1_uop.et.enter_s1(self.cycle_count)
 
         # ScalarCore halt detection is combinational and precedes stall gating.
         if self.s1_uop is not None:
@@ -207,7 +207,7 @@ class Core(Module):
             if mnemonic in {"ecall", "ebreak"}:
                 state.execute_pc = self.s1_uop.pc
                 self.s1_uop.insn.exec(state)
-                self.s1_uop.complete(self.cycle_count)
+                self.s1_uop.et.complete(self.cycle_count)
                 self.s1_uop = None
                 self.delay_counter = 0
                 return None
@@ -235,7 +235,7 @@ class Core(Module):
         target: ExecutionUnit | None = None
         if insn.mnemonic.startswith("dma.wait"):
             insn.exec(state)
-            self.issued_uop.complete(self.cycle_count)
+            self.issued_uop.et.complete(self.cycle_count)
         else:
             target = self.exu_map[insn.exu]
             if insn.exu == EXU.DMA and isinstance(insn, RType) and not insn.mnemonic.startswith("dma.config"):
@@ -282,7 +282,7 @@ class Core(Module):
         if failed_uop is not None:
             affected[failed_uop.id] = failed_uop
         for uop in affected.values():
-            uop.abort_trace(self.cycle_count, AbortCause.RuntimeError)
+            uop.et.abort(self.cycle_count, AbortCause.RuntimeError)
         if hasattr(exu, "abort"):
             exu.abort()
             return
@@ -313,13 +313,13 @@ class Core(Module):
     def _record_stall(self, uop: Uop, cause: StallCause) -> None:
         stall = (uop.id, cause)
         if stall != self._trace_stall:
-            uop.blocked(self.cycle_count, cause)
+            uop.et.blocked(self.cycle_count, cause)
             self._trace_stall = stall
 
     def _recover_s1_fault(self) -> None:
         self._trace_stall = None
         if self.s1_uop is not None:
-            self.s1_uop.abort_trace(self.cycle_count, AbortCause.RuntimeError)
+            self.s1_uop.et.abort(self.cycle_count, AbortCause.RuntimeError)
         self.s1_uop = None
         self.issued_uop = None
         self._s1_stalled = False

@@ -8,7 +8,7 @@ import os
 from dataclasses import dataclass
 from enum import Enum
 
-from eventtrace import U16, U64, Counter, TraceSource, Writer, event
+from eventtrace_py import U16, U64, Counter, Events, TraceSource, Writer, event
 
 from ..software.instruction import Uop
 from .types import RegisterFile
@@ -36,10 +36,11 @@ MANIFEST = f"{DESIGN}.eventtrace.json"
 
 
 class RegisterTrace(TraceSource):
-    @event
-    def write(
-        self, cycle: int, regfile: RegisterFile, index: U16, value: Counter[U64]
-    ): ...
+    class et(Events):
+        @event
+        def write(
+            self, cycle: int, regfile: RegisterFile, index: U16, value: Counter[U64]
+        ): ...
 
 
 class Logger:

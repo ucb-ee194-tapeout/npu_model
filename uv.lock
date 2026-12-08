@@ -159,9 +159,9 @@ wheels = [
 ]
 
 [[package]]
-name = "eventtrace"
-version = "2.0.0"
-source = { git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv2.0.0#549d15bed2e5d35dfcab871a6ef7a8a4f1b409ed" }
+name = "eventtrace-py"
+version = "3.0.0"
+source = { git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv3.0.0#890073d9388e80a98e2ee788d857b89f38cf5764" }
 
 [[package]]
 name = "filelock"
@@ -423,7 +423,7 @@ name = "npu-model"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "eventtrace" },
+    { name = "eventtrace-py" },
     { name = "iree-base-compiler", marker = "sys_platform == 'linux'" },
     { name = "iree-base-runtime", marker = "sys_platform == 'linux'" },
     { name = "matplotlib" },
@@ -441,7 +441,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "eventtrace", git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv2.0.0" },
+    { name = "eventtrace-py", git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv3.0.0" },
     { name = "iree-base-compiler", marker = "sys_platform == 'linux'" },
     { name = "iree-base-runtime", marker = "sys_platform == 'linux'" },
     { name = "matplotlib", specifier = ">=3.8.0" },

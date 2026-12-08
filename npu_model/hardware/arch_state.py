@@ -185,7 +185,7 @@ class ArchState:
             return
         self.pc = value
         if self.logger:
-            self.logger.registers.write(self.cycle, RegisterFile.pc, 0, value)
+            self.logger.registers.et.write(self.cycle, RegisterFile.pc, 0, value)
 
     def write_xrf(self, rd: int, value: int) -> None:
         value &= 0xFFFFFFFF
@@ -195,14 +195,14 @@ class ArchState:
             return
         self.xrf[rd] = value
         if self.logger:
-            self.logger.registers.write(self.cycle, RegisterFile.xrf, rd, value)
+            self.logger.registers.et.write(self.cycle, RegisterFile.xrf, rd, value)
 
     def write_erf(self, rd: int, value: int) -> None:
         if self.erf[rd] == (value & 0xFF):
             return
         self.erf[rd] = value & 0xFF
         if self.logger:
-            self.logger.registers.write(self.cycle, RegisterFile.erf, rd, value & 0xFF)
+            self.logger.registers.et.write(self.cycle, RegisterFile.erf, rd, value & 0xFF)
 
     def write_csrf(self, rd: int, value: int) -> None:
         rd = self._csr_address(rd)
@@ -214,7 +214,7 @@ class ArchState:
         if rd < len(self.csrf):
             self.csrf[rd] = value
         if self.logger:
-            self.logger.registers.write(self.cycle, RegisterFile.csrf, rd, value)
+            self.logger.registers.et.write(self.cycle, RegisterFile.csrf, rd, value)
 
     def read_erf(self, rs: int) -> int:
         return self.erf[rs]

@@ -136,8 +136,8 @@ The model records an EventTrace bundle, a folder named after the program
 (`MatmulProgram/`): the trace, `MatmulProgram.eventtrace`, and beside it the
 model's manifest, `atlas.eventtrace.json`. Give each recording a folder of its
 own. A `.gz` output suffix compresses the recording.
-`LoggerConfig(filename=None)` or `/dev/null` disables recording for profiling. EventTrace's Python producer, the `eventtrace` package, comes from git at
-the tag `python/v2.0.0` (`[tool.uv.sources]` in `pyproject.toml`); to work on the
+`LoggerConfig(filename=None)` or `/dev/null` disables recording for profiling. EventTrace's Python producer, the `eventtrace-py` package, comes from git at
+the tag `python/v3.0.0` (`[tool.uv.sources]` in `pyproject.toml`); to work on the
 producer itself, point that source at a local checkout instead.
 
 `Uop` represents one dynamic instruction and supplies its existing ID. It records
@@ -171,7 +171,7 @@ Build EventTrace's Rust reader from a checkout of its matching release, then con
 the recording's bundle:
 
 ```bash
-git clone --branch reader/v2.0.0 https://github.com/ucb-oet/eventtrace
+git clone --branch reader/v3.0.0 https://github.com/ucb-oet/eventtrace
 ET=eventtrace
 cargo build --release --manifest-path "$ET/reader/Cargo.toml"
 "$ET/reader/target/release/eventtrace" perfetto npu_model/logging/view.json \

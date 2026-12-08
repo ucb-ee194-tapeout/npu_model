@@ -319,13 +319,13 @@ class ScalarExecutionUnit(ExecutionUnit):
             uop.execute_delay = 1
             self._total_instructions += 1
             # Log: start execute
-            uop.issue(self.cycle, location=TraceLocation.S1, unit=self.trace_location)
+            uop.et.issue(self.cycle, location=TraceLocation.S1, unit=self.trace_location)
 
             self._busy_cycles += uop.insn.mnemonic != "delay"
             self._complete_count = 1
             # execute the instruction and modify the arch state
             uop.insn.exec(self.arch_state)
-            uop.complete(self.cycle)
+            uop.et.complete(self.cycle)
 
     @property
     def total_instructions(self) -> int:

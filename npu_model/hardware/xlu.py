@@ -53,7 +53,7 @@ class CrossLaneExecutionUnit(ExecutionUnit):
                                           [("mrf", destination)], "XluEngine")
             self._total_instructions += 1
             uop.execute_delay = TRANSPOSE_CYCLES
-            uop.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
+            uop.et.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
         if self.in_flight is None:
             return
         self._busy_cycles += 1
@@ -76,7 +76,7 @@ class CrossLaneExecutionUnit(ExecutionUnit):
         self.in_flight.execute_delay = max(0, TRANSPOSE_CYCLES - 1 - age)
         if age == TRANSPOSE_CYCLES - 1:
             checker.release_mreg(self.owner)
-            self.in_flight.complete(self.cycle)
+            self.in_flight.et.complete(self.cycle)
             self.in_flight = None
             self._complete_count = 1
 

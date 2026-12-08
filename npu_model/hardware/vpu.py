@@ -166,7 +166,7 @@ class VectorExecutionUnit(ExecutionUnit):
         self.operations.append(op)
         uop.execute_delay = latency
         self._total_instructions += 1
-        uop.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
+        uop.et.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
 
     def _read(self, op: _VectorOperation, bank: int, row: int, *, sample: bool) -> None:
         key = (bank, row)
@@ -224,7 +224,7 @@ class VectorExecutionUnit(ExecutionUnit):
         op.uop.execute_delay = max(0, op.write_last - age)
         if age == op.write_last:
             self.arch_state.conflict_checker.release_mreg(op.owner)
-            op.uop.complete(self.cycle)
+            op.uop.et.complete(self.cycle)
             self._complete_count += 1
 
     def tick(self, uop: Uop | None) -> None:

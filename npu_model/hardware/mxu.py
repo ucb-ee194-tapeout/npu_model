@@ -175,7 +175,7 @@ class _MatrixExecutionUnit(ExecutionUnit):
             self._last_compute[weight] = self.cycle
         uop.execute_delay = self._execution_latency(uop)
         self._total_instructions += 1
-        uop.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
+        uop.et.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
 
     def _sample(self, op: _Operation, row: int) -> None:
         state = self.arch_state
@@ -277,7 +277,7 @@ class _MatrixExecutionUnit(ExecutionUnit):
             last = self.compute_first + 31 if op.kind == "compute" else 32
             if age == last:
                 self._complete_count += 1
-                op.uop.complete(self.cycle)
+                op.uop.et.complete(self.cycle)
             else:
                 remaining.append(op)
         self._ops = remaining

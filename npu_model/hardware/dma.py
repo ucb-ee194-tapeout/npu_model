@@ -287,10 +287,10 @@ class DmaExecutionUnit(ExecutionUnit):
         # dma.config writes ScalarCore's base register at issue; no slot.
         if uop is not None and uop.insn.mnemonic.startswith("dma.config"):
             assert uop.insn.exu == EXU.DMA, "Invalid arguments passed to DMA Engine"
-            uop.issue(cycle, location=TraceLocation.S1, unit=self.trace_location)
+            uop.et.issue(cycle, location=TraceLocation.S1, unit=self.trace_location)
             uop.execute_delay = 1
             uop.insn.exec(state)
-            uop.complete(cycle)
+            uop.et.complete(cycle)
             self._total_instructions += 1
             uop = None
 
@@ -407,7 +407,7 @@ class DmaExecutionUnit(ExecutionUnit):
         for slot in retired:
             self._slots.remove(slot)
             state.clear_flag(slot.channel)
-            slot.uop.complete(cycle)
+            slot.uop.et.complete(cycle)
             self._complete_count += 1
 
         # Enqueue this cycle's launch; it is active from the next cycle.
@@ -424,6 +424,6 @@ class DmaExecutionUnit(ExecutionUnit):
             uop.execute_delay = slot.beats
             self._slots.append(slot)
             self._total_instructions += 1
-            uop.issue(cycle, location=self.trace_location, unit=self.trace_location)
+            uop.et.issue(cycle, location=self.trace_location, unit=self.trace_location)
 
         self.last_cycle = record

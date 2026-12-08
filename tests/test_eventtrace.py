@@ -104,7 +104,7 @@ def test_suppressed_fault_aborts_subject(tmp_path):
     )
     sim.run(20)
     assert any(
-        "instruction.abort_trace" in line and "cause=RuntimeError" in line
+        "instruction.abort" in line and "cause=RuntimeError" in line
         for line in dump(path)
     )
     sim.close()
@@ -129,7 +129,7 @@ def test_disabled_recording_creates_no_sidecar():
     logger = Logger(LoggerConfig(os.devnull))
     assert logger.writer is None
     assert logger.manifest_path is None
-    logger.registers.write(0, object(), 0, 0)  # disabled methods do no extraction
+    logger.registers.et.write(0, object(), 0, 0)  # disabled methods do no extraction
     logger.close()
 
 
@@ -342,7 +342,7 @@ def test_engine_completion_uses_real_edge(
         state.set_flag(0)
         unit.backend = FixedLatencyBackend(latency=4)
     uop = Uop(instructions[operation](), trace=logger.writer)
-    uop.fetch(0)
+    uop.et.fetch(0)
     actual_completions = []
     for cycle in range(1, completion + (3 if continue_after else 0) + 1):
         state.cycle = cycle
@@ -396,7 +396,7 @@ def test_inflight_engine_remains_unfinished_at_recording_limit(tmp_path):
     core = Core(config, logger)
     unit = next(unit for unit in core.exus if unit.name == "XLU")
     uop = Uop(isa.VTRPOSE_XLU(vd=m(4), vs1=m(0)), trace=logger.writer)
-    uop.fetch(0)
+    uop.et.fetch(0)
     for cycle in range(1, 5):
         core.arch_state.cycle = cycle
         unit.tick(uop if cycle == 1 else None)
