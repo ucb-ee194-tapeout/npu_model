@@ -28,8 +28,8 @@ wheels/
 !calibration/**/*.json
 
 # EventTrace recordings and the views converted from them
-*.eventtrace
-*.eventtrace.gz
-*.eventtrace.zst
+*.etbf
+*.etbf.gz
+*.etbf.zst
 *.waterfall
 *.perfetto-trace

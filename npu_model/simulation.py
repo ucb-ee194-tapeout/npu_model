@@ -156,7 +156,7 @@ class Simulation:
             print(f"Manifest: {self.logger.manifest_path}")
             trace = Path(self.logger_config.filename)
             bundle = trace.parent
-            name = trace.name.removesuffix(".gz").removesuffix(".eventtrace")
+            name = trace.name.removesuffix(".gz").removesuffix(".etbf")
             print(
                 "Convert with: eventtrace perfetto npu_model/logging/view.json "
                 f"{bundle} {bundle / name}.perfetto-trace"

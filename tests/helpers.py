@@ -45,7 +45,7 @@ def run_simulation(
             ),
         )
     with tempfile.NamedTemporaryFile(
-        mode="w", suffix=".eventtrace", delete=False
+        mode="w", suffix=".etbf", delete=False
     ) as handle:
         trace_path = handle.name
 

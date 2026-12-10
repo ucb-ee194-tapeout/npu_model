@@ -160,8 +160,8 @@ wheels = [
 
 [[package]]
 name = "eventtrace-py"
-version = "3.0.0"
-source = { git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv3.0.0#890073d9388e80a98e2ee788d857b89f38cf5764" }
+version = "4.0.0"
+source = { git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv4.0.0#1b86c8d771a800a9d0753a2e8ce708e12dfb894e" }
 
 [[package]]
 name = "filelock"
@@ -441,7 +441,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "eventtrace-py", git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv3.0.0" },
+    { name = "eventtrace-py", git = "https://github.com/ucb-oet/eventtrace?subdirectory=software%2Fpython&tag=python%2Fv4.0.0" },
     { name = "iree-base-compiler", marker = "sys_platform == 'linux'" },
     { name = "iree-base-runtime", marker = "sys_platform == 'linux'" },
     { name = "matplotlib", specifier = ">=3.8.0" },

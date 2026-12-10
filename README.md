@@ -126,18 +126,18 @@ uv run scripts/run.py --hardware_config DefaultHardwareConfig -p AddiProgram
 
 - `--hardware_config`: Hardware configuration class (default: `DefaultHardwareConfig`)
 - `-p, --program`: Program to execute (default: `AddiProgram`)
-- `-o, --output`: Output trace file, in a folder of its own (default: `<program>/<program>.eventtrace`, named after `--program`)
+- `-o, --output`: Output trace file, in a folder of its own (default: `<program>/<program>.etbf`, named after `--program`)
 - `--max-cycles`: Maximum simulation cycles (default: `1000`)
 - `--numerics`: Instruction arithmetic, `pytorch` or `rtl` (bit-exact with the RTL); timing is identical (default: `pytorch`)
 
 ### Viewing Traces
 
 The model records an EventTrace bundle, a folder named after the program
-(`MatmulProgram/`): the trace, `MatmulProgram.eventtrace`, and beside it the
+(`MatmulProgram/`): the trace, `MatmulProgram.etbf`, and beside it the
 model's manifest, `atlas.eventtrace.json`. Give each recording a folder of its
 own. A `.gz` output suffix compresses the recording.
 `LoggerConfig(filename=None)` or `/dev/null` disables recording for profiling. EventTrace's Python producer, the `eventtrace-py` package, comes from git at
-the tag `python/v3.0.0` (`[tool.uv.sources]` in `pyproject.toml`); to work on the
+the tag `python/v4.0.0` (`[tool.uv.sources]` in `pyproject.toml`); to work on the
 producer itself, point that source at a local checkout instead.
 
 `Uop` represents one dynamic instruction and supplies its existing ID. It records
@@ -171,7 +171,7 @@ Build EventTrace's Rust reader from a checkout of its matching release, then con
 the recording's bundle:
 
 ```bash
-git clone --branch reader/v3.0.0 https://github.com/ucb-oet/eventtrace
+git clone --branch reader/v4.0.0 https://github.com/ucb-oet/eventtrace
 ET=eventtrace
 cargo build --release --manifest-path "$ET/reader/Cargo.toml"
 "$ET/reader/target/release/eventtrace" perfetto npu_model/logging/view.json \

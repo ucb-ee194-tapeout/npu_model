@@ -29,7 +29,7 @@ def dump(path):
 
 
 def test_instruction_identity_stalls_and_counters(tmp_path):
-    path = tmp_path / "run.eventtrace.gz"
+    path = tmp_path / "run.etbf.gz"
     sim = Simulation(
         DefaultHardwareConfig(),
         LoggerConfig(str(path)),
@@ -67,7 +67,7 @@ def test_instruction_identity_stalls_and_counters(tmp_path):
 
 
 def test_limit_leaves_instruction_unfinished(tmp_path):
-    path = tmp_path / "limit.eventtrace"
+    path = tmp_path / "limit.etbf"
     sim = Simulation(
         DefaultHardwareConfig(),
         LoggerConfig(str(path)),
@@ -94,7 +94,7 @@ def test_limit_leaves_instruction_unfinished(tmp_path):
 
 
 def test_suppressed_fault_aborts_subject(tmp_path):
-    path = tmp_path / "fault.eventtrace"
+    path = tmp_path / "fault.etbf"
     sim = Simulation(
         DefaultHardwareConfig(),
         LoggerConfig(str(path)),
@@ -111,7 +111,7 @@ def test_suppressed_fault_aborts_subject(tmp_path):
 
 
 def test_exception_finalizes_last_cycle(tmp_path):
-    path = tmp_path / "exception.eventtrace"
+    path = tmp_path / "exception.etbf"
     sim = Simulation(
         DefaultHardwareConfig(),
         LoggerConfig(str(path)),
@@ -230,7 +230,7 @@ def views(path, tmp_path):
 
 
 def test_scalar_views_match_the_execution_edge(tmp_path):
-    path = tmp_path / "scalar.eventtrace"
+    path = tmp_path / "scalar.etbf"
     sim = Simulation(
         DefaultHardwareConfig(),
         LoggerConfig(str(path)),
@@ -265,7 +265,7 @@ def test_scalar_views_match_the_execution_edge(tmp_path):
 
 
 def test_delay_shading_marks_waiting_cycles_not_the_release_cycle(tmp_path):
-    path = tmp_path / "delay.eventtrace"
+    path = tmp_path / "delay.etbf"
     sim = Simulation(
         DefaultHardwareConfig(),
         LoggerConfig(str(path)),
@@ -312,7 +312,7 @@ def test_engine_completion_uses_real_edge(
     from npu_model.software import m, w, x
     from npu_model.software.instruction import Uop
 
-    path = tmp_path / "engine.eventtrace"
+    path = tmp_path / "engine.etbf"
     config = DefaultHardwareConfig()
     config.arch_state_config = replace(
         config.arch_state_config,
@@ -387,7 +387,7 @@ def test_inflight_engine_remains_unfinished_at_recording_limit(tmp_path):
     from npu_model.software import m
     from npu_model.software.instruction import Uop
 
-    path = tmp_path / "inflight.eventtrace"
+    path = tmp_path / "inflight.etbf"
     config = DefaultHardwareConfig()
     config.arch_state_config = replace(
         config.arch_state_config, dram_size=4096, numerics="rtl"

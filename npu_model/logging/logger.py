@@ -26,7 +26,7 @@ class RetireType(Enum):
 
 @dataclass
 class LoggerConfig:
-    filename: str | None = "trace.eventtrace"
+    filename: str | None = "trace.etbf"
 
 
 # The model's name, for its manifest, atlas.eventtrace.json, which the writer puts

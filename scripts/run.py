@@ -6,9 +6,9 @@ Usage:
     uv run scripts/run.py [options]
 
 Options:
-    -o, --output    Raw EventTrace recording (.eventtrace or .eventtrace.gz), in a
+    -o, --output    Raw EventTrace recording (.etbf or .etbf.gz), in a
                     folder of its own, the recording's bundle, where the model's
-                    manifest goes beside it; default: <program>/<program>.eventtrace
+                    manifest goes beside it; default: <program>/<program>.etbf
     --max-cycles    Maximum cycles to simulate
     --numerics      Instruction arithmetic: pytorch (default) or rtl (bit-exact)
 """
@@ -35,7 +35,7 @@ def main():
         epilog="""
 Examples:
     python scripts/run.py
-    python scripts/run.py -o my_trace.eventtrace
+    python scripts/run.py -o my_trace.etbf
     python scripts/run.py --max-cycles 5000
         """,
     )
@@ -56,7 +56,7 @@ Examples:
         "-o",
         "--output",
         help="Raw EventTrace output (.gz enables gzip), in a folder of its own, its "
-        "bundle; default: <program>/<program>.eventtrace",
+        "bundle; default: <program>/<program>.etbf",
     )
     parser.add_argument(
         "--max-cycles", type=int, default=10000, help="Maximum cycles to simulate"
@@ -108,7 +108,7 @@ Examples:
         hardware_config=hardware_config,
         logger_config=LoggerConfig(
             filename=args.output
-            or f"{Path(args.program).stem}/{Path(args.program).stem}.eventtrace"
+            or f"{Path(args.program).stem}/{Path(args.program).stem}.etbf"
         ),
         program=program,
         ignore_runtime_errors=args.ignore_runtime_errors,
