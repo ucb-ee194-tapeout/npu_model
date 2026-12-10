@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from pathlib import Path
 import sys
 from npu_model.hardware.config import HardwareConfig
 from npu_model.logging import LoggerConfig, Logger
@@ -85,6 +86,14 @@ class Simulation:
             print("-" * 60)
 
     def run(self, max_cycles: int = 10000):
+        """Run and finalize the recording, including on an exception."""
+        try:
+            return self._run(max_cycles)
+        finally:
+            if self.logger is not None:
+                self.logger.close()
+
+    def _run(self, max_cycles: int):
         """Run simulation until completion or max_cycles."""
         if self.core is None:
             raise ValueError("Attempted to run without a core.")
@@ -144,7 +153,14 @@ class Simulation:
 
             print("\n" + "=" * 60)
             print(f"\nTrace written to: {self.logger_config.filename}")
-            print("Open with Perfetto (https://ui.perfetto.dev)")
+            print(f"Manifest: {self.logger.manifest_path}")
+            trace = Path(self.logger_config.filename)
+            bundle = trace.parent
+            name = trace.name.removesuffix(".gz").removesuffix(".etbf")
+            print(
+                "Convert with: eventtrace perfetto npu_model/logging/view.json "
+                f"{bundle} {bundle / name}.perfetto-trace"
+            )
 
     def close(self) -> None:
         if self.core is not None:

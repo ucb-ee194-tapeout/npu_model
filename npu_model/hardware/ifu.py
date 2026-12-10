@@ -6,6 +6,8 @@ from .stage_data import StageData
 from ..software.program import Program
 from ..software.instruction import Instruction, Uop
 from ..logging.logger import Logger, LaneType
+from eventtrace_py import Writer
+from ..logging.types import AbortCause
 from ..hardware.arch_state import ArchState
 
 
@@ -207,17 +209,14 @@ class InstructionFetch(Module):
             response_ready=host_response_ready,
         )
         if self.arch_state.halted:
+            abandoned = self.output.peek()
+            if abandoned is not None:
+                abandoned.et.abort(self.cycle, AbortCause.Halt)
             self.output.reset()
             self._stalled = False
             return bus
 
         if stalled or self.output.should_stall():
-            if not self._stalled:
-                uop = self.output.peek()
-                if uop is not None:
-                    self.logger.log_stage_end(
-                        uop.id, "F", lane=LaneType.IFU.value, cycle=self.cycle
-                    )
             self._stalled = True
             return bus
 
@@ -228,11 +227,10 @@ class InstructionFetch(Module):
         if fetched_instruction is None:
             self.output.prepare(None)
         else:
-            uop = Uop(fetched_instruction, pc=pc)
-            self.logger.log_insn(uop.id, str(uop.insn))
-            self.logger.log_stage_start(
-                uop.id, "F", lane=LaneType.IFU.value, cycle=self.cycle
-            )
+            writer = getattr(self.logger, "writer", None)
+            uop = Uop(fetched_instruction, pc=pc,
+                      trace=writer if isinstance(writer, Writer) else None)
+            uop.et.fetch(self.cycle)
             self.output.prepare(uop)
 
         self.arch_state.set_pc(self.arch_state.npc)

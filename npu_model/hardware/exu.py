@@ -1,3 +1,4 @@
+from ..logging.types import Location as TraceLocation
 from abc import abstractmethod
 from typing import Iterable
 import copy
@@ -199,6 +200,15 @@ class ExecutionUnit(Module):
         self.logger = logger
         self.arch_state = arch_state
         self.lane_id = lane_id
+        self.trace_location = {
+            "ScalarExecutionUnit": TraceLocation.Scalar0,
+            "MatrixExecutionUnitSystolic": TraceLocation.Matrix0,
+            "MatrixExecutionUnitInner": TraceLocation.Matrix1,
+            "VectorExecutionUnit": TraceLocation.Vector0,
+            "CrossLaneExecutionUnit": TraceLocation.XLU,
+            "DmaExecutionUnit": TraceLocation.DMA0,
+            "LoadStoreUnit": TraceLocation.LSU,
+        }[type(self).__name__]
         self.config = config
         self.cycle: int = 0
 
@@ -217,9 +227,8 @@ class ExecutionUnit(Module):
         """Execute one cycle; ``uop`` is the command S1 launched to this unit, if any."""
         pass
 
-    @abstractmethod
     def flush_completions(self) -> None:
-        """Flush any pending completions (call at end of simulation)."""
+        """Compatibility hook: completions are already recorded at their actual edge."""
         pass
 
     @property
@@ -294,25 +303,12 @@ class ScalarExecutionUnit(ExecutionUnit):
     def reset(self) -> None:
         self.cycle = 0
         self._complete_count = 0
-        # variables
-        self._pending_completion_uop: Uop | None = None
         # logging variables
         self._total_instructions = 0
         self._busy_cycles = 0
 
     def tick(self, uop: Uop | None) -> None:
         self.cycle += 1
-        # Log deferred completions from last cycle
-        if self._pending_completion_uop is not None:
-            self.logger.log_stage_end(
-                self._pending_completion_uop.id,
-                "E",
-                lane=self.lane_id,
-                cycle=self.cycle,
-            )
-            self.logger.log_retire(self._pending_completion_uop.id)
-            self._pending_completion_uop = None
-
         # reset cycle states
         self._complete_count = 0
 
@@ -321,32 +317,15 @@ class ScalarExecutionUnit(ExecutionUnit):
             assert uop.insn.exu == EXU.SCALAR, "Attempted to pass non-scalar args to Scalar Excution Unit."
             # tag instruction with execution delay
             uop.execute_delay = 1
-            self._pending_completion_uop = uop
             self._total_instructions += 1
             # Log: start execute
-            self.logger.log_stage_start(
-                uop.id,
-                "E",
-                lane=self.lane_id,
-                cycle=self.cycle,
-            )
+            uop.et.issue(self.cycle, location=TraceLocation.S1, unit=self.trace_location)
 
             self._busy_cycles += uop.insn.mnemonic != "delay"
             self._complete_count = 1
             # execute the instruction and modify the arch state
             uop.insn.exec(self.arch_state)
-
-    def flush_completions(self) -> None:
-        """Flush any pending completions (call at end of simulation)."""
-        if self._pending_completion_uop is not None:
-            self.logger.log_stage_end(
-                self._pending_completion_uop.id,
-                "E",
-                lane=self.lane_id,
-                cycle=self.cycle,
-            )
-            self.logger.log_retire(self._pending_completion_uop.id)
-            self._pending_completion_uop = None
+            uop.et.complete(self.cycle)
 
     @property
     def total_instructions(self) -> int:

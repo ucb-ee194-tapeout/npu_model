@@ -6,14 +6,16 @@ Usage:
     uv run scripts/run.py [options]
 
 Options:
-    -o, --output    Output trace file
-    --logger        Logger backend: kanata or perfetto
+    -o, --output    Raw EventTrace recording (.etbf or .etbf.gz), in a
+                    folder of its own, the recording's bundle, where the model's
+                    manifest goes beside it; default: <program>/<program>.etbf
     --max-cycles    Maximum cycles to simulate
     --numerics      Instruction arithmetic: pytorch (default) or rtl (bit-exact)
 """
 
 import argparse
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 import npu_model
@@ -33,7 +35,7 @@ def main():
         epilog="""
 Examples:
     python scripts/run.py
-    python scripts/run.py -o my_trace.json
+    python scripts/run.py -o my_trace.etbf
     python scripts/run.py --max-cycles 5000
         """,
     )
@@ -51,7 +53,10 @@ Examples:
         help="Program to run",
     )
     parser.add_argument(
-        "-o", "--output", default="trace.json", help="Output trace file"
+        "-o",
+        "--output",
+        help="Raw EventTrace output (.gz enables gzip), in a folder of its own, its "
+        "bundle; default: <program>/<program>.etbf",
     )
     parser.add_argument(
         "--max-cycles", type=int, default=10000, help="Maximum cycles to simulate"
@@ -101,7 +106,10 @@ Examples:
         
     sim = Simulation(
         hardware_config=hardware_config,
-        logger_config=LoggerConfig(filename=args.output),
+        logger_config=LoggerConfig(
+            filename=args.output
+            or f"{Path(args.program).stem}/{Path(args.program).stem}.etbf"
+        ),
         program=program,
         ignore_runtime_errors=args.ignore_runtime_errors,
     )

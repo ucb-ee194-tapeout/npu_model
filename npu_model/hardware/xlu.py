@@ -23,7 +23,6 @@ class CrossLaneExecutionUnit(ExecutionUnit):
         self.issued = 0
         self.owner = ""
         self.staged: StagedExecution | None = None
-        self._pending_completions: list[Uop] = []
         self._complete_count = 0
         self._total_instructions = 0
         self._busy_cycles = 0
@@ -35,14 +34,12 @@ class CrossLaneExecutionUnit(ExecutionUnit):
         if self.owner:
             self.arch_state.conflict_checker.release_mreg(self.owner)
         self.in_flight = None
-        self._pending_completions.clear()
         self._complete_count = 0
 
     def tick(self, uop: Uop | None) -> None:
         self.cycle += 1
         checker = self.arch_state.conflict_checker
         checker.begin_cycle(self.cycle)
-        self.flush_completions()
         self._complete_count = 0
         if uop is not None:
             if self.in_flight is not None:
@@ -56,7 +53,7 @@ class CrossLaneExecutionUnit(ExecutionUnit):
                                           [("mrf", destination)], "XluEngine")
             self._total_instructions += 1
             uop.execute_delay = TRANSPOSE_CYCLES
-            self.logger.log_stage_start(uop.id, "E", lane=self.lane_id, cycle=self.cycle)
+            uop.et.issue(self.cycle, location=self.trace_location, unit=self.trace_location)
         if self.in_flight is None:
             return
         self._busy_cycles += 1
@@ -79,15 +76,9 @@ class CrossLaneExecutionUnit(ExecutionUnit):
         self.in_flight.execute_delay = max(0, TRANSPOSE_CYCLES - 1 - age)
         if age == TRANSPOSE_CYCLES - 1:
             checker.release_mreg(self.owner)
-            self._pending_completions.append(self.in_flight)
+            self.in_flight.et.complete(self.cycle)
             self.in_flight = None
             self._complete_count = 1
-
-    def flush_completions(self) -> None:
-        for uop in self._pending_completions:
-            self.logger.log_stage_end(uop.id, "E", lane=self.lane_id, cycle=self.cycle)
-            self.logger.log_retire(uop.id)
-        self._pending_completions.clear()
 
     @property
     def has_in_flight(self) -> bool:

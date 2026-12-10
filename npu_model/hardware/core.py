@@ -1,3 +1,4 @@
+from ..logging.types import AbortCause, StallCause
 from typing import Callable, List
 import torch
 
@@ -99,9 +100,9 @@ class Core(Module):
         architectural delay slot. LSU writeback is last so register reads in
         this cycle observe the old value, as in the RTL (no load bypass).
         """
-        self.logger.log_cycle(1)
         self.cycle_count += 1
         state = self.arch_state
+        state.cycle = self.cycle_count
         state.conflict_checker.begin_cycle(self.cycle_count)
         state.begin_csr_cycle()
         fetch_pc = state.pc
@@ -122,14 +123,16 @@ class Core(Module):
         # Read operands / launch commands before scalar-load writeback.
         for exu in sorted(self.exus, key=lambda unit: isinstance(unit, LoadStoreUnit)):
             try:
+                exu.cycle = self.cycle_count - 1
                 exu.tick(self.issued_uop if exu is target else None)
             except Exception as exc:
                 if not self._handle_runtime_error(f"EXU {exu.name}", exc):
                     raise
-                self._recover_exu_fault(exu)
+                self._recover_exu_fault(exu, self.issued_uop if exu is target else None)
 
         if self.issued_uop is not None:
             # RTL inst_retire counts S1 launches, not asynchronous completions.
+            self.issued_uop.et.retire(self.cycle_count)
             self.total_completed += 1
         if state.redirect_requested:
             state.in_delay_slot = True
@@ -141,6 +144,9 @@ class Core(Module):
             if not self._handle_runtime_error("IFU", exc):
                 raise
             self._recover_ifu_fault()
+
+        if not self._s1_stalled:
+            self._trace_stall = None
 
         self.last_cycle = {
             "cycle": self.cycle_count,
@@ -162,6 +168,7 @@ class Core(Module):
         self.delay_counter = 0
         self._s1_stalled = False
         self.stall_reason: str | None = None
+        self._trace_stall: tuple[int, StallCause] | None = None
 
     @staticmethod
     def _is_control_flow_instruction(uop: Uop) -> bool:
@@ -184,8 +191,7 @@ class Core(Module):
         if self.s1_uop is None:
             self.s1_uop = self.ifu.output.claim()
             if self.s1_uop is not None:
-                self.logger.log_stage_end(self.s1_uop.id, "F", lane=LaneType.IFU.value,
-                                          cycle=self.cycle_count)
+                self.s1_uop.et.enter_s1(self.cycle_count)
 
         # ScalarCore halt detection is combinational and precedes stall gating.
         if self.s1_uop is not None:
@@ -201,6 +207,7 @@ class Core(Module):
             if mnemonic in {"ecall", "ebreak"}:
                 state.execute_pc = self.s1_uop.pc
                 self.s1_uop.insn.exec(state)
+                self.s1_uop.et.complete(self.cycle_count)
                 self.s1_uop = None
                 self.delay_counter = 0
                 return None
@@ -209,6 +216,8 @@ class Core(Module):
             self.delay_counter -= 1
             self._s1_stalled = True
             self.stall_reason = "delay"
+            if self.s1_uop is not None:
+                self._record_stall(self.s1_uop, StallCause.Delay)
             return None
         if self.s1_uop is None:
             return None
@@ -216,6 +225,7 @@ class Core(Module):
         if insn.mnemonic.startswith("dma.wait") and state.check_flag(insn.funct3):
             self._s1_stalled = True
             self.stall_reason = "dma.wait"
+            self._record_stall(self.s1_uop, StallCause.DmaWait)
             return None
 
         state.execute_pc = self.s1_uop.pc
@@ -225,7 +235,7 @@ class Core(Module):
         target: ExecutionUnit | None = None
         if insn.mnemonic.startswith("dma.wait"):
             insn.exec(state)
-            self.logger.log_retire(self.issued_uop.id)
+            self.issued_uop.et.complete(self.cycle_count)
         else:
             target = self.exu_map[insn.exu]
             if insn.exu == EXU.DMA and isinstance(insn, RType) and not insn.mnemonic.startswith("dma.config"):
@@ -252,7 +262,7 @@ class Core(Module):
         return True
 
     def stop(self):
-        # Flush any pending completions in EXUs
+        # End-of-run hooks do not defer or synthesize instruction completions.
         for exu in self.exus:
             exu.flush_completions()
 
@@ -267,7 +277,12 @@ class Core(Module):
             self.runtime_error_reporter(stage, exc)
         return True
 
-    def _recover_exu_fault(self, exu: ExecutionUnit) -> None:
+    def _recover_exu_fault(self, exu: ExecutionUnit, failed_uop: Uop | None = None) -> None:
+        affected = {uop.id: uop for uop in self._trace_in_flight(exu)}
+        if failed_uop is not None:
+            affected[failed_uop.id] = failed_uop
+        for uop in affected.values():
+            uop.et.abort(self.cycle_count, AbortCause.RuntimeError)
         if hasattr(exu, "abort"):
             exu.abort()
             return
@@ -277,14 +292,34 @@ class Core(Module):
                 setattr(exu, "in_flight", [])
             else:
                 setattr(exu, "in_flight", None)
-        if hasattr(exu, "_pending_completions"):
-            getattr(exu, "_pending_completions").clear()
-        if hasattr(exu, "_pending_completion_uop"):
-            setattr(exu, "_pending_completion_uop", None)
         if hasattr(exu, "_complete_count"):
             setattr(exu, "_complete_count", 0)
 
+    @staticmethod
+    def _trace_in_flight(exu):
+        candidates = []
+        for attr in ("in_flight", "operations", "_ops", "_vload", "_vstore", "_scalar"):
+            value = getattr(exu, attr, None)
+            if value is None:
+                continue
+            candidates.extend(value if isinstance(value, list) else [value])
+        seen = set()
+        for candidate in candidates:
+            uop = getattr(candidate, "uop", candidate)
+            if isinstance(uop, Uop) and uop.id not in seen:
+                seen.add(uop.id)
+                yield uop
+
+    def _record_stall(self, uop: Uop, cause: StallCause) -> None:
+        stall = (uop.id, cause)
+        if stall != self._trace_stall:
+            uop.et.blocked(self.cycle_count, cause)
+            self._trace_stall = stall
+
     def _recover_s1_fault(self) -> None:
+        self._trace_stall = None
+        if self.s1_uop is not None:
+            self.s1_uop.et.abort(self.cycle_count, AbortCause.RuntimeError)
         self.s1_uop = None
         self.issued_uop = None
         self._s1_stalled = False
