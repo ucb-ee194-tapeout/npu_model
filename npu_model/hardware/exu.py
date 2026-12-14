@@ -224,6 +224,18 @@ class ExecutionUnit(Module):
     # line, on the cycle they happen, so each storage structure has its own
     # ops regardless of which unit drives it; unit ops cover only the unit.
 
+    def _operand_flips(self, mregs: Iterable[int], fmt: str) -> dict[str, float]:
+        """``operand_flips`` of matrix registers ``mregs`` as ``fmt`` rows: the data
+        statistic unit EnergyOps carry for their streamed operand (``flips``)."""
+        from ..energy import operand_flips
+
+        cfg = self.arch_state.cfg
+        tiles = []
+        for reg in mregs:
+            raw = self.arch_state.mrf[reg].view(cfg.mrf_depth, cfg.mrf_width)
+            tiles.append(raw if fmt == "fp8" else raw.contiguous().view(torch.int16))
+        return operand_flips(tiles, fmt)
+
     def _access_mreg(self, uop: Uop, port: str, reg: int, row: int, write: bool, owner: str) -> None:
         """MRF row access: recorded as ``mrf.read``/``mrf.write`` on ``uop``."""
         checker = self.arch_state.conflict_checker

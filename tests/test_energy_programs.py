@@ -36,7 +36,7 @@ import torch
 import npu_model.configs.hardware as hardware_configs
 from npu_model.configs.isa_definition import _vmem_address, _vmem_line_address
 from npu_model.configs.programs.energy import ASM, PROGRAMS, load_programs
-from npu_model.energy import measure_window
+from npu_model.energy import UNITS, measure_window, unit_of
 from npu_model.isa import IsaSpec
 from npu_model.isa_patterns import (
     CSRReg,
@@ -74,8 +74,10 @@ FILLER = {"delay", "dma.wait"}
 """Window instructions besides the one under test and the delay-slot nops."""
 CLOSING = ("csrrs", "sub")
 """The cycle stamp that ends every window, just before the second CSR_DBG1 write."""
-UNATTRIBUTED = {"dma.config", "dma.wait"}
-"""The DMA unit records no EnergyOp for these yet, so their window energy has no op to land on."""
+ISSUE_ONLY = {"delay", "dma.config", "dma.wait"}
+"""Their energy is issue energy alone: in the RTL power report they cost nothing
+beyond what issuing any instruction costs (``dma.config`` and ``dma.wait`` match
+``add`` unit for unit), so they record only ``instruction_fetch`` and ``issue``."""
 
 
 def config_of(set_name: str):
@@ -114,9 +116,7 @@ def cases(full: bool) -> list[tuple[str, str]]:
 def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
     if "case" not in metafunc.fixturenames:
         return
-    expect_ops = metafunc.function.__name__ == "test_every_repetition_records_the_same_energy_ops"
-    params = [pytest.param(case, id=f"{case[0]}-{case[1]}", marks=pytest.mark.xfail(
-                  strict=True, reason="unit records no EnergyOp yet") if expect_ops and case[1] in UNATTRIBUTED else ())
+    params = [pytest.param(case, id=f"{case[0]}-{case[1]}")
               for case in cases(metafunc.config.getoption("full_energy"))]
     metafunc.parametrize("case", params)
 
@@ -258,8 +258,11 @@ def test_every_repetition_records_the_same_energy_ops(case: tuple[str, str]) -> 
     signatures = {frozenset(Counter(op.kind for op in uop.energy_ops).items())
                   for uop in window.repetitions}
     assert len(signatures) == 1, f"{target} repetitions record different EnergyOps: {signatures}"
-    kinds = {kind for kind, _ in next(iter(signatures))} - {"instruction_fetch"}
-    if target == "delay":
-        assert not kinds  # the idle reference: fetched, never executed
+    kinds = {kind for kind, _ in next(iter(signatures))}
+    assert "issue" in kinds, f"{target} records no issue op"
+    assert all(unit_of(kind) in UNITS for kind in kinds), f"{target} records an op with no power-report unit: {kinds}"
+    unit_kinds = kinds - {"instruction_fetch", "issue"}
+    if target in ISSUE_ONLY:
+        assert not unit_kinds, f"{target} should record only issue energy, not {unit_kinds}"
     else:
-        assert kinds, f"{target} records no EnergyOp besides instruction_fetch"
+        assert unit_kinds, f"{target} records no EnergyOp besides instruction_fetch and issue"

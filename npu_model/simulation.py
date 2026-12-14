@@ -204,6 +204,7 @@ class Simulation:
             params = EnergyParameters(
                 clock_period_seconds=self.hardware_config.clock_period_seconds,
                 dynamic_joules_per_activity=self.hardware_config.energy_op_models,
+                background_power_w=self.hardware_config.energy_background_power_w,
             )
             ops = [op for uop in self._energy_uops for op in uop.energy_ops]
             stats.energy = EnergyEstimator(params).estimate_ops(ops, self.cycle_count)

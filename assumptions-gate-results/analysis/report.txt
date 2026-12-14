@@ -1,0 +1,293 @@
+Background, from the delay programs: E = e0 + P t + c k
+unit      P (mW)    c (pJ/delay)    e0 (pJ)  worst residual
+------  --------  --------------  ---------  ----------------
+scalar     0.101           0.421       51.9  +6.6%
+imem       2.679           3.196       11.4  +0.0%
+lsu        0.022          -0            0    +0.1%
+dma        0.234           0            0.5  +0.0%
+xlu        0.003          -0            0    +0.1%
+mreg       2.674           0.002        3.2  +0.1%
+vmem       1.138           0           -0.6  +0.0%
+mxu0       1.423           0.001        2.3  +0.1%
+mxu1       2.493          -0.002       -3.6  +0.1%
+vpu        0.235           0            0.5  +0.1%
+sum       11.004           3.619       65.6  +0.1%
+
+Other idle states: energy above the delay fit, share of it
+program                      t (ns)  scalar    imem    lsu     dma     xlu     mreg    vmem    mxu0    mxu1    vpu    sum
+-------------------------  --------  --------  ------  ------  ------  ------  ------  ------  ------  ------  -----  ------
+background__scalar__t4096      8196  +786.5%   +59.5%  +35.8%  +59.8%  +41.2%  +0.0%   +0.0%   +0.4%   +0.4%   +4.7%  +23.8%
+background__dma_load__x1      14556  -24.3%    +0.0%   +0.0%   +3.6%   -0.0%   -0.0%   +27.7%  -0.0%   +0.0%   +0.0%  +2.7%
+background__dma_load__x4      58242  -22.6%    +0.0%   -0.0%   +3.6%   +0.0%   -0.0%   +27.7%  +0.0%   -0.0%   +0.0%  +2.7%
+background__dma_store__x1     15112  -24.2%    +0.0%   +0.0%   +57.9%  +0.0%   -0.0%   +22.2%  -0.0%   +0.0%   -0.0%  +3.3%
+background__dma_store__x4     60334  -22.5%    +0.0%   +0.0%   +58.0%  +0.0%   -0.0%   +22.3%  +0.0%   -0.0%   -0.0%  +3.3%
+
+Additivity: E(pair) + E(idle) - E(A) - E(B), share of E(A) + E(B) - 2 E(idle)
+group                              unit      dyn pJ/rep  long    back-to-back    overlap
+---------------------------------  ------  ------------  ------  --------------  ---------
+additivity__mxu0_push_matmul__r8   mxu0         21491.2  +0.0%   +0.0%           +0.0%
+additivity__mxu0_push_matmul__r8   sum          22023.6  +0.0%   +0.0%           -0.0%
+additivity__mxu0_push_matmul__r32  mxu0         21492.2  +0.0%   +0.0%           +0.0%
+additivity__mxu0_push_matmul__r32  sum          22023.4  +0.0%   +0.0%           -0.0%
+additivity__mxu0_matmul_pop__r8    mxu0         21740    +0.0%   +0.0%           +0.0%
+additivity__mxu0_matmul_pop__r8    sum          22389.5  +0.0%   +0.0%           +0.0%
+additivity__mxu0_matmul_pop__r32   mxu0         21740.3  -0.0%   -0.0%           -0.0%
+additivity__mxu0_matmul_pop__r32   sum          22386.8  +0.0%   +0.0%           +0.0%
+additivity__mxu0_matmul_push__r8   mxu0         21491.2  +0.0%   +0.0%           +0.0%
+additivity__mxu0_matmul_push__r8   sum          22023.5  +0.0%   +0.0%           -0.0%
+additivity__mxu0_matmul_push__r32  mxu0         21492.2  +0.0%   +0.0%           +0.0%
+additivity__mxu0_matmul_push__r32  sum          22023.4  +0.0%   +0.0%           -0.0%
+additivity__mxu1_push_matmul__r8   mreg           532.5  +0.0%   +0.0%           +0.0%
+additivity__mxu1_push_matmul__r8   mxu1         10031.2  +0.0%   +0.0%           +0.0%
+additivity__mxu1_push_matmul__r8   sum          10561.1  +0.0%   +0.1%           +0.0%
+additivity__mxu1_push_matmul__r32  mreg           531.2  +0.6%   +0.6%           +0.6%
+additivity__mxu1_push_matmul__r32  mxu1         10030    +0.0%   +0.0%           +0.0%
+additivity__mxu1_push_matmul__r32  sum          10561.3  +0.0%   +0.0%           +0.0%
+additivity__mxu1_matmul_pop__r8    mreg           637.5  +0.0%   +0.0%           +0.0%
+additivity__mxu1_matmul_pop__r8    mxu1         10280    -0.1%   -0.1%           -0.1%
+additivity__mxu1_matmul_pop__r8    sum          10914.7  -0.1%   -0.0%           -0.1%
+additivity__mxu1_matmul_pop__r32   mreg           637.5  +0.0%   +0.0%           +0.0%
+additivity__mxu1_matmul_pop__r32   mxu1         10276.9  +0.0%   +0.0%           +0.0%
+additivity__mxu1_matmul_pop__r32   sum          10914    +0.0%   +0.0%           -0.0%
+additivity__mxu1_matmul_push__r8   mreg           532.5  +0.0%   +0.0%           -1.6%
+additivity__mxu1_matmul_push__r8   mxu1         10031.2  +0.0%   +0.0%           +0.0%
+additivity__mxu1_matmul_push__r8   sum          10561.3  +0.0%   +0.1%           -0.1%
+additivity__mxu1_matmul_push__r32  mreg           531.2  +0.6%   +0.6%           -1.2%
+additivity__mxu1_matmul_push__r32  mxu1         10030    +0.0%   +0.0%           +0.0%
+additivity__mxu1_matmul_push__r32  sum          10561.3  +0.0%   +0.0%           -0.1%
+
+Independence: E(spacing) - E(isolated), share of the isolated program's dynamic energy
+group                                      unit      dyn pJ/rep  dense    long
+-----------------------------------------  ------  ------------  -------  ------
+independence__vmatpush_weight_mxu0__r8     mreg           266.3  +0.0%    +0.0%
+independence__vmatpush_weight_mxu0__r8     mxu0           315.5  -3.0%    -0.2%
+independence__vmatpush_weight_mxu0__r8     sum            589.2  -1.9%    -1.2%
+independence__vmatpush_weight_mxu0__r32    mreg           266.5  -0.2%    +0.0%
+independence__vmatpush_weight_mxu0__r32    mxu0           314.2  -3.6%    -0.2%
+independence__vmatpush_weight_mxu0__r32    sum            588.2  -2.4%    -0.6%
+independence__vmatpush_acc_fp8_mxu0__r8    mreg           266.3  +0.0%    +0.0%
+independence__vmatpush_acc_fp8_mxu0__r8    mxu0           325    -1.6%    +0.0%
+independence__vmatpush_acc_fp8_mxu0__r8    sum            598.8  -1.0%    -1.0%
+independence__vmatpush_acc_fp8_mxu0__r32   mreg           266.5  -0.2%    +0.0%
+independence__vmatpush_acc_fp8_mxu0__r32   mxu0           324.8  -2.0%    +0.0%
+independence__vmatpush_acc_fp8_mxu0__r32   sum            598.9  -1.6%    -0.5%
+independence__vmatpush_acc_bf16_mxu0__r8   mreg           520    -0.2%    +0.0%
+independence__vmatpush_acc_bf16_mxu0__r8   mxu0           366.3  -1.5%    +0.0%
+independence__vmatpush_acc_bf16_mxu0__r8   sum            893.5  -0.9%    -0.7%
+independence__vmatpush_acc_bf16_mxu0__r32  mreg           518.7  -0.2%    +0.0%
+independence__vmatpush_acc_bf16_mxu0__r32  mxu0           366.1  -1.8%    +0.0%
+independence__vmatpush_acc_bf16_mxu0__r32  sum            892    -1.1%    -0.3%
+independence__vmatmul_acc_mxu0__r8         mxu0         21844.8  -36.3%   +0.0%
+independence__vmatmul_acc_mxu0__r8         sum          22118.8  -35.8%   -0.0%
+independence__vmatmul_acc_mxu0__r32        mxu0         21436.5  -41.0%   +0.0%
+independence__vmatmul_acc_mxu0__r32        sum          21708.1  -40.5%   -0.0%
+independence__vmatmul_mxu0__r8             mxu0         21269.8  -37.3%   +0.0%
+independence__vmatmul_mxu0__r8             sum          21543.6  -36.8%   -0.0%
+independence__vmatmul_mxu0__r32            mxu0         21270.8  -41.3%   +0.0%
+independence__vmatmul_mxu0__r32            sum          21542.3  -40.7%   -0.0%
+independence__vmatpop_fp8_acc_mxu0__r8     mreg           190    +0.0%    +0.0%
+independence__vmatpop_fp8_acc_mxu0__r8     mxu0           510.1  -0.5%    +0.0%
+independence__vmatpop_fp8_acc_mxu0__r8     sum            709    -0.6%    -0.9%
+independence__vmatpop_fp8_acc_mxu0__r32    mreg           189.9  -0.2%    +0.0%
+independence__vmatpop_fp8_acc_mxu0__r32    mxu0           509.2  -0.6%    +0.0%
+independence__vmatpop_fp8_acc_mxu0__r32    sum            706.6  -0.8%    -0.4%
+independence__vmatpop_bf16_acc_mxu0__r8    mreg           362.5  +0.0%    +0.0%
+independence__vmatpop_bf16_acc_mxu0__r8    mxu0           488.8  +0.0%    +0.0%
+independence__vmatpop_bf16_acc_mxu0__r8    sum            859.9  -0.2%    -0.7%
+independence__vmatpop_bf16_acc_mxu0__r32   mreg           363.1  -0.3%    +0.0%
+independence__vmatpop_bf16_acc_mxu0__r32   mxu0           488.6  -0.2%    +0.0%
+independence__vmatpop_bf16_acc_mxu0__r32   sum            858.8  -0.5%    -0.4%
+independence__vmatpush_weight_mxu1__r8     mreg           266.3  +0.0%    +0.0%
+independence__vmatpush_weight_mxu1__r8     mxu1           271.2  -3.7%    -0.5%
+independence__vmatpush_weight_mxu1__r8     sum            544.7  -1.9%    -1.4%
+independence__vmatpush_weight_mxu1__r32    mreg           265.9  -0.2%    +0.0%
+independence__vmatpush_weight_mxu1__r32    mxu1           268.6  -4.1%    +0.0%
+independence__vmatpush_weight_mxu1__r32    sum            541.8  -2.5%    -0.5%
+independence__vmatpush_acc_fp8_mxu1__r8    mreg           266.3  +0.0%    +0.0%
+independence__vmatpush_acc_fp8_mxu1__r8    mxu1           325    -1.5%    +0.0%
+independence__vmatpush_acc_fp8_mxu1__r8    sum            598.6  -0.9%    -1.0%
+independence__vmatpush_acc_fp8_mxu1__r32   mreg           265.9  -0.2%    +0.0%
+independence__vmatpush_acc_fp8_mxu1__r32   mxu1           324.8  -2.0%    +0.0%
+independence__vmatpush_acc_fp8_mxu1__r32   sum            598.2  -1.5%    -0.5%
+independence__vmatpush_acc_bf16_mxu1__r8   mreg           520    -0.2%    +0.0%
+independence__vmatpush_acc_bf16_mxu1__r8   mxu1           367.5  -1.4%    +0.0%
+independence__vmatpush_acc_bf16_mxu1__r8   sum            894.5  -0.7%    -0.7%
+independence__vmatpush_acc_bf16_mxu1__r32  mreg           518.4  -0.2%    +0.0%
+independence__vmatpush_acc_bf16_mxu1__r32  mxu1           367.3  -1.9%    +0.0%
+independence__vmatpush_acc_bf16_mxu1__r32  sum            892.8  -1.1%    -0.3%
+independence__vmatmul_acc_mxu1__r8         mxu1         10490    -0.8%    +0.1%
+independence__vmatmul_acc_mxu1__r8         sum          10764.1  -0.8%    +0.1%
+independence__vmatmul_acc_mxu1__r32        mxu1         10543.6  -0.9%    +0.1%
+independence__vmatmul_acc_mxu1__r32        sum          10817.5  -0.9%    +0.1%
+independence__vmatmul_mxu1__r8             mxu1          9821.3  -0.9%    +0.1%
+independence__vmatmul_mxu1__r8             sum          10094.9  -0.9%    +0.1%
+independence__vmatmul_mxu1__r32            mxu1          9815.5  -1.0%    +0.1%
+independence__vmatmul_mxu1__r32            sum          10088.7  -1.0%    +0.1%
+independence__vmatpop_fp8_acc_mxu1__r8     mreg           183.8  +0.0%    +0.0%
+independence__vmatpop_fp8_acc_mxu1__r8     mxu1           510    -0.5%    +0.0%
+independence__vmatpop_fp8_acc_mxu1__r8     sum            702.3  -0.6%    -0.9%
+independence__vmatpop_fp8_acc_mxu1__r32    mreg           183.7  +0.0%    +0.0%
+independence__vmatpop_fp8_acc_mxu1__r32    mxu1           508.9  -0.6%    +0.0%
+independence__vmatpop_fp8_acc_mxu1__r32    sum            700    -0.7%    -0.4%
+independence__vmatpop_bf16_acc_mxu1__r8    mreg           355    -0.4%    +0.0%
+independence__vmatpop_bf16_acc_mxu1__r8    mxu1           490    -0.3%    +0.0%
+independence__vmatpop_bf16_acc_mxu1__r8    sum            853.3  -0.5%    -0.7%
+independence__vmatpop_bf16_acc_mxu1__r32   mreg           354.6  -0.1%    +0.0%
+independence__vmatpop_bf16_acc_mxu1__r32   mxu1           488.2  -0.2%    +0.0%
+independence__vmatpop_bf16_acc_mxu1__r32   sum            850    -0.4%    -0.4%
+independence__vadd_bf16__r8                mreg          1383.5  +0.0%    +0.0%
+independence__vadd_bf16__r8                vpu            714.7  -1.7%    +0.4%
+independence__vadd_bf16__r8                sum           2105.1  -0.6%    -0.2%
+independence__vadd_bf16__r32               mreg          1382.8  +0.0%    +0.0%
+independence__vadd_bf16__r32               vpu            711.7  -1.7%    +0.4%
+independence__vadd_bf16__r32               sum           2100.1  -0.6%    +0.0%
+independence__vmul_bf16__r8                mreg          1386    +0.0%    +0.0%
+independence__vmul_bf16__r8                vpu            505.8  -1.4%    +0.5%
+independence__vmul_bf16__r8                sum           1898.7  -0.4%    -0.2%
+independence__vmul_bf16__r32               mreg          1386    +0.0%    +0.0%
+independence__vmul_bf16__r32               vpu            505.1  -1.5%    +0.5%
+independence__vmul_bf16__r32               sum           1896.7  -0.4%    -0.0%
+independence__vredsum_row_bf16__r8         mreg           881.7  +0.0%    +0.0%
+independence__vredsum_row_bf16__r8         vpu            690.9  -0.8%    +0.5%
+independence__vredsum_row_bf16__r8         sum           1578    -0.3%    -0.2%
+independence__vredsum_row_bf16__r32        mreg           882.9  +0.0%    +0.0%
+independence__vredsum_row_bf16__r32        vpu            691.3  -0.9%    +0.5%
+independence__vredsum_row_bf16__r32        sum           1579.1  -0.3%    +0.0%
+independence__vredmax_bf16__r8             mreg          1366.3  +0.0%    +0.0%
+independence__vredmax_bf16__r8             vpu            317.9  -1.7%    +0.7%
+independence__vredmax_bf16__r8             sum           1690.3  -0.3%    -0.2%
+independence__vredmax_bf16__r32            mreg          1365.6  +0.0%    +0.0%
+independence__vredmax_bf16__r32            vpu            317.5  -1.9%    +0.8%
+independence__vredmax_bf16__r32            sum           1688.5  -0.4%    -0.0%
+independence__vexp_bf16__r8                mreg           874.8  +0.0%    +0.0%
+independence__vexp_bf16__r8                vpu           1045.2  -1.1%    +0.3%
+independence__vexp_bf16__r8                sum           1926.9  -0.6%    -0.2%
+independence__vexp_bf16__r32               mreg           873.2  +0.0%    +0.0%
+independence__vexp_bf16__r32               vpu           1043.9  -1.1%    +0.3%
+independence__vexp_bf16__r32               sum           1922.7  -0.6%    +0.0%
+independence__vrecip_bf16__r8              mreg           887.3  +0.0%    +0.0%
+independence__vrecip_bf16__r8              vpu            288.3  -1.9%    +0.8%
+independence__vrecip_bf16__r8              sum           1182.7  -0.5%    -0.3%
+independence__vrecip_bf16__r32             mreg           886    +0.0%    +0.0%
+independence__vrecip_bf16__r32             vpu            287.9  -2.0%    +0.9%
+independence__vrecip_bf16__r32             sum           1179.8  -0.5%    -0.0%
+independence__vmov__r8                     mreg           876    +0.0%    +0.0%
+independence__vmov__r8                     vpu            220.2  -2.0%    +1.0%
+independence__vmov__r8                     sum           1103.3  -0.4%    -0.3%
+independence__vmov__r32                    mreg           874.7  +0.0%    +0.0%
+independence__vmov__r32                    vpu            220.1  -2.3%    +1.1%
+independence__vmov__r32                    sum           1100.7  -0.5%    -0.0%
+independence__vpack_bf16_fp8__r8           mreg           738.5  +0.0%    +0.0%
+independence__vpack_bf16_fp8__r8           vpu            213.7  -2.2%    +1.1%
+independence__vpack_bf16_fp8__r8           sum            959.3  -0.5%    -0.4%
+independence__vpack_bf16_fp8__r32          mreg           737.2  +0.0%    +0.0%
+independence__vpack_bf16_fp8__r32          vpu            213.3  -2.2%    +1.2%
+independence__vpack_bf16_fp8__r32          sum            956.4  -0.5%    -0.0%
+independence__vunpack_fp8_bf16__r8         mreg           595.7  +0.0%    +0.0%
+independence__vunpack_fp8_bf16__r8         vpu            324.6  -2.9%    +0.7%
+independence__vunpack_fp8_bf16__r8         sum            927.8  -0.9%    -0.4%
+independence__vunpack_fp8_bf16__r32        mreg           595    +0.0%    +0.0%
+independence__vunpack_fp8_bf16__r32        vpu            324.7  -2.8%    +0.8%
+independence__vunpack_fp8_bf16__r32        sum            926    -0.9%    -0.0%
+independence__vli_all__r8                  mreg           307.6  +0.0%    +0.0%
+independence__vli_all__r8                  vpu             26.3  -13.3%   +8.6%
+independence__vli_all__r8                  sum            340.5  -0.9%    -1.1%
+independence__vli_all__r32                 mreg           308.2  +0.0%    +0.0%
+independence__vli_all__r32                 vpu             26    -14.8%   +9.7%
+independence__vli_all__r32                 sum            339    -1.1%    -0.1%
+independence__vload__r8                    mreg           176.8  +0.0%    +0.0%
+independence__vload__r8                    vmem           940.6  +0.0%    +0.0%
+independence__vload__r8                    sum           1158.8  -0.2%    -0.5%
+independence__vload__r32                   mreg           176.4  +0.0%    +0.0%
+independence__vload__r32                   vmem           940.3  +0.0%    +0.0%
+independence__vload__r32                   sum           1158    -0.2%    -0.3%
+independence__vstore__r8                   mreg           264.3  +0.0%    +0.0%
+independence__vstore__r8                   vmem           890.6  +0.0%    +0.0%
+independence__vstore__r8                   sum           1198.9  -0.1%    -0.5%
+independence__vstore__r32                  mreg           263.9  +0.0%    +0.0%
+independence__vstore__r32                  vmem           890.6  +0.0%    +0.0%
+independence__vstore__r32                  sum           1198.5  -0.1%    -0.2%
+independence__vtrpose_xlu__r8              xlu            137.6  +0.0%    +0.0%
+independence__vtrpose_xlu__r8              mreg          1519.8  +0.0%    +0.0%
+independence__vtrpose_xlu__r8              sum           1664.2  -0.1%    -0.4%
+independence__vtrpose_xlu__r32             xlu            139.4  +0.0%    +0.0%
+independence__vtrpose_xlu__r32             mreg          1517.2  +0.0%    +0.0%
+independence__vtrpose_xlu__r32             sum           1662.1  -0.1%    -0.2%
+
+Data: E(class) - E(narrow s1), share of narrow s1's dynamic energy
+group                              unit      dyn pJ/rep  zeros_s1    narrow_s2    wide_s1    wide_s2
+---------------------------------  ------  ------------  ----------  -----------  ---------  ---------
+data__vmatpush_weight_mxu0__r16    mreg           266.5  -10.7%      -0.1%        +1.8%      +1.7%
+data__vmatpush_weight_mxu0__r16    mxu0           299.4  -89.5%      -0.9%        +11.0%     +10.3%
+data__vmatpush_weight_mxu0__r16    sum            570.1  -52.4%      -0.5%        +6.7%      +6.3%
+data__vmatpush_acc_fp8_mxu0__r16   mreg           266.5  -10.7%      -0.1%        +1.8%      +1.7%
+data__vmatpush_acc_fp8_mxu0__r16   mxu0           324.6  -16.2%      -0.2%        +10.9%     +10.8%
+data__vmatpush_acc_fp8_mxu0__r16   sum            595.4  -14.0%      -0.1%        +6.8%      +6.7%
+data__vmatpush_acc_bf16_mxu0__r16  mreg           519    -10.1%      -0.1%        +4.3%      +4.3%
+data__vmatpush_acc_bf16_mxu0__r16  mxu0           366    -25.4%      -0.3%        +9.9%      +9.7%
+data__vmatpush_acc_bf16_mxu0__r16  sum            888.9  -16.6%      -0.2%        +6.7%      +6.6%
+data__vmatmul_acc_mxu0__r16        mxu0         21380.5  -34.9%      -0.4%        +0.1%      +0.2%
+data__vmatmul_acc_mxu0__r16        sum          21649.4  -34.6%      -0.4%        +0.1%      +0.2%
+data__vmatmul_mxu0__r16            mxu0         21074.3  -36.0%      -0.2%        -1.9%      -1.7%
+data__vmatmul_mxu0__r16            sum          21342.9  -35.7%      -0.2%        -1.8%      -1.6%
+data__vmatpop_fp8_acc_mxu0__r16    mreg           189.9  -20.0%      -0.2%        +1.8%      +2.2%
+data__vmatpop_fp8_acc_mxu0__r16    mxu0           509.2  -13.4%      -0.2%        +5.8%      +5.7%
+data__vmatpop_fp8_acc_mxu0__r16    sum            703.4  -15.4%      -0.2%        +4.8%      +4.8%
+data__vmatpop_bf16_acc_mxu0__r16   mreg           363    -16.3%      -0.3%        +6.5%      +6.2%
+data__vmatpop_bf16_acc_mxu0__r16   mxu0           488.7  -9.8%       -0.2%        +4.3%      +4.1%
+data__vmatpop_bf16_acc_mxu0__r16   sum            855.6  -12.8%      -0.2%        +5.2%      +5.0%
+data__vmatpush_weight_mxu1__r16    mreg           266    -10.6%      -0.1%        +1.8%      +1.7%
+data__vmatpush_weight_mxu1__r16    mxu1           269.5  -88.2%      -0.8%        +13.1%     +12.6%
+data__vmatpush_weight_mxu1__r16    sum            539.2  -49.8%      -0.4%        +7.4%      +7.2%
+data__vmatpush_acc_fp8_mxu1__r16   mreg           266    -10.6%      -0.1%        +1.8%      +1.7%
+data__vmatpush_acc_fp8_mxu1__r16   mxu1           324.9  -16.2%      -0.2%        +10.9%     +10.8%
+data__vmatpush_acc_fp8_mxu1__r16   sum            594.8  -14.0%      -0.1%        +6.8%      +6.7%
+data__vmatpush_acc_bf16_mxu1__r16  mreg           518.4  -10.1%      -0.1%        +4.5%      +4.3%
+data__vmatpush_acc_bf16_mxu1__r16  mxu1           367.4  -25.5%      -0.3%        +10.0%     +9.8%
+data__vmatpush_acc_bf16_mxu1__r16  sum            889.3  -16.7%      -0.2%        +6.8%      +6.6%
+data__vmatmul_acc_mxu1__r16        mxu1         10432.3  -78.3%      -0.7%        +4.3%      +4.1%
+data__vmatmul_acc_mxu1__r16        sum          10702.3  -76.6%      -0.6%        +4.2%      +4.1%
+data__vmatmul_mxu1__r16            mxu1          9769.8  -81.2%      +0.4%        +4.2%      +4.5%
+data__vmatmul_mxu1__r16            sum          10039.2  -79.3%      +0.4%        +4.1%      +4.5%
+data__vmatpop_fp8_acc_mxu1__r16    mreg           183.7  -17.3%      -0.0%        +1.6%      +1.9%
+data__vmatpop_fp8_acc_mxu1__r16    mxu1           509.2  -13.3%      -0.1%        +5.9%      +5.8%
+data__vmatpop_fp8_acc_mxu1__r16    sum            696.8  -14.6%      -0.1%        +4.8%      +4.8%
+data__vmatpop_bf16_acc_mxu1__r16   mreg           354.4  -14.3%      -0.3%        +5.5%      +5.2%
+data__vmatpop_bf16_acc_mxu1__r16   mxu1           488.6  -9.7%       -0.1%        +4.2%      +4.1%
+data__vmatpop_bf16_acc_mxu1__r16   sum            846.4  -11.9%      -0.2%        +4.8%      +4.6%
+data__vadd_bf16__r16               mreg          1377.5  -10.9%      -0.1%        +4.2%      +4.2%
+data__vadd_bf16__r16               vpu            711.7  -84.5%      -0.2%        +18.1%     +18.2%
+data__vadd_bf16__r16               sum           2091.4  -36.0%      -0.1%        +8.9%      +8.9%
+data__vmul_bf16__r16               mreg          1379.4  -11.1%      -0.1%        +4.3%      +4.3%
+data__vmul_bf16__r16               vpu            501.7  -74.9%      -0.4%        +19.2%     +18.8%
+data__vmul_bf16__r16               sum           1883.2  -28.1%      -0.2%        +8.3%      +8.1%
+data__vredsum_row_bf16__r16        mreg           877.5  -12.9%      -0.7%        +1.4%      +1.1%
+data__vredsum_row_bf16__r16        vpu            688.1  -72.4%      -0.7%        +15.8%     +15.4%
+data__vredsum_row_bf16__r16        sum           1567.1  -39.0%      -0.7%        +7.7%      +7.4%
+data__vredmax_bf16__r16            mreg          1362.1  -8.3%       -0.1%        +3.4%      +3.3%
+data__vredmax_bf16__r16            vpu            317.2  -66.4%      -0.9%        +22.1%     +21.8%
+data__vredmax_bf16__r16            sum           1682.1  -19.3%      -0.3%        +6.9%      +6.8%
+data__vexp_bf16__r16               mreg           870    -10.5%      +0.0%        +2.7%      +2.7%
+data__vexp_bf16__r16               vpu           1036.7  -76.5%      +0.2%        +0.1%      -0.8%
+data__vexp_bf16__r16               sum           1909    -46.3%      +0.1%        +1.3%      +0.8%
+data__vrecip_bf16__r16             mreg           883.1  -11.7%      -0.2%        +3.1%      +3.0%
+data__vrecip_bf16__r16             vpu            286    -69.6%      -0.9%        +14.4%     +14.1%
+data__vrecip_bf16__r16             sum           1171.7  -25.9%      -0.4%        +5.8%      +5.7%
+data__vmov__r16                    mreg           871.3  -11.0%      -0.1%        +4.6%      +4.5%
+data__vmov__r16                    vpu            217.7  -62.2%      -0.7%        +25.4%     +24.9%
+data__vmov__r16                    sum           1091.3  -21.2%      -0.2%        +8.7%      +8.6%
+data__vpack_bf16_fp8__r16          mreg           735.6  -13.6%      -0.1%        +3.9%      +3.7%
+data__vpack_bf16_fp8__r16          vpu            211.4  -66.3%      -0.5%        +22.3%     +21.4%
+data__vpack_bf16_fp8__r16          sum            949.6  -25.4%      -0.2%        +8.0%      +7.6%
+data__vunpack_fp8_bf16__r16        mreg           595.3  -9.0%       +0.0%        +3.5%      +3.4%
+data__vunpack_fp8_bf16__r16        vpu            322.7  -63.8%      -0.4%        +16.6%     +16.1%
+data__vunpack_fp8_bf16__r16        sum            921.1  -28.2%      -0.2%        +8.0%      +7.8%
+data__vload__r16                   mreg           175.9  -13.8%      -0.1%        +5.1%      +5.0%
+data__vload__r16                   vmem           940.7  -15.5%      -0.1%        +6.8%      +6.8%
+data__vload__r16                   sum           1152.8  -15.3%      -0.1%        +6.5%      +6.5%
+data__vstore__r16                  mreg           263.5  -9.6%       -0.1%        +4.2%      +4.1%
+data__vstore__r16                  vmem          1218.8  -3.1%       +0.0%        +1.2%      +1.2%
+data__vstore__r16                  sum           1521.2  -4.8%       -0.0%        +1.9%      +1.9%
+data__vtrpose_xlu__r16             xlu            138.3  -67.3%      -0.5%        +25.9%     +25.5%
+data__vtrpose_xlu__r16             mreg          1518.1  -71.8%      +0.8%        -0.2%      +0.2%
+data__vtrpose_xlu__r16             sum           1658.6  -71.4%      +0.7%        +1.9%      +2.3%

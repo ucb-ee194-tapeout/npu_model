@@ -1,0 +1,1498 @@
+2026-12-05 10:08:40 begin: 374 tests, MAXCHAINS=12 MAXJ=8
+2026-12-05 10:08:40 start sim additivity__mxu0_matmul_pop__r32__a_only
+2026-12-05 10:10:41 start sim additivity__mxu0_matmul_pop__r32__back_to_back
+2026-12-05 10:11:44 start sim additivity__mxu0_matmul_pop__r32__b_only
+2026-12-05 10:12:14 start sim additivity__mxu0_matmul_pop__r32__long
+2026-12-05 10:12:44 start sim additivity__mxu0_matmul_pop__r8__back_to_back
+2026-12-05 10:13:14 start sim additivity__mxu0_matmul_pop__r8__b_only
+2026-12-05 10:13:45 start sim additivity__mxu0_matmul_pop__r8__idle
+2026-12-05 10:14:15 start sim additivity__mxu0_matmul_pop__r8__long
+2026-12-05 10:14:45 start sim additivity__mxu0_matmul_pop__r8__overlap
+2026-12-05 10:15:15 start sim additivity__mxu0_matmul_pop__r8__a_only
+2026-12-05 10:15:46 start sim additivity__mxu0_matmul_pop__r32__idle
+2026-12-05 10:16:16 start sim additivity__mxu0_matmul_pop__r32__overlap
+2026-12-05 10:21:46 end sim additivity__mxu0_matmul_pop__r32__b_only PASS
+2026-12-05 10:22:02 start joules additivity__mxu0_matmul_pop__r32__b_only
+2026-12-05 10:23:28 end sim additivity__mxu0_matmul_pop__r8__b_only PASS
+2026-12-05 10:23:45 start joules additivity__mxu0_matmul_pop__r8__b_only
+2026-12-05 10:24:13 end sim additivity__mxu0_matmul_pop__r8__idle PASS
+2026-12-05 10:24:24 end sim additivity__mxu0_matmul_pop__r8__back_to_back PASS
+2026-12-05 10:24:30 start joules additivity__mxu0_matmul_pop__r8__idle
+2026-12-05 10:24:39 start joules additivity__mxu0_matmul_pop__r8__back_to_back
+2026-12-05 10:25:24 end sim additivity__mxu0_matmul_pop__r8__long PASS
+2026-12-05 10:25:40 start joules additivity__mxu0_matmul_pop__r8__long
+2026-12-05 10:27:14 end sim additivity__mxu0_matmul_pop__r32__a_only PASS
+2026-12-05 10:27:15 end sim additivity__mxu0_matmul_pop__r8__overlap PASS
+2026-12-05 10:27:17 end sim additivity__mxu0_matmul_pop__r32__idle PASS
+2026-12-05 10:27:17 end sim additivity__mxu0_matmul_pop__r8__a_only PASS
+2026-12-05 10:27:32 start joules additivity__mxu0_matmul_pop__r32__a_only
+2026-12-05 10:27:32 start joules additivity__mxu0_matmul_pop__r32__idle
+2026-12-05 10:27:32 start joules additivity__mxu0_matmul_pop__r8__overlap
+2026-12-05 10:28:13 end sim additivity__mxu0_matmul_pop__r32__long PASS
+2026-12-05 10:30:01 end sim additivity__mxu0_matmul_pop__r32__back_to_back PASS
+2026-12-05 10:32:47 end sim additivity__mxu0_matmul_pop__r32__overlap PASS
+2026-12-05 11:51:30 end joules additivity__mxu0_matmul_pop__r8__b_only OK
+2026-12-05 11:51:30 start sim additivity__mxu0_matmul_push__r32__a_only
+2026-12-05 11:51:48 start joules additivity__mxu0_matmul_pop__r32__overlap
+2026-12-05 11:52:37 end joules additivity__mxu0_matmul_pop__r8__idle OK
+2026-12-05 11:52:37 start sim additivity__mxu0_matmul_push__r32__back_to_back
+2026-12-05 11:52:54 start joules additivity__mxu0_matmul_pop__r32__long
+2026-12-05 11:54:23 end joules additivity__mxu0_matmul_pop__r32__b_only OK
+2026-12-05 11:54:23 start sim additivity__mxu0_matmul_push__r32__b_only
+2026-12-05 11:54:42 start joules additivity__mxu0_matmul_pop__r32__back_to_back
+2026-12-05 11:55:24 end joules additivity__mxu0_matmul_pop__r8__back_to_back OK
+2026-12-05 11:55:24 start sim additivity__mxu0_matmul_push__r32__idle
+2026-12-05 11:55:59 start joules additivity__mxu0_matmul_pop__r8__a_only
+2026-12-05 11:56:47 end joules additivity__mxu0_matmul_pop__r8__long OK
+2026-12-05 11:56:47 start sim additivity__mxu0_matmul_push__r32__long
+2026-12-05 11:59:48 end joules additivity__mxu0_matmul_pop__r32__idle OK
+2026-12-05 11:59:48 start sim additivity__mxu0_matmul_push__r32__overlap
+2026-12-05 12:00:31 end joules additivity__mxu0_matmul_pop__r8__overlap OK
+2026-12-05 12:00:31 start sim additivity__mxu0_matmul_push__r8__a_only
+2026-12-05 12:02:13 end joules additivity__mxu0_matmul_pop__r32__a_only OK
+2026-12-05 12:02:13 start sim additivity__mxu0_matmul_push__r8__back_to_back
+2026-12-05 12:05:24 end sim additivity__mxu0_matmul_push__r32__b_only PASS
+2026-12-05 12:05:39 start joules additivity__mxu0_matmul_push__r32__b_only
+2026-12-05 12:06:32 end sim additivity__mxu0_matmul_push__r32__idle PASS
+2026-12-05 12:06:48 start joules additivity__mxu0_matmul_push__r32__idle
+2026-12-05 12:08:21 end sim additivity__mxu0_matmul_push__r32__a_only PASS
+2026-12-05 12:08:37 start joules additivity__mxu0_matmul_push__r32__a_only
+2026-12-05 12:10:03 end sim additivity__mxu0_matmul_push__r32__back_to_back PASS
+2026-12-05 12:10:19 start joules additivity__mxu0_matmul_push__r32__back_to_back
+2026-12-05 12:11:57 end sim additivity__mxu0_matmul_push__r8__a_only PASS
+2026-12-05 12:13:56 end sim additivity__mxu0_matmul_push__r32__long PASS
+2026-12-05 12:14:22 end sim additivity__mxu0_matmul_push__r8__back_to_back PASS
+2026-12-05 12:16:44 end sim additivity__mxu0_matmul_push__r32__overlap PASS
+2026-12-05 13:21:09 end joules additivity__mxu0_matmul_pop__r32__overlap OK
+2026-12-05 13:21:09 start sim additivity__mxu0_matmul_push__r8__b_only
+2026-12-05 13:21:35 start joules additivity__mxu0_matmul_push__r32__long
+2026-12-05 13:23:38 end joules additivity__mxu0_matmul_pop__r32__long OK
+2026-12-05 13:23:38 start sim additivity__mxu0_matmul_push__r8__idle
+2026-12-05 13:23:59 start joules additivity__mxu0_matmul_push__r8__a_only
+2026-12-05 13:27:27 end joules additivity__mxu0_matmul_pop__r8__a_only OK
+2026-12-05 13:27:27 start sim additivity__mxu0_matmul_push__r8__long
+2026-12-05 13:27:44 start joules additivity__mxu0_matmul_push__r32__overlap
+2026-12-05 13:29:20 end joules additivity__mxu0_matmul_pop__r32__back_to_back OK
+2026-12-05 13:29:20 start sim additivity__mxu0_matmul_push__r8__overlap
+2026-12-05 13:29:42 start joules additivity__mxu0_matmul_push__r8__back_to_back
+2026-12-05 13:31:52 end sim additivity__mxu0_matmul_push__r8__b_only PASS
+2026-12-05 13:34:17 end sim additivity__mxu0_matmul_push__r8__idle PASS
+2026-12-05 13:36:38 end joules additivity__mxu0_matmul_push__r32__b_only OK
+2026-12-05 13:36:38 start sim additivity__mxu0_push_matmul__r32__a_only
+2026-12-05 13:37:08 end joules additivity__mxu0_matmul_push__r32__idle OK
+2026-12-05 13:37:09 start joules additivity__mxu0_matmul_push__r8__b_only
+2026-12-05 13:37:23 start sim additivity__mxu0_push_matmul__r32__back_to_back
+2026-12-05 13:37:34 start joules additivity__mxu0_matmul_push__r8__idle
+2026-12-05 13:39:54 end sim additivity__mxu0_matmul_push__r8__long PASS
+2026-12-05 13:40:15 end joules additivity__mxu0_matmul_push__r32__a_only OK
+2026-12-05 13:40:15 start sim additivity__mxu0_push_matmul__r32__b_only
+2026-12-05 13:40:39 end sim additivity__mxu0_matmul_push__r8__overlap PASS
+2026-12-05 13:40:44 end joules additivity__mxu0_matmul_push__r32__back_to_back OK
+2026-12-05 13:40:51 start joules additivity__mxu0_matmul_push__r8__long
+2026-12-05 13:41:15 start joules additivity__mxu0_matmul_push__r8__overlap
+2026-12-05 13:41:32 start sim additivity__mxu0_push_matmul__r32__idle
+2026-12-05 13:47:35 end sim additivity__mxu0_push_matmul__r32__a_only PASS
+2026-12-05 13:53:20 end sim additivity__mxu0_push_matmul__r32__idle PASS
+2026-12-05 13:54:19 end sim additivity__mxu0_push_matmul__r32__back_to_back PASS
+2026-12-05 13:57:54 end sim additivity__mxu0_push_matmul__r32__b_only PASS
+2026-12-05 14:53:09 end joules additivity__mxu0_matmul_push__r32__long OK
+2026-12-05 14:53:09 start sim additivity__mxu0_push_matmul__r32__long
+2026-12-05 14:53:33 start joules additivity__mxu0_push_matmul__r32__b_only
+2026-12-05 14:55:27 end joules additivity__mxu0_matmul_push__r8__a_only OK
+2026-12-05 14:55:27 start sim additivity__mxu0_push_matmul__r32__overlap
+2026-12-05 14:55:56 start joules additivity__mxu0_push_matmul__r32__a_only
+2026-12-05 14:57:57 end joules additivity__mxu0_matmul_push__r32__overlap OK
+2026-12-05 14:57:57 start sim additivity__mxu0_push_matmul__r8__a_only
+2026-12-05 14:58:20 start joules additivity__mxu0_push_matmul__r32__back_to_back
+2026-12-05 15:05:00 end joules additivity__mxu0_matmul_push__r8__back_to_back OK
+2026-12-05 15:05:00 start sim additivity__mxu0_push_matmul__r8__back_to_back
+2026-12-05 15:05:21 start joules additivity__mxu0_push_matmul__r32__idle
+2026-12-05 15:06:23 end joules additivity__mxu0_matmul_push__r8__b_only OK
+2026-12-05 15:06:23 start sim additivity__mxu0_push_matmul__r8__b_only
+2026-12-05 15:08:53 end sim additivity__mxu0_push_matmul__r8__a_only PASS
+2026-12-05 15:09:09 start joules additivity__mxu0_push_matmul__r8__a_only
+2026-12-05 15:09:37 end joules additivity__mxu0_matmul_push__r8__idle OK
+2026-12-05 15:09:37 start sim additivity__mxu0_push_matmul__r8__idle
+2026-12-05 15:12:32 end sim additivity__mxu0_push_matmul__r32__long PASS
+2026-12-05 15:12:47 end joules additivity__mxu0_matmul_push__r8__long OK
+2026-12-05 15:12:47 start sim additivity__mxu0_push_matmul__r8__long
+2026-12-05 15:12:48 start joules additivity__mxu0_push_matmul__r32__long
+2026-12-05 15:13:00 end joules additivity__mxu0_matmul_push__r8__overlap OK
+2026-12-05 15:13:22 start sim additivity__mxu0_push_matmul__r8__overlap
+2026-12-05 15:13:23 end sim additivity__mxu0_push_matmul__r32__overlap PASS
+2026-12-05 15:13:39 start joules additivity__mxu0_push_matmul__r32__overlap
+2026-12-05 15:16:37 end sim additivity__mxu0_push_matmul__r8__back_to_back PASS
+2026-12-05 15:16:53 start joules additivity__mxu0_push_matmul__r8__back_to_back
+2026-12-05 15:18:03 end sim additivity__mxu0_push_matmul__r8__b_only PASS
+2026-12-05 15:20:23 end sim additivity__mxu0_push_matmul__r8__idle PASS
+2026-12-05 15:25:11 end sim additivity__mxu0_push_matmul__r8__long PASS
+2026-12-05 15:25:35 end sim additivity__mxu0_push_matmul__r8__overlap PASS
+2026-12-05 16:26:06 end joules additivity__mxu0_push_matmul__r32__b_only OK
+2026-12-05 16:26:06 start sim additivity__mxu1_matmul_pop__r32__a_only
+2026-12-05 16:26:22 start joules additivity__mxu0_push_matmul__r8__idle
+2026-12-05 16:30:46 end joules additivity__mxu0_push_matmul__r32__a_only OK
+2026-12-05 16:30:46 start sim additivity__mxu1_matmul_pop__r32__back_to_back
+2026-12-05 16:31:06 start joules additivity__mxu0_push_matmul__r8__b_only
+2026-12-05 16:34:07 end joules additivity__mxu0_push_matmul__r32__back_to_back OK
+2026-12-05 16:34:07 start sim additivity__mxu1_matmul_pop__r32__b_only
+2026-12-05 16:34:31 start joules additivity__mxu0_push_matmul__r8__long
+2026-12-05 16:37:36 end joules additivity__mxu0_push_matmul__r8__a_only OK
+2026-12-05 16:37:36 start sim additivity__mxu1_matmul_pop__r32__idle
+2026-12-05 16:37:56 start joules additivity__mxu0_push_matmul__r8__overlap
+2026-12-05 16:38:57 end joules additivity__mxu0_push_matmul__r32__idle OK
+2026-12-05 16:38:57 start sim additivity__mxu1_matmul_pop__r32__long
+2026-12-05 16:42:34 end sim additivity__mxu1_matmul_pop__r32__a_only PASS
+2026-12-05 16:42:50 start joules additivity__mxu1_matmul_pop__r32__a_only
+2026-12-05 16:43:25 end joules additivity__mxu0_push_matmul__r32__long OK
+2026-12-05 16:43:25 start sim additivity__mxu1_matmul_pop__r32__overlap
+2026-12-05 16:44:17 end joules additivity__mxu0_push_matmul__r32__overlap OK
+2026-12-05 16:44:17 start sim additivity__mxu1_matmul_pop__r8__a_only
+2026-12-05 16:45:09 end sim additivity__mxu1_matmul_pop__r32__b_only PASS
+2026-12-05 16:45:25 start joules additivity__mxu1_matmul_pop__r32__b_only
+2026-12-05 16:47:54 end sim additivity__mxu1_matmul_pop__r32__back_to_back PASS
+2026-12-05 16:48:09 start joules additivity__mxu1_matmul_pop__r32__back_to_back
+2026-12-05 16:48:09 end joules additivity__mxu0_push_matmul__r8__back_to_back OK
+2026-12-05 16:48:09 start sim additivity__mxu1_matmul_pop__r8__back_to_back
+2026-12-05 16:48:10 end sim additivity__mxu1_matmul_pop__r32__idle PASS
+2026-12-05 16:48:26 start joules additivity__mxu1_matmul_pop__r32__idle
+2026-12-05 16:55:11 end sim additivity__mxu1_matmul_pop__r32__long PASS
+2026-12-05 16:56:02 end sim additivity__mxu1_matmul_pop__r8__a_only PASS
+2026-12-05 16:59:39 end sim additivity__mxu1_matmul_pop__r32__overlap PASS
+2026-12-05 17:00:23 end sim additivity__mxu1_matmul_pop__r8__back_to_back PASS
+2026-12-05 17:53:46 end joules additivity__mxu0_push_matmul__r8__idle OK
+2026-12-05 17:53:46 start sim additivity__mxu1_matmul_pop__r8__b_only
+2026-12-05 17:54:11 start joules additivity__mxu1_matmul_pop__r32__long
+2026-12-05 18:00:45 end joules additivity__mxu0_push_matmul__r8__b_only OK
+2026-12-05 18:00:45 start sim additivity__mxu1_matmul_pop__r8__idle
+2026-12-05 18:01:02 start joules additivity__mxu1_matmul_pop__r8__back_to_back
+2026-12-05 18:04:38 end sim additivity__mxu1_matmul_pop__r8__b_only PASS
+2026-12-05 18:06:14 end joules additivity__mxu0_push_matmul__r8__long OK
+2026-12-05 18:06:14 start sim additivity__mxu1_matmul_pop__r8__long
+2026-12-05 18:06:34 start joules additivity__mxu1_matmul_pop__r8__b_only
+2026-12-05 18:07:30 end joules additivity__mxu0_push_matmul__r8__overlap OK
+2026-12-05 18:07:30 start sim additivity__mxu1_matmul_pop__r8__overlap
+2026-12-05 18:07:58 start joules additivity__mxu1_matmul_pop__r32__overlap
+2026-12-05 18:10:02 end joules additivity__mxu1_matmul_pop__r32__a_only OK
+2026-12-05 18:10:02 start sim additivity__mxu1_matmul_push__r32__a_only
+2026-12-05 18:10:22 start joules additivity__mxu1_matmul_pop__r8__a_only
+2026-12-05 18:10:43 end joules additivity__mxu1_matmul_pop__r32__b_only OK
+2026-12-05 18:10:43 start sim additivity__mxu1_matmul_push__r32__back_to_back
+2026-12-05 18:11:41 end sim additivity__mxu1_matmul_pop__r8__idle PASS
+2026-12-05 18:11:57 start joules additivity__mxu1_matmul_pop__r8__idle
+2026-12-05 18:13:09 end joules additivity__mxu1_matmul_pop__r32__idle OK
+2026-12-05 18:13:09 start sim additivity__mxu1_matmul_push__r32__b_only
+2026-12-05 18:18:52 end joules additivity__mxu1_matmul_pop__r32__back_to_back OK
+2026-12-05 18:18:52 start sim additivity__mxu1_matmul_push__r32__idle
+2026-12-05 18:19:01 end sim additivity__mxu1_matmul_pop__r8__long PASS
+2026-12-05 18:19:17 start joules additivity__mxu1_matmul_pop__r8__long
+2026-12-05 18:20:28 end sim additivity__mxu1_matmul_pop__r8__overlap PASS
+2026-12-05 18:20:43 start joules additivity__mxu1_matmul_pop__r8__overlap
+2026-12-05 18:24:21 end sim additivity__mxu1_matmul_push__r32__b_only PASS
+2026-12-05 18:27:51 end sim additivity__mxu1_matmul_push__r32__a_only PASS
+2026-12-05 18:28:19 end sim additivity__mxu1_matmul_push__r32__back_to_back PASS
+2026-12-05 18:30:40 end sim additivity__mxu1_matmul_push__r32__idle PASS
+2026-12-05 19:24:18 end joules additivity__mxu1_matmul_pop__r32__long OK
+2026-12-05 19:24:18 start sim additivity__mxu1_matmul_push__r32__long
+2026-12-05 19:24:37 start joules additivity__mxu1_matmul_push__r32__back_to_back
+2026-12-05 19:26:02 end joules additivity__mxu1_matmul_pop__r8__back_to_back OK
+2026-12-05 19:26:02 start sim additivity__mxu1_matmul_push__r32__overlap
+2026-12-05 19:26:18 start joules additivity__mxu1_matmul_push__r32__idle
+2026-12-05 19:30:55 end joules additivity__mxu1_matmul_pop__r8__b_only OK
+2026-12-05 19:30:55 start sim additivity__mxu1_matmul_push__r8__a_only
+2026-12-05 19:31:22 start joules additivity__mxu1_matmul_push__r32__b_only
+2026-12-05 19:33:28 end joules additivity__mxu1_matmul_pop__r8__a_only OK
+2026-12-05 19:33:28 start sim additivity__mxu1_matmul_push__r8__back_to_back
+2026-12-05 19:33:50 start joules additivity__mxu1_matmul_push__r32__a_only
+2026-12-05 19:34:02 end joules additivity__mxu1_matmul_pop__r8__idle OK
+2026-12-05 19:34:07 start sim additivity__mxu1_matmul_push__r8__b_only
+2026-12-05 19:38:02 end joules additivity__mxu1_matmul_pop__r32__overlap OK
+2026-12-05 19:38:02 start sim additivity__mxu1_matmul_push__r8__idle
+2026-12-05 19:41:59 end sim additivity__mxu1_matmul_push__r32__long PASS
+2026-12-05 19:42:17 start joules additivity__mxu1_matmul_push__r32__long
+2026-12-05 19:43:06 end joules additivity__mxu1_matmul_pop__r8__long OK
+2026-12-05 19:43:06 start sim additivity__mxu1_matmul_push__r8__long
+2026-12-05 19:44:09 end sim additivity__mxu1_matmul_push__r32__overlap PASS
+2026-12-05 19:44:25 start joules additivity__mxu1_matmul_push__r32__overlap
+2026-12-05 19:45:35 end sim additivity__mxu1_matmul_push__r8__a_only PASS
+2026-12-05 19:45:52 start joules additivity__mxu1_matmul_push__r8__a_only
+2026-12-05 19:46:38 end joules additivity__mxu1_matmul_pop__r8__overlap OK
+2026-12-05 19:46:38 start sim additivity__mxu1_matmul_push__r8__overlap
+2026-12-05 19:47:20 end sim additivity__mxu1_matmul_push__r8__b_only PASS
+2026-12-05 19:47:40 start joules additivity__mxu1_matmul_push__r8__b_only
+2026-12-05 19:47:46 end sim additivity__mxu1_matmul_push__r8__back_to_back PASS
+2026-12-05 19:50:36 end sim additivity__mxu1_matmul_push__r8__idle PASS
+2026-12-05 19:56:37 end sim additivity__mxu1_matmul_push__r8__long PASS
+2026-12-05 19:59:46 end sim additivity__mxu1_matmul_push__r8__overlap PASS
+2026-12-05 21:00:47 end joules additivity__mxu1_matmul_push__r32__back_to_back OK
+2026-12-05 21:00:47 start sim additivity__mxu1_push_matmul__r32__a_only
+2026-12-05 21:01:13 start joules additivity__mxu1_matmul_push__r8__overlap
+2026-12-05 21:01:57 end joules additivity__mxu1_matmul_push__r32__idle OK
+2026-12-05 21:01:57 start sim additivity__mxu1_push_matmul__r32__back_to_back
+2026-12-05 21:02:16 start joules additivity__mxu1_matmul_push__r8__idle
+2026-12-05 21:05:49 end joules additivity__mxu1_matmul_push__r32__b_only OK
+2026-12-05 21:05:49 start sim additivity__mxu1_push_matmul__r32__b_only
+2026-12-05 21:06:09 start joules additivity__mxu1_matmul_push__r8__back_to_back
+2026-12-05 21:13:00 end sim additivity__mxu1_push_matmul__r32__a_only PASS
+2026-12-05 21:14:22 end joules additivity__mxu1_matmul_push__r32__a_only OK
+2026-12-05 21:14:22 start sim additivity__mxu1_push_matmul__r32__idle
+2026-12-05 21:14:56 start joules additivity__mxu1_push_matmul__r32__a_only
+2026-12-05 21:16:16 end joules additivity__mxu1_matmul_push__r8__a_only OK
+2026-12-05 21:16:16 start sim additivity__mxu1_push_matmul__r32__long
+2026-12-05 21:16:37 start joules additivity__mxu1_matmul_push__r8__long
+2026-12-05 21:17:03 end joules additivity__mxu1_matmul_push__r8__b_only OK
+2026-12-05 21:17:03 start sim additivity__mxu1_push_matmul__r32__overlap
+2026-12-05 21:18:40 end joules additivity__mxu1_matmul_push__r32__long OK
+2026-12-05 21:18:40 start sim additivity__mxu1_push_matmul__r8__a_only
+2026-12-05 21:21:20 end sim additivity__mxu1_push_matmul__r32__back_to_back PASS
+2026-12-05 21:21:37 start joules additivity__mxu1_push_matmul__r32__back_to_back
+2026-12-05 21:21:45 end joules additivity__mxu1_matmul_push__r32__overlap OK
+2026-12-05 21:21:45 start sim additivity__mxu1_push_matmul__r8__back_to_back
+2026-12-05 21:25:03 end sim additivity__mxu1_push_matmul__r32__b_only PASS
+2026-12-05 21:25:19 start joules additivity__mxu1_push_matmul__r32__b_only
+2026-12-05 21:26:33 end sim additivity__mxu1_push_matmul__r32__idle PASS
+2026-12-05 21:26:49 start joules additivity__mxu1_push_matmul__r32__idle
+2026-12-05 21:30:06 end sim additivity__mxu1_push_matmul__r8__a_only PASS
+2026-12-05 21:34:09 end sim additivity__mxu1_push_matmul__r32__overlap PASS
+2026-12-05 21:34:34 end sim additivity__mxu1_push_matmul__r8__back_to_back PASS
+2026-12-05 21:35:13 end sim additivity__mxu1_push_matmul__r32__long PASS
+2026-12-05 22:31:52 end joules additivity__mxu1_matmul_push__r8__overlap OK
+2026-12-05 22:31:52 start sim additivity__mxu1_push_matmul__r8__b_only
+2026-12-05 22:31:58 end joules additivity__mxu1_matmul_push__r8__idle OK
+2026-12-05 22:32:14 start joules additivity__mxu1_push_matmul__r32__long
+2026-12-05 22:32:28 start joules additivity__mxu1_push_matmul__r8__a_only
+2026-12-05 22:33:04 start sim additivity__mxu1_push_matmul__r8__idle
+2026-12-05 22:37:23 end joules additivity__mxu1_matmul_push__r8__back_to_back OK
+2026-12-05 22:37:23 start sim additivity__mxu1_push_matmul__r8__long
+2026-12-05 22:37:48 start joules additivity__mxu1_push_matmul__r32__overlap
+2026-12-05 22:44:58 end sim additivity__mxu1_push_matmul__r8__idle PASS
+2026-12-05 22:45:35 end sim additivity__mxu1_push_matmul__r8__b_only PASS
+2026-12-05 22:46:48 end joules additivity__mxu1_matmul_push__r8__long OK
+2026-12-05 22:46:48 start sim additivity__mxu1_push_matmul__r8__overlap
+2026-12-05 22:47:11 start joules additivity__mxu1_push_matmul__r8__b_only
+2026-12-05 22:48:29 end joules additivity__mxu1_push_matmul__r32__a_only OK
+2026-12-05 22:48:29 start sim background__delay__t1024_kmin
+2026-12-05 22:48:55 start joules additivity__mxu1_push_matmul__r8__back_to_back
+2026-12-05 22:50:21 end sim additivity__mxu1_push_matmul__r8__long PASS
+2026-12-05 22:56:36 end joules additivity__mxu1_push_matmul__r32__back_to_back OK
+2026-12-05 22:56:36 start sim background__delay__t16384_kmin
+2026-12-05 22:56:55 start joules additivity__mxu1_push_matmul__r8__idle
+2026-12-05 22:59:46 end sim background__delay__t1024_kmin PASS
+2026-12-05 22:59:52 end joules additivity__mxu1_push_matmul__r32__idle OK
+2026-12-05 22:59:52 start sim background__delay__t4096_k1024
+2026-12-05 23:00:18 start joules additivity__mxu1_push_matmul__r8__long
+2026-12-05 23:00:54 end sim additivity__mxu1_push_matmul__r8__overlap PASS
+2026-12-05 23:02:38 end joules additivity__mxu1_push_matmul__r32__b_only OK
+2026-12-05 23:02:38 start sim background__delay__t4096_k64
+2026-12-05 23:03:02 start joules background__delay__t1024_kmin
+2026-12-05 23:06:56 end sim background__delay__t16384_kmin PASS
+2026-12-05 23:12:36 end sim background__delay__t4096_k1024 PASS
+2026-12-05 23:13:26 end sim background__delay__t4096_k64 PASS
+2026-12-06 00:01:48 end joules additivity__mxu1_push_matmul__r8__a_only OK
+2026-12-06 00:01:48 start sim background__delay__t4096_kmin
+2026-12-06 00:02:06 start joules background__delay__t4096_k64
+2026-12-06 00:08:58 end joules additivity__mxu1_push_matmul__r32__long OK
+2026-12-06 00:08:58 start sim background__dma_load__x1
+2026-12-06 00:09:18 start joules background__delay__t16384_kmin
+2026-12-06 00:12:48 end sim background__delay__t4096_kmin PASS
+2026-12-06 00:17:12 end joules additivity__mxu1_push_matmul__r8__b_only OK
+2026-12-06 00:17:12 start sim background__dma_load__x4
+2026-12-06 00:17:29 end joules additivity__mxu1_push_matmul__r32__overlap OK
+2026-12-06 00:17:37 start joules additivity__mxu1_push_matmul__r8__overlap
+2026-12-06 00:17:55 start joules background__delay__t4096_k1024
+2026-12-06 00:18:26 start sim background__dma_store__x1
+2026-12-06 00:19:03 end joules additivity__mxu1_push_matmul__r8__back_to_back OK
+2026-12-06 00:19:03 start sim background__dma_store__x4
+2026-12-06 00:19:25 start joules background__delay__t4096_kmin
+2026-12-06 00:21:10 end sim background__dma_load__x1 PASS
+2026-12-06 00:25:16 end joules additivity__mxu1_push_matmul__r8__idle OK
+2026-12-06 00:25:16 start sim background__scalar__t4096
+2026-12-06 00:25:47 start joules background__dma_load__x1
+2026-12-06 00:30:50 end sim background__dma_store__x1 PASS
+2026-12-06 00:31:02 end sim background__dma_load__x4 PASS
+2026-12-06 00:31:04 end joules additivity__mxu1_push_matmul__r8__long OK
+2026-12-06 00:31:04 start sim data__vadd_bf16__r16__narrow_s1
+2026-12-06 00:31:27 start joules background__dma_store__x1
+2026-12-06 00:32:24 end sim background__dma_store__x4 PASS
+2026-12-06 00:43:34 end sim data__vadd_bf16__r16__narrow_s1 PASS
+2026-12-06 00:48:08 end sim background__scalar__t4096 PASS
+2026-12-06 00:54:08 end joules background__delay__t1024_kmin OK
+2026-12-06 00:54:08 start sim data__vadd_bf16__r16__narrow_s2
+2026-12-06 00:54:24 start joules background__scalar__t4096
+2026-12-06 01:05:58 end sim data__vadd_bf16__r16__narrow_s2 PASS
+2026-12-06 01:49:08 end joules additivity__mxu1_push_matmul__r8__overlap OK
+2026-12-06 01:49:08 start sim data__vadd_bf16__r16__wide_s1
+2026-12-06 01:49:25 start joules background__dma_store__x4
+2026-12-06 01:49:33 end joules background__delay__t4096_k64 OK
+2026-12-06 01:49:53 start joules data__vadd_bf16__r16__narrow_s1
+2026-12-06 01:50:16 start sim data__vadd_bf16__r16__wide_s2
+2026-12-06 01:59:53 end joules background__delay__t16384_kmin OK
+2026-12-06 01:59:53 start sim data__vadd_bf16__r16__zeros_s1
+2026-12-06 02:00:19 end sim data__vadd_bf16__r16__wide_s1 PASS
+2026-12-06 02:00:21 start joules data__vadd_bf16__r16__narrow_s2
+2026-12-06 02:01:40 end sim data__vadd_bf16__r16__wide_s2 PASS
+2026-12-06 02:09:00 end joules background__delay__t4096_kmin OK
+2026-12-06 02:09:00 start sim data__vexp_bf16__r16__narrow_s1
+2026-12-06 02:09:18 start joules data__vadd_bf16__r16__wide_s2
+2026-12-06 02:11:47 end sim data__vadd_bf16__r16__zeros_s1 PASS
+2026-12-06 02:20:48 end sim data__vexp_bf16__r16__narrow_s1 PASS
+2026-12-06 03:02:22 end joules background__delay__t4096_k1024 OK
+2026-12-06 03:02:22 start sim data__vexp_bf16__r16__narrow_s2
+2026-12-06 03:02:40 start joules data__vadd_bf16__r16__wide_s1
+2026-12-06 03:14:19 end sim data__vexp_bf16__r16__narrow_s2 PASS
+2026-12-06 03:35:19 end joules data__vadd_bf16__r16__narrow_s1 OK
+2026-12-06 03:35:19 start sim data__vexp_bf16__r16__wide_s1
+2026-12-06 03:35:37 start joules data__vexp_bf16__r16__narrow_s2
+2026-12-06 03:39:53 end joules background__scalar__t4096 OK
+2026-12-06 03:39:53 start sim data__vexp_bf16__r16__wide_s2
+2026-12-06 03:40:15 start joules background__dma_load__x4
+2026-12-06 03:46:46 end joules data__vadd_bf16__r16__narrow_s2 OK
+2026-12-06 03:46:46 start sim data__vexp_bf16__r16__zeros_s1
+2026-12-06 03:47:11 start joules data__vexp_bf16__r16__narrow_s1
+2026-12-06 03:47:46 end sim data__vexp_bf16__r16__wide_s1 PASS
+2026-12-06 03:51:45 end sim data__vexp_bf16__r16__wide_s2 PASS
+2026-12-06 03:56:11 end joules data__vadd_bf16__r16__wide_s2 OK
+2026-12-06 03:56:11 start sim data__vload__r16__narrow_s1
+2026-12-06 03:56:29 start joules data__vadd_bf16__r16__zeros_s1
+2026-12-06 03:57:49 end sim data__vexp_bf16__r16__zeros_s1 PASS
+2026-12-06 04:07:47 end sim data__vload__r16__narrow_s1 PASS
+2026-12-06 04:52:19 end joules data__vadd_bf16__r16__wide_s1 OK
+2026-12-06 04:52:19 start sim data__vload__r16__narrow_s2
+2026-12-06 04:52:46 start joules data__vexp_bf16__r16__wide_s2
+2026-12-06 04:53:39 end joules background__dma_load__x1 OK
+2026-12-06 04:53:39 start sim data__vload__r16__wide_s1
+2026-12-06 04:54:06 start joules data__vload__r16__narrow_s1
+2026-12-06 04:57:10 end joules background__dma_store__x1 OK
+2026-12-06 04:57:10 start sim data__vload__r16__wide_s2
+2026-12-06 04:57:30 start joules data__vexp_bf16__r16__zeros_s1
+2026-12-06 05:03:53 end sim data__vload__r16__narrow_s2 PASS
+2026-12-06 05:05:21 end sim data__vload__r16__wide_s1 PASS
+2026-12-06 05:08:16 end sim data__vload__r16__wide_s2 PASS
+2026-12-06 05:22:30 end joules data__vexp_bf16__r16__narrow_s2 OK
+2026-12-06 05:22:30 start sim data__vload__r16__zeros_s1
+2026-12-06 05:22:49 start joules data__vexp_bf16__r16__wide_s1
+2026-12-06 05:32:32 end joules data__vexp_bf16__r16__narrow_s1 OK
+2026-12-06 05:32:32 start sim data__vmatmul_acc_mxu0__r16__narrow_s1
+2026-12-06 05:32:53 start joules data__vload__r16__narrow_s2
+2026-12-06 05:33:13 end sim data__vload__r16__zeros_s1 PASS
+2026-12-06 05:41:06 end joules data__vadd_bf16__r16__zeros_s1 OK
+2026-12-06 05:41:06 start sim data__vmatmul_acc_mxu0__r16__narrow_s2
+2026-12-06 05:41:31 start joules data__vload__r16__zeros_s1
+2026-12-06 05:47:18 end sim data__vmatmul_acc_mxu0__r16__narrow_s1 PASS
+2026-12-06 05:55:23 end sim data__vmatmul_acc_mxu0__r16__narrow_s2 PASS
+2026-12-06 06:19:22 end joules background__dma_store__x4 OK
+2026-12-06 06:19:22 start sim data__vmatmul_acc_mxu0__r16__wide_s1
+2026-12-06 06:19:41 start joules data__vmatmul_acc_mxu0__r16__narrow_s2
+2026-12-06 06:34:17 end sim data__vmatmul_acc_mxu0__r16__wide_s1 PASS
+2026-12-06 06:38:32 end joules data__vload__r16__narrow_s1 OK
+2026-12-06 06:38:32 start sim data__vmatmul_acc_mxu0__r16__wide_s2
+2026-12-06 06:38:54 start joules data__vmatmul_acc_mxu0__r16__wide_s1
+2026-12-06 06:38:58 end joules data__vexp_bf16__r16__wide_s2 OK
+2026-12-06 06:39:11 start sim data__vmatmul_acc_mxu0__r16__zeros_s1
+2026-12-06 06:39:18 start joules data__vmatmul_acc_mxu0__r16__narrow_s1
+2026-12-06 06:43:07 end joules data__vexp_bf16__r16__zeros_s1 OK
+2026-12-06 06:43:07 start sim data__vmatmul_acc_mxu1__r16__narrow_s1
+2026-12-06 06:43:38 start joules data__vload__r16__wide_s2
+2026-12-06 06:49:56 end sim data__vmatmul_acc_mxu0__r16__zeros_s1 PASS
+2026-12-06 06:52:32 end sim data__vmatmul_acc_mxu0__r16__wide_s2 PASS
+2026-12-06 06:57:59 end sim data__vmatmul_acc_mxu1__r16__narrow_s1 PASS
+2026-12-06 07:08:57 end joules data__vexp_bf16__r16__wide_s1 OK
+2026-12-06 07:08:57 start sim data__vmatmul_acc_mxu1__r16__narrow_s2
+2026-12-06 07:09:16 start joules data__vmatmul_acc_mxu1__r16__narrow_s1
+2026-12-06 07:19:10 end joules data__vload__r16__narrow_s2 OK
+2026-12-06 07:19:10 start sim data__vmatmul_acc_mxu1__r16__wide_s1
+2026-12-06 07:19:30 start joules data__vmatmul_acc_mxu0__r16__wide_s2
+2026-12-06 07:23:01 end sim data__vmatmul_acc_mxu1__r16__narrow_s2 PASS
+2026-12-06 07:26:17 end joules data__vload__r16__zeros_s1 OK
+2026-12-06 07:26:17 start sim data__vmatmul_acc_mxu1__r16__wide_s2
+2026-12-06 07:26:37 start joules data__vmatmul_acc_mxu0__r16__zeros_s1
+2026-12-06 07:33:44 end sim data__vmatmul_acc_mxu1__r16__wide_s1 PASS
+2026-12-06 07:41:11 end sim data__vmatmul_acc_mxu1__r16__wide_s2 PASS
+2026-12-06 08:12:20 end joules background__dma_load__x4 OK
+2026-12-06 08:12:20 start sim data__vmatmul_acc_mxu1__r16__zeros_s1
+2026-12-06 08:12:42 start joules data__vmatmul_acc_mxu1__r16__narrow_s2
+2026-12-06 08:23:01 end sim data__vmatmul_acc_mxu1__r16__zeros_s1 PASS
+2026-12-06 08:30:13 end joules data__vload__r16__wide_s2 OK
+2026-12-06 08:30:13 start sim data__vmatmul_mxu0__r16__narrow_s1
+2026-12-06 08:30:32 start joules data__vmatmul_acc_mxu1__r16__wide_s2
+2026-12-06 08:43:46 end sim data__vmatmul_mxu0__r16__narrow_s1 PASS
+2026-12-06 10:37:35 end joules data__vmatmul_acc_mxu0__r16__narrow_s2 OK
+2026-12-06 10:37:35 start sim data__vmatmul_mxu0__r16__narrow_s2
+2026-12-06 10:38:00 start joules data__vload__r16__wide_s1
+2026-12-06 10:49:51 end sim data__vmatmul_mxu0__r16__narrow_s2 PASS
+2026-12-06 10:54:16 end joules data__vmatmul_acc_mxu0__r16__wide_s1 OK
+2026-12-06 10:54:16 start sim data__vmatmul_mxu0__r16__wide_s1
+2026-12-06 10:54:46 start joules data__vmatmul_acc_mxu1__r16__zeros_s1
+2026-12-06 11:00:38 end joules data__vmatmul_acc_mxu0__r16__narrow_s1 OK
+2026-12-06 11:00:38 start sim data__vmatmul_mxu0__r16__wide_s2
+2026-12-06 11:01:08 start joules data__vmatmul_mxu0__r16__narrow_s2
+2026-12-06 11:06:02 end sim data__vmatmul_mxu0__r16__wide_s1 PASS
+2026-12-06 11:13:03 end sim data__vmatmul_mxu0__r16__wide_s2 PASS
+2026-12-06 11:24:56 end joules data__vmatmul_acc_mxu1__r16__narrow_s1 OK
+2026-12-06 11:24:56 start sim data__vmatmul_mxu0__r16__zeros_s1
+2026-12-06 11:25:12 start joules data__vmatmul_acc_mxu1__r16__wide_s1
+2026-12-06 11:34:31 end sim data__vmatmul_mxu0__r16__zeros_s1 PASS
+2026-12-06 11:34:45 end joules data__vmatmul_acc_mxu0__r16__wide_s2 OK
+2026-12-06 11:34:45 start sim data__vmatmul_mxu1__r16__narrow_s1
+2026-12-06 11:35:06 start joules data__vmatmul_mxu0__r16__zeros_s1
+2026-12-06 11:44:44 end joules data__vmatmul_acc_mxu0__r16__zeros_s1 OK
+2026-12-06 11:44:44 start sim data__vmatmul_mxu1__r16__narrow_s2
+2026-12-06 11:45:00 start joules data__vmatmul_mxu0__r16__wide_s2
+2026-12-06 11:48:14 end sim data__vmatmul_mxu1__r16__narrow_s1 PASS
+2026-12-06 11:58:26 end sim data__vmatmul_mxu1__r16__narrow_s2 PASS
+2026-12-06 12:13:16 end joules data__vload__r16__wide_s1 OK
+2026-12-06 12:13:16 start sim data__vmatmul_mxu1__r16__wide_s1
+2026-12-06 12:13:34 start joules data__vmatmul_mxu0__r16__narrow_s1
+2026-12-06 12:26:36 end joules data__vmatmul_acc_mxu1__r16__narrow_s2 OK
+2026-12-06 12:26:36 start sim data__vmatmul_mxu1__r16__wide_s2
+2026-12-06 12:26:45 end sim data__vmatmul_mxu1__r16__wide_s1 PASS
+2026-12-06 12:26:54 start joules data__vmatmul_mxu1__r16__narrow_s1
+2026-12-06 12:39:11 end sim data__vmatmul_mxu1__r16__wide_s2 PASS
+2026-12-06 12:40:07 end joules data__vmatmul_mxu0__r16__narrow_s2 OK
+2026-12-06 12:40:07 start sim data__vmatmul_mxu1__r16__zeros_s1
+2026-12-06 12:40:26 start joules data__vmatmul_mxu0__r16__wide_s1
+2026-12-06 12:41:22 end joules data__vmatmul_acc_mxu1__r16__wide_s2 OK
+2026-12-06 12:41:22 start sim data__vmatpop_bf16_acc_mxu0__r16__narrow_s1
+2026-12-06 12:41:42 start joules data__vmatmul_mxu1__r16__wide_s1
+2026-12-06 12:50:42 end sim data__vmatmul_mxu1__r16__zeros_s1 PASS
+2026-12-06 12:52:13 end sim data__vmatpop_bf16_acc_mxu0__r16__narrow_s1 PASS
+2026-12-06 13:16:43 end joules data__vmatmul_mxu0__r16__zeros_s1 OK
+2026-12-06 13:16:43 start sim data__vmatpop_bf16_acc_mxu0__r16__narrow_s2
+2026-12-06 13:16:59 start joules data__vmatmul_mxu1__r16__zeros_s1
+2026-12-06 13:26:15 end joules data__vmatmul_mxu0__r16__wide_s2 OK
+2026-12-06 13:26:15 start sim data__vmatpop_bf16_acc_mxu0__r16__wide_s1
+2026-12-06 13:26:48 start joules data__vmatmul_mxu1__r16__narrow_s2
+2026-12-06 13:27:39 end sim data__vmatpop_bf16_acc_mxu0__r16__narrow_s2 PASS
+2026-12-06 13:39:41 end sim data__vmatpop_bf16_acc_mxu0__r16__wide_s1 PASS
+2026-12-06 13:59:57 end joules data__vmatmul_mxu0__r16__narrow_s1 OK
+2026-12-06 13:59:57 start sim data__vmatpop_bf16_acc_mxu0__r16__wide_s2
+2026-12-06 14:00:24 start joules data__vmatmul_mxu1__r16__wide_s2
+2026-12-06 14:15:25 end sim data__vmatpop_bf16_acc_mxu0__r16__wide_s2 PASS
+2026-12-06 14:20:16 end joules data__vmatmul_mxu1__r16__narrow_s1 OK
+2026-12-06 14:20:16 start sim data__vmatpop_bf16_acc_mxu0__r16__zeros_s1
+2026-12-06 14:20:38 start joules data__vmatpop_bf16_acc_mxu0__r16__narrow_s1
+2026-12-06 14:31:28 end sim data__vmatpop_bf16_acc_mxu0__r16__zeros_s1 PASS
+2026-12-06 14:31:44 end joules data__vmatmul_mxu1__r16__wide_s1 OK
+2026-12-06 14:31:44 start sim data__vmatpop_bf16_acc_mxu1__r16__narrow_s1
+2026-12-06 14:32:02 start joules data__vmatpop_bf16_acc_mxu0__r16__narrow_s2
+2026-12-06 14:32:10 end joules data__vmatmul_mxu0__r16__wide_s1 OK
+2026-12-06 14:32:44 start joules data__vmatpop_bf16_acc_mxu0__r16__wide_s2
+2026-12-06 14:32:59 start sim data__vmatpop_bf16_acc_mxu1__r16__narrow_s2
+2026-12-06 14:43:17 end sim data__vmatpop_bf16_acc_mxu1__r16__narrow_s1 PASS
+2026-12-06 14:44:24 end sim data__vmatpop_bf16_acc_mxu1__r16__narrow_s2 PASS
+2026-12-06 15:13:10 end joules data__vmatmul_mxu1__r16__zeros_s1 OK
+2026-12-06 15:13:10 start sim data__vmatpop_bf16_acc_mxu1__r16__wide_s1
+2026-12-06 15:13:29 start joules data__vmatpop_bf16_acc_mxu0__r16__zeros_s1
+2026-12-06 15:24:35 end joules data__vmatmul_acc_mxu1__r16__zeros_s1 OK
+2026-12-06 15:24:35 start sim data__vmatpop_bf16_acc_mxu1__r16__wide_s2
+2026-12-06 15:24:57 start joules data__vmatpop_bf16_acc_mxu1__r16__narrow_s1
+2026-12-06 15:25:55 end sim data__vmatpop_bf16_acc_mxu1__r16__wide_s1 PASS
+2026-12-06 15:30:32 end joules data__vmatmul_mxu1__r16__narrow_s2 OK
+2026-12-06 15:30:32 start sim data__vmatpop_bf16_acc_mxu1__r16__zeros_s1
+2026-12-06 15:30:53 start joules data__vmatpop_bf16_acc_mxu1__r16__wide_s1
+2026-12-06 15:36:12 end sim data__vmatpop_bf16_acc_mxu1__r16__wide_s2 PASS
+2026-12-06 15:42:21 end sim data__vmatpop_bf16_acc_mxu1__r16__zeros_s1 PASS
+2026-12-06 15:49:04 end joules data__vmatmul_mxu1__r16__wide_s2 OK
+2026-12-06 15:49:04 start sim data__vmatpop_fp8_acc_mxu0__r16__narrow_s1
+2026-12-06 15:49:26 start joules data__vmatpop_bf16_acc_mxu1__r16__narrow_s2
+2026-12-06 15:57:57 end joules data__vmatmul_acc_mxu1__r16__wide_s1 OK
+2026-12-06 15:57:57 start sim data__vmatpop_fp8_acc_mxu0__r16__narrow_s2
+2026-12-06 15:58:18 start joules data__vmatpop_bf16_acc_mxu1__r16__zeros_s1
+2026-12-06 16:02:08 end sim data__vmatpop_fp8_acc_mxu0__r16__narrow_s1 PASS
+2026-12-06 16:09:03 end sim data__vmatpop_fp8_acc_mxu0__r16__narrow_s2 PASS
+2026-12-06 17:05:35 end joules data__vmatpop_bf16_acc_mxu0__r16__zeros_s1 OK
+2026-12-06 17:05:35 start sim data__vmatpop_fp8_acc_mxu0__r16__wide_s1
+2026-12-06 17:06:02 start joules data__vmatpop_bf16_acc_mxu1__r16__wide_s2
+2026-12-06 17:17:41 end sim data__vmatpop_fp8_acc_mxu0__r16__wide_s1 PASS
+2026-12-06 17:42:52 end joules data__vmatpop_bf16_acc_mxu1__r16__zeros_s1 OK
+2026-12-06 17:42:52 start sim data__vmatpop_fp8_acc_mxu0__r16__wide_s2
+2026-12-06 17:43:09 start joules data__vmatpop_fp8_acc_mxu0__r16__narrow_s1
+2026-12-06 17:54:47 end sim data__vmatpop_fp8_acc_mxu0__r16__wide_s2 PASS
+2026-12-06 19:05:14 end joules data__vmatpop_bf16_acc_mxu0__r16__narrow_s1 OK
+2026-12-06 19:05:14 start sim data__vmatpop_fp8_acc_mxu0__r16__zeros_s1
+2026-12-06 19:05:44 start joules data__vmatpop_bf16_acc_mxu0__r16__wide_s1
+2026-12-06 19:07:41 end joules data__vmatpop_bf16_acc_mxu0__r16__narrow_s2 OK
+2026-12-06 19:07:41 start sim data__vmatpop_fp8_acc_mxu1__r16__narrow_s1
+2026-12-06 19:08:06 start joules data__vmatpop_fp8_acc_mxu0__r16__wide_s1
+2026-12-06 19:17:16 end joules data__vmatpop_bf16_acc_mxu0__r16__wide_s2 OK
+2026-12-06 19:17:16 start sim data__vmatpop_fp8_acc_mxu1__r16__narrow_s2
+2026-12-06 19:17:50 start joules data__vmatpop_fp8_acc_mxu0__r16__wide_s2
+2026-12-06 19:18:18 end sim data__vmatpop_fp8_acc_mxu0__r16__zeros_s1 PASS
+2026-12-06 19:20:47 end sim data__vmatpop_fp8_acc_mxu1__r16__narrow_s1 PASS
+2026-12-06 19:30:38 end sim data__vmatpop_fp8_acc_mxu1__r16__narrow_s2 PASS
+2026-12-06 20:00:44 end joules data__vmatpop_bf16_acc_mxu1__r16__narrow_s1 OK
+2026-12-06 20:00:44 start sim data__vmatpop_fp8_acc_mxu1__r16__wide_s1
+2026-12-06 20:01:22 start joules data__vmatpop_fp8_acc_mxu1__r16__narrow_s1
+2026-12-06 20:04:18 end joules data__vmatpop_bf16_acc_mxu1__r16__wide_s1 OK
+2026-12-06 20:04:18 start sim data__vmatpop_fp8_acc_mxu1__r16__wide_s2
+2026-12-06 20:04:39 start joules data__vmatpop_fp8_acc_mxu0__r16__narrow_s2
+2026-12-06 20:13:50 end sim data__vmatpop_fp8_acc_mxu1__r16__wide_s1 PASS
+2026-12-06 20:16:35 end sim data__vmatpop_fp8_acc_mxu1__r16__wide_s2 PASS
+2026-12-06 20:35:49 end joules data__vmatpop_bf16_acc_mxu1__r16__narrow_s2 OK
+2026-12-06 20:35:49 start sim data__vmatpop_fp8_acc_mxu1__r16__zeros_s1
+2026-12-06 20:36:10 start joules data__vmatpop_fp8_acc_mxu1__r16__wide_s1
+2026-12-06 20:48:07 end sim data__vmatpop_fp8_acc_mxu1__r16__zeros_s1 PASS
+2026-12-06 21:52:28 end joules data__vmatpop_bf16_acc_mxu1__r16__wide_s2 OK
+2026-12-06 21:52:28 start sim data__vmatpush_acc_bf16_mxu0__r16__narrow_s1
+2026-12-06 21:52:51 start joules data__vmatpop_fp8_acc_mxu1__r16__zeros_s1
+2026-12-06 22:05:30 end sim data__vmatpush_acc_bf16_mxu0__r16__narrow_s1 PASS
+2026-12-06 23:45:00 end joules data__vmatpop_fp8_acc_mxu1__r16__zeros_s1 OK
+2026-12-06 23:45:00 start sim data__vmatpush_acc_bf16_mxu0__r16__narrow_s2
+2026-12-06 23:45:35 start joules data__vmatpop_fp8_acc_mxu1__r16__narrow_s2
+2026-12-06 23:46:35 end joules data__vmatpop_fp8_acc_mxu0__r16__narrow_s1 OK
+2026-12-06 23:46:35 start sim data__vmatpush_acc_bf16_mxu0__r16__wide_s1
+2026-12-06 23:46:56 start joules data__vmatpush_acc_bf16_mxu0__r16__narrow_s1
+2026-12-06 23:50:16 end joules data__vmatpop_bf16_acc_mxu0__r16__wide_s1 OK
+2026-12-06 23:50:16 start sim data__vmatpush_acc_bf16_mxu0__r16__wide_s2
+2026-12-06 23:50:36 start joules data__vmatpop_fp8_acc_mxu0__r16__zeros_s1
+2026-12-06 23:57:23 end sim data__vmatpush_acc_bf16_mxu0__r16__narrow_s2 PASS
+2026-12-06 23:58:58 end sim data__vmatpush_acc_bf16_mxu0__r16__wide_s1 PASS
+2026-12-07 00:02:43 end sim data__vmatpush_acc_bf16_mxu0__r16__wide_s2 PASS
+2026-12-07 01:08:59 end joules data__vmatpop_fp8_acc_mxu0__r16__wide_s1 OK
+2026-12-07 01:08:59 start sim data__vmatpush_acc_bf16_mxu0__r16__zeros_s1
+2026-12-07 01:09:21 start joules data__vmatpush_acc_bf16_mxu0__r16__wide_s1
+2026-12-07 01:20:36 end joules data__vmatpop_fp8_acc_mxu0__r16__wide_s2 OK
+2026-12-07 01:20:36 start sim data__vmatpush_acc_bf16_mxu1__r16__narrow_s1
+2026-12-07 01:21:11 start joules data__vmatpush_acc_bf16_mxu0__r16__wide_s2
+2026-12-07 01:22:30 end sim data__vmatpush_acc_bf16_mxu0__r16__zeros_s1 PASS
+2026-12-07 01:33:15 end sim data__vmatpush_acc_bf16_mxu1__r16__narrow_s1 PASS
+2026-12-07 01:36:03 end joules data__vmatpop_fp8_acc_mxu1__r16__narrow_s2 OK
+2026-12-07 01:36:03 start sim data__vmatpush_acc_bf16_mxu1__r16__narrow_s2
+2026-12-07 01:36:19 end joules data__vmatpush_acc_bf16_mxu0__r16__narrow_s1 OK
+2026-12-07 01:36:31 start joules data__vmatpush_acc_bf16_mxu0__r16__zeros_s1
+2026-12-07 01:36:50 start joules data__vmatpop_fp8_acc_mxu1__r16__wide_s2
+2026-12-07 01:37:51 start sim data__vmatpush_acc_bf16_mxu1__r16__wide_s1
+2026-12-07 01:39:06 end joules data__vmatpop_fp8_acc_mxu0__r16__zeros_s1 OK
+2026-12-07 01:39:06 start sim data__vmatpush_acc_bf16_mxu1__r16__wide_s2
+2026-12-07 01:39:28 start joules data__vmatpush_acc_bf16_mxu0__r16__narrow_s2
+2026-12-07 01:39:59 end joules data__vmatpop_fp8_acc_mxu1__r16__wide_s1 OK
+2026-12-07 01:39:59 start sim data__vmatpush_acc_bf16_mxu1__r16__zeros_s1
+2026-12-07 01:40:33 start joules data__vmatpush_acc_bf16_mxu1__r16__narrow_s1
+2026-12-07 01:48:25 end sim data__vmatpush_acc_bf16_mxu1__r16__narrow_s2 PASS
+2026-12-07 01:49:44 end sim data__vmatpush_acc_bf16_mxu1__r16__wide_s1 PASS
+2026-12-07 01:50:44 end sim data__vmatpush_acc_bf16_mxu1__r16__wide_s2 PASS
+2026-12-07 01:51:26 end sim data__vmatpush_acc_bf16_mxu1__r16__zeros_s1 PASS
+2026-12-07 02:05:26 end joules data__vmatpop_fp8_acc_mxu0__r16__narrow_s2 OK
+2026-12-07 02:05:26 start sim data__vmatpush_acc_fp8_mxu0__r16__narrow_s1
+2026-12-07 02:05:45 start joules data__vmatpush_acc_bf16_mxu1__r16__narrow_s2
+2026-12-07 02:07:14 end joules data__vmatpop_fp8_acc_mxu1__r16__narrow_s1 OK
+2026-12-07 02:07:14 start sim data__vmatpush_acc_fp8_mxu0__r16__narrow_s2
+2026-12-07 02:07:45 start joules data__vmatpush_acc_bf16_mxu1__r16__wide_s2
+2026-12-07 02:18:06 end sim data__vmatpush_acc_fp8_mxu0__r16__narrow_s1 PASS
+2026-12-07 02:20:09 end sim data__vmatpush_acc_fp8_mxu0__r16__narrow_s2 PASS
+2026-12-07 03:01:46 end joules data__vmatpush_acc_bf16_mxu0__r16__wide_s1 OK
+2026-12-07 03:01:46 start sim data__vmatpush_acc_fp8_mxu0__r16__wide_s1
+2026-12-07 03:02:05 start joules data__vmatpush_acc_fp8_mxu0__r16__narrow_s1
+2026-12-07 03:11:00 end joules data__vmatpush_acc_bf16_mxu0__r16__wide_s2 OK
+2026-12-07 03:11:00 start sim data__vmatpush_acc_fp8_mxu0__r16__wide_s2
+2026-12-07 03:11:27 start joules data__vmatpush_acc_bf16_mxu1__r16__wide_s1
+2026-12-07 03:14:34 end sim data__vmatpush_acc_fp8_mxu0__r16__wide_s1 PASS
+2026-12-07 03:24:15 end sim data__vmatpush_acc_fp8_mxu0__r16__wide_s2 PASS
+2026-12-07 03:24:16 end joules data__vmatpush_acc_bf16_mxu0__r16__zeros_s1 OK
+2026-12-07 03:24:16 start sim data__vmatpush_acc_fp8_mxu0__r16__zeros_s1
+2026-12-07 03:24:51 start joules data__vmatpush_acc_fp8_mxu0__r16__narrow_s2
+2026-12-07 03:31:45 end joules data__vmatpush_acc_bf16_mxu0__r16__narrow_s2 OK
+2026-12-07 03:31:45 start sim data__vmatpush_acc_fp8_mxu1__r16__narrow_s1
+2026-12-07 03:32:13 start joules data__vmatpush_acc_fp8_mxu0__r16__wide_s1
+2026-12-07 03:35:13 end joules data__vmatpush_acc_bf16_mxu1__r16__narrow_s1 OK
+2026-12-07 03:35:13 start sim data__vmatpush_acc_fp8_mxu1__r16__narrow_s2
+2026-12-07 03:35:32 start joules data__vmatpush_acc_fp8_mxu0__r16__wide_s2
+2026-12-07 03:36:32 end sim data__vmatpush_acc_fp8_mxu0__r16__zeros_s1 PASS
+2026-12-07 03:42:48 end sim data__vmatpush_acc_fp8_mxu1__r16__narrow_s1 PASS
+2026-12-07 03:46:21 end sim data__vmatpush_acc_fp8_mxu1__r16__narrow_s2 PASS
+2026-12-07 03:58:57 end joules data__vmatpush_acc_bf16_mxu1__r16__narrow_s2 OK
+2026-12-07 03:58:57 start sim data__vmatpush_acc_fp8_mxu1__r16__wide_s1
+2026-12-07 03:59:18 start joules data__vmatpush_acc_bf16_mxu1__r16__zeros_s1
+2026-12-07 04:00:59 end joules data__vmatpush_acc_bf16_mxu1__r16__wide_s2 OK
+2026-12-07 04:00:59 start sim data__vmatpush_acc_fp8_mxu1__r16__wide_s2
+2026-12-07 04:01:18 start joules data__vmatpush_acc_fp8_mxu1__r16__narrow_s2
+2026-12-07 04:09:50 end sim data__vmatpush_acc_fp8_mxu1__r16__wide_s1 PASS
+2026-12-07 04:11:41 end sim data__vmatpush_acc_fp8_mxu1__r16__wide_s2 PASS
+2026-12-07 04:53:55 end joules data__vmatpush_acc_fp8_mxu0__r16__narrow_s1 OK
+2026-12-07 04:53:55 start sim data__vmatpush_acc_fp8_mxu1__r16__zeros_s1
+2026-12-07 04:54:13 start joules data__vmatpush_acc_fp8_mxu1__r16__narrow_s1
+2026-12-07 05:02:25 end joules data__vmatpush_acc_bf16_mxu1__r16__wide_s1 OK
+2026-12-07 05:02:25 start sim data__vmatpush_weight_mxu0__r16__narrow_s1
+2026-12-07 05:02:43 start joules data__vmatpush_acc_fp8_mxu1__r16__wide_s2
+2026-12-07 05:05:10 end sim data__vmatpush_acc_fp8_mxu1__r16__zeros_s1 PASS
+2026-12-07 05:12:01 end joules data__vmatpush_acc_fp8_mxu0__r16__narrow_s2 OK
+2026-12-07 05:12:01 start sim data__vmatpush_weight_mxu0__r16__narrow_s2
+2026-12-07 05:12:22 start joules data__vmatpush_acc_fp8_mxu0__r16__zeros_s1
+2026-12-07 05:13:19 end sim data__vmatpush_weight_mxu0__r16__narrow_s1 PASS
+2026-12-07 05:19:23 end joules data__vmatpush_acc_fp8_mxu0__r16__wide_s1 OK
+2026-12-07 05:19:23 start sim data__vmatpush_weight_mxu0__r16__wide_s1
+2026-12-07 05:19:46 start joules data__vmatpush_acc_fp8_mxu1__r16__zeros_s1
+2026-12-07 05:22:28 end joules data__vmatpush_acc_fp8_mxu0__r16__wide_s2 OK
+2026-12-07 05:22:28 start sim data__vmatpush_weight_mxu0__r16__wide_s2
+2026-12-07 05:22:42 end sim data__vmatpush_weight_mxu0__r16__narrow_s2 PASS
+2026-12-07 05:22:57 start joules data__vmatpush_acc_fp8_mxu1__r16__wide_s1
+2026-12-07 05:31:11 end sim data__vmatpush_weight_mxu0__r16__wide_s1 PASS
+2026-12-07 05:34:26 end sim data__vmatpush_weight_mxu0__r16__wide_s2 PASS
+2026-12-07 05:50:52 end joules data__vmatpush_acc_bf16_mxu1__r16__zeros_s1 OK
+2026-12-07 05:50:52 start sim data__vmatpush_weight_mxu0__r16__zeros_s1
+2026-12-07 05:51:11 start joules data__vmatpush_weight_mxu0__r16__wide_s1
+2026-12-07 05:51:30 end joules data__vmatpush_acc_fp8_mxu1__r16__narrow_s2 OK
+2026-12-07 05:51:35 start sim data__vmatpush_weight_mxu1__r16__narrow_s1
+2026-12-07 05:52:06 start joules data__vmatpush_weight_mxu0__r16__narrow_s1
+2026-12-07 06:02:32 end sim data__vmatpush_weight_mxu0__r16__zeros_s1 PASS
+2026-12-07 06:02:32 end sim data__vmatpush_weight_mxu1__r16__narrow_s1 PASS
+2026-12-07 06:42:35 end joules data__vmatpush_acc_fp8_mxu1__r16__narrow_s1 OK
+2026-12-07 06:42:35 start sim data__vmatpush_weight_mxu1__r16__narrow_s2
+2026-12-07 06:43:09 start joules data__vmatpush_weight_mxu0__r16__wide_s2
+2026-12-07 06:49:32 end joules data__vmatpush_acc_fp8_mxu1__r16__wide_s2 OK
+2026-12-07 06:49:32 start sim data__vmatpush_weight_mxu1__r16__wide_s1
+2026-12-07 06:49:52 start joules data__vmatpush_weight_mxu0__r16__narrow_s2
+2026-12-07 06:53:34 end sim data__vmatpush_weight_mxu1__r16__narrow_s2 PASS
+2026-12-07 07:00:15 end joules data__vmatpush_acc_fp8_mxu0__r16__zeros_s1 OK
+2026-12-07 07:00:15 start sim data__vmatpush_weight_mxu1__r16__wide_s2
+2026-12-07 07:00:17 end sim data__vmatpush_weight_mxu1__r16__wide_s1 PASS
+2026-12-07 07:00:35 start joules data__vmatpush_weight_mxu0__r16__zeros_s1
+2026-12-07 07:08:25 end joules data__vmatpush_acc_fp8_mxu1__r16__zeros_s1 OK
+2026-12-07 07:08:25 start sim data__vmatpush_weight_mxu1__r16__zeros_s1
+2026-12-07 07:08:55 start joules data__vmatpush_weight_mxu1__r16__narrow_s2
+2026-12-07 07:10:48 end joules data__vmatpush_acc_fp8_mxu1__r16__wide_s1 OK
+2026-12-07 07:10:48 start sim data__vmov__r16__narrow_s1
+2026-12-07 07:11:14 start joules data__vmatpush_weight_mxu1__r16__wide_s1
+2026-12-07 07:12:17 end sim data__vmatpush_weight_mxu1__r16__wide_s2 PASS
+2026-12-07 07:19:23 end sim data__vmatpush_weight_mxu1__r16__zeros_s1 PASS
+2026-12-07 07:21:25 end sim data__vmov__r16__narrow_s1 PASS
+2026-12-07 07:38:34 end joules data__vmatpop_fp8_acc_mxu1__r16__wide_s2 OK
+2026-12-07 07:38:34 start sim data__vmov__r16__narrow_s2
+2026-12-07 07:38:55 start joules data__vmatpush_weight_mxu1__r16__wide_s2
+2026-12-07 07:40:04 end joules data__vmatpush_weight_mxu0__r16__wide_s1 OK
+2026-12-07 07:40:04 start sim data__vmov__r16__wide_s1
+2026-12-07 07:40:20 start joules data__vmatpush_weight_mxu1__r16__narrow_s1
+2026-12-07 07:41:37 end joules data__vmatpush_weight_mxu0__r16__narrow_s1 OK
+2026-12-07 07:41:37 start sim data__vmov__r16__wide_s2
+2026-12-07 07:42:00 start joules data__vmatpush_weight_mxu1__r16__zeros_s1
+2026-12-07 07:50:08 end sim data__vmov__r16__narrow_s2 PASS
+2026-12-07 07:52:08 end sim data__vmov__r16__wide_s1 PASS
+2026-12-07 07:54:47 end sim data__vmov__r16__wide_s2 PASS
+2026-12-07 08:30:26 end joules data__vmatpush_weight_mxu0__r16__wide_s2 OK
+2026-12-07 08:30:26 start sim data__vmov__r16__zeros_s1
+2026-12-07 08:30:45 start joules data__vmov__r16__wide_s2
+2026-12-07 08:36:36 end joules data__vmatpush_weight_mxu0__r16__narrow_s2 OK
+2026-12-07 08:36:36 start sim data__vmul_bf16__r16__narrow_s1
+2026-12-07 08:37:07 start joules data__vmov__r16__wide_s1
+2026-12-07 08:40:35 end sim data__vmov__r16__zeros_s1 PASS
+2026-12-07 08:45:29 end joules data__vmatpush_weight_mxu0__r16__zeros_s1 OK
+2026-12-07 08:45:29 start sim data__vmul_bf16__r16__narrow_s2
+2026-12-07 08:45:49 start joules data__vmov__r16__narrow_s2
+2026-12-07 08:47:01 end sim data__vmul_bf16__r16__narrow_s1 PASS
+2026-12-07 08:54:15 end joules data__vmatpush_weight_mxu1__r16__narrow_s2 OK
+2026-12-07 08:54:15 start sim data__vmul_bf16__r16__wide_s1
+2026-12-07 08:54:32 start joules data__vmov__r16__zeros_s1
+2026-12-07 08:55:39 end sim data__vmul_bf16__r16__narrow_s2 PASS
+2026-12-07 08:57:22 end joules data__vmatpush_weight_mxu1__r16__wide_s1 OK
+2026-12-07 08:57:22 start sim data__vmul_bf16__r16__wide_s2
+2026-12-07 08:57:52 start joules data__vmov__r16__narrow_s1
+2026-12-07 09:05:19 end sim data__vmul_bf16__r16__wide_s1 PASS
+2026-12-07 09:07:46 end sim data__vmul_bf16__r16__wide_s2 PASS
+2026-12-07 09:19:32 end joules data__vmatpush_weight_mxu1__r16__wide_s2 OK
+2026-12-07 09:19:32 start sim data__vmul_bf16__r16__zeros_s1
+2026-12-07 09:19:55 start joules data__vmul_bf16__r16__wide_s1
+2026-12-07 09:22:49 end joules data__vmatpush_weight_mxu1__r16__narrow_s1 OK
+2026-12-07 09:22:49 start sim data__vpack_bf16_fp8__r16__narrow_s1
+2026-12-07 09:23:18 start joules data__vmul_bf16__r16__narrow_s2
+2026-12-07 09:25:19 end joules data__vmatpush_weight_mxu1__r16__zeros_s1 OK
+2026-12-07 09:25:19 start sim data__vpack_bf16_fp8__r16__narrow_s2
+2026-12-07 09:25:38 start joules data__vmul_bf16__r16__narrow_s1
+2026-12-07 09:30:30 end sim data__vmul_bf16__r16__zeros_s1 PASS
+2026-12-07 09:32:46 end sim data__vpack_bf16_fp8__r16__narrow_s1 PASS
+2026-12-07 09:35:43 end sim data__vpack_bf16_fp8__r16__narrow_s2 PASS
+2026-12-07 10:13:10 end joules data__vmov__r16__wide_s2 OK
+2026-12-07 10:13:10 start sim data__vpack_bf16_fp8__r16__wide_s1
+2026-12-07 10:13:27 start joules data__vpack_bf16_fp8__r16__narrow_s1
+2026-12-07 10:19:41 end joules data__vmov__r16__wide_s1 OK
+2026-12-07 10:19:41 start sim data__vpack_bf16_fp8__r16__wide_s2
+2026-12-07 10:20:03 start joules data__vpack_bf16_fp8__r16__narrow_s2
+2026-12-07 10:23:52 end sim data__vpack_bf16_fp8__r16__wide_s1 PASS
+2026-12-07 10:29:22 end joules data__vmov__r16__narrow_s2 OK
+2026-12-07 10:29:22 start sim data__vpack_bf16_fp8__r16__zeros_s1
+2026-12-07 10:29:49 start joules data__vpack_bf16_fp8__r16__wide_s1
+2026-12-07 10:30:31 end sim data__vpack_bf16_fp8__r16__wide_s2 PASS
+2026-12-07 10:38:33 end joules data__vmov__r16__zeros_s1 OK
+2026-12-07 10:38:33 start sim data__vrecip_bf16__r16__narrow_s1
+2026-12-07 10:38:51 start joules data__vmul_bf16__r16__wide_s2
+2026-12-07 10:39:00 end joules data__vmov__r16__narrow_s1 OK
+2026-12-07 10:39:29 start joules data__vpack_bf16_fp8__r16__wide_s2
+2026-12-07 10:39:43 start sim data__vrecip_bf16__r16__narrow_s2
+2026-12-07 10:40:31 end sim data__vpack_bf16_fp8__r16__zeros_s1 PASS
+2026-12-07 10:50:14 end sim data__vrecip_bf16__r16__narrow_s1 PASS
+2026-12-07 10:51:29 end sim data__vrecip_bf16__r16__narrow_s2 PASS
+2026-12-07 11:07:18 end joules data__vmul_bf16__r16__narrow_s2 OK
+2026-12-07 11:07:18 start sim data__vrecip_bf16__r16__wide_s1
+2026-12-07 11:07:36 start joules data__vmul_bf16__r16__zeros_s1
+2026-12-07 11:08:21 end joules data__vmul_bf16__r16__wide_s1 OK
+2026-12-07 11:08:21 start sim data__vrecip_bf16__r16__wide_s2
+2026-12-07 11:08:45 start joules data__vrecip_bf16__r16__narrow_s2
+2026-12-07 11:13:08 end joules data__vmul_bf16__r16__narrow_s1 OK
+2026-12-07 11:13:08 start sim data__vrecip_bf16__r16__zeros_s1
+2026-12-07 11:13:33 start joules data__vrecip_bf16__r16__narrow_s1
+2026-12-07 11:19:35 end sim data__vrecip_bf16__r16__wide_s1 PASS
+2026-12-07 11:19:35 end sim data__vrecip_bf16__r16__wide_s2 PASS
+2026-12-07 11:24:16 end sim data__vrecip_bf16__r16__zeros_s1 PASS
+2026-12-07 12:04:31 end joules data__vpack_bf16_fp8__r16__narrow_s1 OK
+2026-12-07 12:04:31 start sim data__vredmax_bf16__r16__narrow_s1
+2026-12-07 12:04:52 start joules data__vrecip_bf16__r16__wide_s1
+2026-12-07 12:11:20 end joules data__vpack_bf16_fp8__r16__narrow_s2 OK
+2026-12-07 12:11:21 start sim data__vredmax_bf16__r16__narrow_s2
+2026-12-07 12:11:42 start joules data__vpack_bf16_fp8__r16__zeros_s1
+2026-12-07 12:15:20 end sim data__vredmax_bf16__r16__narrow_s1 PASS
+2026-12-07 12:22:48 end sim data__vredmax_bf16__r16__narrow_s2 PASS
+2026-12-07 12:27:52 end joules data__vmul_bf16__r16__wide_s2 OK
+2026-12-07 12:27:52 start sim data__vredmax_bf16__r16__wide_s1
+2026-12-07 12:28:17 start joules data__vrecip_bf16__r16__wide_s2
+2026-12-07 12:38:51 end sim data__vredmax_bf16__r16__wide_s1 PASS
+2026-12-07 12:55:43 end joules data__vmul_bf16__r16__zeros_s1 OK
+2026-12-07 12:55:43 start sim data__vredmax_bf16__r16__wide_s2
+2026-12-07 12:56:00 start joules data__vrecip_bf16__r16__zeros_s1
+2026-12-07 12:56:39 end joules data__vrecip_bf16__r16__narrow_s2 OK
+2026-12-07 12:56:39 start sim data__vredmax_bf16__r16__zeros_s1
+2026-12-07 12:57:01 start joules data__vredmax_bf16__r16__narrow_s1
+2026-12-07 13:00:02 end joules data__vrecip_bf16__r16__narrow_s1 OK
+2026-12-07 13:00:02 start sim data__vredsum_row_bf16__r16__narrow_s1
+2026-12-07 13:00:29 start joules data__vredmax_bf16__r16__narrow_s2
+2026-12-07 13:07:13 end sim data__vredmax_bf16__r16__wide_s2 PASS
+2026-12-07 13:07:46 end sim data__vredmax_bf16__r16__zeros_s1 PASS
+2026-12-07 13:12:56 end sim data__vredsum_row_bf16__r16__narrow_s1 PASS
+2026-12-07 14:03:01 end joules data__vrecip_bf16__r16__wide_s1 OK
+2026-12-07 14:03:01 start sim data__vredsum_row_bf16__r16__narrow_s2
+2026-12-07 14:03:31 start joules data__vredmax_bf16__r16__zeros_s1
+2026-12-07 14:06:31 end joules data__vpack_bf16_fp8__r16__zeros_s1 OK
+2026-12-07 14:06:31 start sim data__vredsum_row_bf16__r16__wide_s1
+2026-12-07 14:06:54 start joules data__vredmax_bf16__r16__wide_s1
+2026-12-07 14:17:12 end sim data__vredsum_row_bf16__r16__narrow_s2 PASS
+2026-12-07 14:21:38 end sim data__vredsum_row_bf16__r16__wide_s1 PASS
+2026-12-07 14:28:16 end joules data__vrecip_bf16__r16__wide_s2 OK
+2026-12-07 14:28:16 start sim data__vredsum_row_bf16__r16__wide_s2
+2026-12-07 14:28:39 start joules data__vredsum_row_bf16__r16__wide_s1
+2026-12-07 14:53:05 end sim data__vredsum_row_bf16__r16__wide_s2 PASS
+2026-12-07 15:15:02 end joules data__vrecip_bf16__r16__zeros_s1 OK
+2026-12-07 15:15:02 start sim data__vredsum_row_bf16__r16__zeros_s1
+2026-12-07 15:15:21 start joules data__vredsum_row_bf16__r16__narrow_s2
+2026-12-07 15:15:36 end joules data__vredmax_bf16__r16__narrow_s1 OK
+2026-12-07 15:16:02 start joules data__vredsum_row_bf16__r16__wide_s2
+2026-12-07 15:16:07 start sim data__vstore__r16__narrow_s1
+2026-12-07 15:20:02 end joules data__vredmax_bf16__r16__narrow_s2 OK
+2026-12-07 15:20:02 start sim data__vstore__r16__narrow_s2
+2026-12-07 15:20:28 start joules data__vredsum_row_bf16__r16__narrow_s1
+2026-12-07 15:26:12 end sim data__vredsum_row_bf16__r16__zeros_s1 PASS
+2026-12-07 15:26:53 end sim data__vstore__r16__narrow_s1 PASS
+2026-12-07 15:31:19 end sim data__vstore__r16__narrow_s2 PASS
+2026-12-07 16:15:52 end joules data__vredmax_bf16__r16__zeros_s1 OK
+2026-12-07 16:15:52 start sim data__vstore__r16__wide_s1
+2026-12-07 16:16:16 start joules data__vredsum_row_bf16__r16__zeros_s1
+2026-12-07 16:18:15 end joules data__vredmax_bf16__r16__wide_s1 OK
+2026-12-07 16:18:15 start sim data__vstore__r16__wide_s2
+2026-12-07 16:18:37 start joules data__vredmax_bf16__r16__wide_s2
+2026-12-07 16:32:27 end sim data__vstore__r16__wide_s1 PASS
+2026-12-07 16:35:00 end sim data__vstore__r16__wide_s2 PASS
+2026-12-07 16:39:34 end joules data__vredsum_row_bf16__r16__wide_s1 OK
+2026-12-07 16:39:34 start sim data__vstore__r16__zeros_s1
+2026-12-07 16:40:05 start joules data__vstore__r16__wide_s2
+2026-12-07 16:57:04 end joules data__vpack_bf16_fp8__r16__wide_s1 OK
+2026-12-07 16:57:04 start sim data__vtrpose_xlu__r16__narrow_s1
+2026-12-07 16:57:34 start joules data__vstore__r16__narrow_s1
+2026-12-07 17:00:33 end sim data__vstore__r16__zeros_s1 PASS
+2026-12-07 17:15:33 end joules data__vpack_bf16_fp8__r16__wide_s2 OK
+2026-12-07 17:15:33 start sim data__vtrpose_xlu__r16__narrow_s2
+2026-12-07 17:16:06 start joules data__vstore__r16__zeros_s1
+2026-12-07 17:22:36 end sim data__vtrpose_xlu__r16__narrow_s1 PASS
+2026-12-07 17:40:04 end sim data__vtrpose_xlu__r16__narrow_s2 PASS
+2026-12-07 17:41:31 end joules data__vredsum_row_bf16__r16__narrow_s2 OK
+2026-12-07 17:41:31 start sim data__vtrpose_xlu__r16__wide_s1
+2026-12-07 17:42:06 start joules data__vstore__r16__narrow_s2
+2026-12-07 17:45:41 end joules data__vredsum_row_bf16__r16__wide_s2 OK
+2026-12-07 17:45:41 start sim data__vtrpose_xlu__r16__wide_s2
+2026-12-07 17:46:13 start joules data__vtrpose_xlu__r16__narrow_s2
+2026-12-07 17:53:18 end joules data__vredsum_row_bf16__r16__narrow_s1 OK
+2026-12-07 17:53:18 start sim data__vtrpose_xlu__r16__zeros_s1
+2026-12-07 17:53:40 start joules data__vstore__r16__wide_s1
+2026-12-07 18:02:08 end sim data__vtrpose_xlu__r16__wide_s1 PASS
+2026-12-07 18:05:00 end sim data__vtrpose_xlu__r16__wide_s2 PASS
+2026-12-07 18:11:55 end sim data__vtrpose_xlu__r16__zeros_s1 PASS
+2026-12-07 19:32:32 end joules data__vredsum_row_bf16__r16__zeros_s1 OK
+2026-12-07 19:32:32 start sim data__vunpack_fp8_bf16__r16__narrow_s1
+2026-12-07 19:33:01 start joules data__vtrpose_xlu__r16__narrow_s1
+2026-12-07 19:33:46 end joules data__vredmax_bf16__r16__wide_s2 OK
+2026-12-07 19:33:46 start sim data__vunpack_fp8_bf16__r16__narrow_s2
+2026-12-07 19:34:21 start joules data__vtrpose_xlu__r16__wide_s2
+2026-12-07 19:46:01 end joules data__vstore__r16__wide_s2 OK
+2026-12-07 19:46:01 start sim data__vunpack_fp8_bf16__r16__wide_s1
+2026-12-07 19:46:22 start joules data__vtrpose_xlu__r16__zeros_s1
+2026-12-07 19:48:39 end sim data__vunpack_fp8_bf16__r16__narrow_s1 PASS
+2026-12-07 19:50:21 end sim data__vunpack_fp8_bf16__r16__narrow_s2 PASS
+2026-12-07 19:58:59 end sim data__vunpack_fp8_bf16__r16__wide_s1 PASS
+2026-12-07 20:06:52 end joules data__vstore__r16__narrow_s1 OK
+2026-12-07 20:06:52 start sim data__vunpack_fp8_bf16__r16__wide_s2
+2026-12-07 20:07:22 start joules data__vunpack_fp8_bf16__r16__wide_s1
+2026-12-07 20:11:45 end joules data__vstore__r16__zeros_s1 OK
+2026-12-07 20:11:45 start sim data__vunpack_fp8_bf16__r16__zeros_s1
+2026-12-07 20:12:20 start joules data__vunpack_fp8_bf16__r16__narrow_s1
+2026-12-07 20:13:44 end joules data__vstore__r16__narrow_s2 OK
+2026-12-07 20:13:44 start sim independence__vadd_bf16__r32__dense
+2026-12-07 20:14:07 start joules data__vunpack_fp8_bf16__r16__narrow_s2
+2026-12-07 20:14:25 end joules data__vtrpose_xlu__r16__narrow_s2 OK
+2026-12-07 20:14:25 start sim independence__vadd_bf16__r32__isolated
+2026-12-07 20:14:49 start joules data__vtrpose_xlu__r16__wide_s1
+2026-12-07 20:19:12 end joules data__vstore__r16__wide_s1 OK
+2026-12-07 20:19:12 start sim independence__vadd_bf16__r32__long
+2026-12-07 20:21:45 end sim data__vunpack_fp8_bf16__r16__wide_s2 PASS
+2026-12-07 20:22:04 start joules data__vunpack_fp8_bf16__r16__wide_s2
+2026-12-07 20:23:57 end sim data__vunpack_fp8_bf16__r16__zeros_s1 PASS
+2026-12-07 20:27:34 end sim independence__vadd_bf16__r32__isolated PASS
+2026-12-07 20:29:02 end sim independence__vadd_bf16__r32__dense PASS
+2026-12-07 20:35:47 end sim independence__vadd_bf16__r32__long PASS
+2026-12-07 21:44:12 end joules data__vtrpose_xlu__r16__wide_s2 OK
+2026-12-07 21:44:12 start sim independence__vadd_bf16__r8__dense
+2026-12-07 21:44:39 start joules independence__vadd_bf16__r32__isolated
+2026-12-07 21:44:55 end joules data__vtrpose_xlu__r16__narrow_s1 OK
+2026-12-07 21:45:31 start joules independence__vadd_bf16__r32__long
+2026-12-07 21:45:37 start sim independence__vadd_bf16__r8__isolated
+2026-12-07 21:51:54 end joules data__vtrpose_xlu__r16__zeros_s1 OK
+2026-12-07 21:51:54 start sim independence__vadd_bf16__r8__long
+2026-12-07 21:52:33 start joules independence__vadd_bf16__r32__dense
+2026-12-07 21:57:04 end sim independence__vadd_bf16__r8__dense PASS
+2026-12-07 21:58:13 end sim independence__vadd_bf16__r8__isolated PASS
+2026-12-07 22:04:16 end sim independence__vadd_bf16__r8__long PASS
+2026-12-07 22:13:11 end joules data__vunpack_fp8_bf16__r16__wide_s1 OK
+2026-12-07 22:13:11 start sim independence__vexp_bf16__r32__dense
+2026-12-07 22:13:37 start joules independence__vadd_bf16__r8__isolated
+2026-12-07 22:16:43 end joules data__vunpack_fp8_bf16__r16__narrow_s2 OK
+2026-12-07 22:16:43 end joules data__vunpack_fp8_bf16__r16__narrow_s1 OK
+2026-12-07 22:16:43 start sim independence__vexp_bf16__r32__isolated
+2026-12-07 22:17:07 start joules independence__vadd_bf16__r8__dense
+2026-12-07 22:17:16 start joules independence__vadd_bf16__r8__long
+2026-12-07 22:17:39 start sim independence__vexp_bf16__r32__long
+2026-12-07 22:21:24 end joules data__vunpack_fp8_bf16__r16__wide_s2 OK
+2026-12-07 22:21:24 start sim independence__vexp_bf16__r8__dense
+2026-12-07 22:21:57 start joules data__vunpack_fp8_bf16__r16__zeros_s1
+2026-12-07 22:24:54 end joules data__vtrpose_xlu__r16__wide_s1 OK
+2026-12-07 22:24:54 start sim independence__vexp_bf16__r8__isolated
+2026-12-07 22:26:31 end sim independence__vexp_bf16__r32__dense PASS
+2026-12-07 22:26:50 start joules independence__vexp_bf16__r32__dense
+2026-12-07 22:29:44 end sim independence__vexp_bf16__r32__isolated PASS
+2026-12-07 22:29:44 end sim independence__vexp_bf16__r32__long PASS
+2026-12-07 22:33:44 end sim independence__vexp_bf16__r8__dense PASS
+2026-12-07 22:37:08 end sim independence__vexp_bf16__r8__isolated PASS
+2026-12-08 00:09:35 end joules independence__vadd_bf16__r8__isolated OK
+2026-12-08 00:09:35 start sim independence__vexp_bf16__r8__long
+2026-12-08 00:10:00 start joules independence__vexp_bf16__r32__long
+2026-12-08 00:13:14 end joules independence__vadd_bf16__r8__long OK
+2026-12-08 00:13:14 start sim independence__vli_all__r32__dense
+2026-12-08 00:13:39 start joules independence__vexp_bf16__r8__dense
+2026-12-08 00:14:21 end joules independence__vadd_bf16__r8__dense OK
+2026-12-08 00:14:21 start sim independence__vli_all__r32__isolated
+2026-12-08 00:15:02 start joules independence__vexp_bf16__r8__isolated
+2026-12-08 00:16:38 end joules data__vunpack_fp8_bf16__r16__zeros_s1 OK
+2026-12-08 00:16:38 start sim independence__vli_all__r32__long
+2026-12-08 00:17:01 start joules independence__vexp_bf16__r32__isolated
+2026-12-08 00:25:17 end sim independence__vexp_bf16__r8__long PASS
+2026-12-08 00:26:40 end sim independence__vli_all__r32__dense PASS
+2026-12-08 00:27:35 end sim independence__vli_all__r32__isolated PASS
+2026-12-08 00:28:34 end sim independence__vli_all__r32__long PASS
+2026-12-08 02:21:10 end joules independence__vexp_bf16__r8__dense OK
+2026-12-08 02:21:10 start sim independence__vli_all__r8__dense
+2026-12-08 02:21:28 start joules independence__vexp_bf16__r8__long
+2026-12-08 02:23:19 end joules independence__vexp_bf16__r8__isolated OK
+2026-12-08 02:23:19 start sim independence__vli_all__r8__isolated
+2026-12-08 02:23:47 start joules independence__vli_all__r32__isolated
+2026-12-08 02:32:17 end sim independence__vli_all__r8__dense PASS
+2026-12-08 02:34:31 end sim independence__vli_all__r8__isolated PASS
+2026-12-08 02:43:57 end joules independence__vadd_bf16__r32__isolated OK
+2026-12-08 02:43:57 start sim independence__vli_all__r8__long
+2026-12-08 02:44:14 start joules independence__vli_all__r8__dense
+2026-12-08 02:44:45 end joules independence__vadd_bf16__r32__long OK
+2026-12-08 02:44:45 start sim independence__vload__r32__dense
+2026-12-08 02:45:13 start joules independence__vli_all__r8__isolated
+2026-12-08 02:51:35 end joules independence__vadd_bf16__r32__dense OK
+2026-12-08 02:51:35 start sim independence__vload__r32__isolated
+2026-12-08 02:52:12 start joules independence__vli_all__r32__dense
+2026-12-08 02:56:19 end sim independence__vli_all__r8__long PASS
+2026-12-08 02:58:15 end sim independence__vload__r32__dense PASS
+2026-12-08 03:05:07 end sim independence__vload__r32__isolated PASS
+2026-12-08 03:21:39 end joules independence__vexp_bf16__r32__dense OK
+2026-12-08 03:21:39 start sim independence__vload__r32__long
+2026-12-08 03:21:57 start joules independence__vli_all__r8__long
+2026-12-08 03:34:51 end sim independence__vload__r32__long PASS
+2026-12-08 04:19:10 end joules independence__vli_all__r32__isolated OK
+2026-12-08 04:19:10 start sim independence__vload__r8__dense
+2026-12-08 04:19:28 start joules independence__vload__r32__isolated
+2026-12-08 04:20:10 end joules independence__vexp_bf16__r8__long OK
+2026-12-08 04:20:10 start sim independence__vload__r8__isolated
+2026-12-08 04:20:31 start joules independence__vload__r32__long
+2026-12-08 04:32:02 end sim independence__vload__r8__dense PASS
+2026-12-08 04:33:59 end sim independence__vload__r8__isolated PASS
+2026-12-08 04:41:03 end joules independence__vli_all__r8__isolated OK
+2026-12-08 04:41:03 start sim independence__vload__r8__long
+2026-12-08 04:41:21 start joules independence__vload__r8__dense
+2026-12-08 04:42:07 end joules independence__vli_all__r8__dense OK
+2026-12-08 04:42:07 start sim independence__vmatmul_acc_mxu0__r32__dense
+2026-12-08 04:42:38 start joules independence__vload__r8__isolated
+2026-12-08 04:48:42 end joules independence__vli_all__r32__dense OK
+2026-12-08 04:48:42 start sim independence__vmatmul_acc_mxu0__r32__isolated
+2026-12-08 04:49:04 start joules independence__vli_all__r32__long
+2026-12-08 04:52:50 end sim independence__vload__r8__long PASS
+2026-12-08 05:01:45 end sim independence__vmatmul_acc_mxu0__r32__dense PASS
+2026-12-08 05:09:31 end sim independence__vmatmul_acc_mxu0__r32__isolated PASS
+2026-12-08 05:15:43 end joules independence__vexp_bf16__r32__long OK
+2026-12-08 05:15:43 start sim independence__vmatmul_acc_mxu0__r32__long
+2026-12-08 05:16:03 start joules independence__vmatmul_acc_mxu0__r32__dense
+2026-12-08 05:16:17 end joules independence__vexp_bf16__r32__isolated OK
+2026-12-08 05:16:17 start sim independence__vmatmul_acc_mxu0__r8__dense
+2026-12-08 05:16:45 start joules independence__vload__r32__dense
+2026-12-08 05:18:24 end joules independence__vli_all__r8__long OK
+2026-12-08 05:18:24 start sim independence__vmatmul_acc_mxu0__r8__isolated
+2026-12-08 05:18:48 start joules independence__vmatmul_acc_mxu0__r32__isolated
+2026-12-08 05:31:49 end sim independence__vmatmul_acc_mxu0__r8__dense PASS
+2026-12-08 05:33:46 end sim independence__vmatmul_acc_mxu0__r8__isolated PASS
+2026-12-08 05:35:34 end sim independence__vmatmul_acc_mxu0__r32__long PASS
+2026-12-08 06:40:00 end joules independence__vload__r8__dense OK
+2026-12-08 06:40:00 start sim independence__vmatmul_acc_mxu0__r8__long
+2026-12-08 06:40:36 start joules independence__vmatmul_acc_mxu0__r8__isolated
+2026-12-08 06:42:47 end joules independence__vload__r8__isolated OK
+2026-12-08 06:42:47 start sim independence__vmatmul_acc_mxu1__r32__dense
+2026-12-08 06:43:13 start joules independence__vmatmul_acc_mxu0__r8__dense
+2026-12-08 06:46:51 end joules independence__vli_all__r32__long OK
+2026-12-08 06:46:51 start sim independence__vmatmul_acc_mxu1__r32__isolated
+2026-12-08 06:47:15 start joules independence__vload__r8__long
+2026-12-08 06:55:22 end sim independence__vmatmul_acc_mxu0__r8__long PASS
+2026-12-08 07:02:42 end sim independence__vmatmul_acc_mxu1__r32__dense PASS
+2026-12-08 07:07:55 end sim independence__vmatmul_acc_mxu1__r32__isolated PASS
+2026-12-08 08:48:07 end joules independence__vload__r8__long OK
+2026-12-08 08:48:07 start sim independence__vmatmul_acc_mxu1__r32__long
+2026-12-08 08:48:25 start joules independence__vmatmul_acc_mxu0__r32__long
+2026-12-08 09:07:42 end sim independence__vmatmul_acc_mxu1__r32__long PASS
+2026-12-08 09:18:13 end joules independence__vload__r32__isolated OK
+2026-12-08 09:18:13 start sim independence__vmatmul_acc_mxu1__r8__dense
+2026-12-08 09:18:39 start joules independence__vmatmul_acc_mxu1__r32__isolated
+2026-12-08 09:21:13 end joules independence__vload__r32__long OK
+2026-12-08 09:21:13 start sim independence__vmatmul_acc_mxu1__r8__isolated
+2026-12-08 09:21:41 start joules independence__vmatmul_acc_mxu1__r32__long
+2026-12-08 09:33:29 end sim independence__vmatmul_acc_mxu1__r8__dense PASS
+2026-12-08 09:35:53 end sim independence__vmatmul_acc_mxu1__r8__isolated PASS
+2026-12-08 10:10:57 end joules independence__vmatmul_acc_mxu0__r32__dense OK
+2026-12-08 10:10:57 start sim independence__vmatmul_acc_mxu1__r8__long
+2026-12-08 10:11:29 start joules independence__vmatmul_acc_mxu1__r8__dense
+2026-12-08 10:17:24 end joules independence__vmatmul_acc_mxu0__r32__isolated OK
+2026-12-08 10:17:24 start sim independence__vmatmul_mxu0__r32__dense
+2026-12-08 10:17:54 start joules independence__vmatmul_acc_mxu0__r8__long
+2026-12-08 10:18:00 end joules independence__vload__r32__dense OK
+2026-12-08 10:18:00 start sim independence__vmatmul_mxu0__r32__isolated
+2026-12-08 10:18:33 start joules independence__vmatmul_acc_mxu1__r8__isolated
+2026-12-08 10:26:42 end sim independence__vmatmul_acc_mxu1__r8__long PASS
+2026-12-08 10:39:21 end sim independence__vmatmul_mxu0__r32__isolated PASS
+2026-12-08 10:39:42 end sim independence__vmatmul_mxu0__r32__dense PASS
+2026-12-08 11:30:59 end joules independence__vmatmul_acc_mxu0__r8__isolated OK
+2026-12-08 11:30:59 start sim independence__vmatmul_mxu0__r32__long
+2026-12-08 11:31:19 start joules independence__vmatmul_acc_mxu1__r32__dense
+2026-12-08 11:33:39 end joules independence__vmatmul_acc_mxu0__r8__dense OK
+2026-12-08 11:33:39 start sim independence__vmatmul_mxu0__r8__dense
+2026-12-08 11:34:01 start joules independence__vmatmul_mxu0__r32__isolated
+2026-12-08 11:49:05 end sim independence__vmatmul_mxu0__r8__dense PASS
+2026-12-08 11:52:37 end sim independence__vmatmul_mxu0__r32__long PASS
+2026-12-08 13:23:54 end joules independence__vmatmul_mxu0__r32__isolated OK
+2026-12-08 13:23:54 start sim independence__vmatmul_mxu0__r8__isolated
+2026-12-08 13:24:18 start joules independence__vmatmul_mxu0__r32__long
+2026-12-08 13:33:48 end joules independence__vmatmul_acc_mxu0__r32__long OK
+2026-12-08 13:33:48 start sim independence__vmatmul_mxu0__r8__long
+2026-12-08 13:34:09 start joules independence__vmatmul_mxu0__r8__dense
+2026-12-08 13:37:07 end sim independence__vmatmul_mxu0__r8__isolated PASS
+2026-12-08 13:47:17 end sim independence__vmatmul_mxu0__r8__long PASS
+2026-12-08 14:06:27 end joules independence__vmatmul_acc_mxu1__r32__isolated OK
+2026-12-08 14:06:27 start sim independence__vmatmul_mxu1__r32__dense
+2026-12-08 14:06:46 start joules independence__vmatmul_mxu0__r8__isolated
+2026-12-08 14:10:28 end joules independence__vmatmul_acc_mxu1__r32__long OK
+2026-12-08 14:10:28 start sim independence__vmatmul_mxu1__r32__isolated
+2026-12-08 14:10:53 start joules independence__vmatmul_acc_mxu1__r8__long
+2026-12-08 14:25:12 end sim independence__vmatmul_mxu1__r32__dense PASS
+2026-12-08 14:29:40 end sim independence__vmatmul_mxu1__r32__isolated PASS
+2026-12-08 14:51:12 end joules independence__vmatmul_acc_mxu1__r8__dense OK
+2026-12-08 14:51:12 start sim independence__vmatmul_mxu1__r32__long
+2026-12-08 14:51:33 start joules independence__vmatmul_mxu1__r32__dense
+2026-12-08 14:55:16 end joules independence__vmatmul_acc_mxu0__r8__long OK
+2026-12-08 14:55:16 start sim independence__vmatmul_mxu1__r8__dense
+2026-12-08 14:55:37 start joules independence__vmatmul_mxu0__r32__dense
+2026-12-08 15:00:03 end joules independence__vmatmul_acc_mxu1__r8__isolated OK
+2026-12-08 15:00:03 start sim independence__vmatmul_mxu1__r8__isolated
+2026-12-08 15:00:40 start joules independence__vmatmul_mxu0__r8__long
+2026-12-08 15:09:38 end sim independence__vmatmul_mxu1__r8__dense PASS
+2026-12-08 15:10:38 end sim independence__vmatmul_mxu1__r32__long PASS
+2026-12-08 15:14:30 end sim independence__vmatmul_mxu1__r8__isolated PASS
+2026-12-08 15:17:23 end joules independence__vmatmul_mxu0__r32__long OK
+2026-12-08 15:17:23 start sim independence__vmatmul_mxu1__r8__long
+2026-12-08 15:17:48 start joules independence__vmatmul_mxu1__r8__isolated
+2026-12-08 15:31:01 end joules independence__vmatmul_mxu0__r8__dense OK
+2026-12-08 15:31:01 start sim independence__vmatpop_bf16_acc_mxu0__r32__dense
+2026-12-08 15:31:23 start joules independence__vmatmul_mxu1__r32__isolated
+2026-12-08 15:31:29 end sim independence__vmatmul_mxu1__r8__long PASS
+2026-12-08 15:44:38 end sim independence__vmatpop_bf16_acc_mxu0__r32__dense PASS
+2026-12-08 16:14:22 end joules independence__vmatmul_mxu0__r8__isolated OK
+2026-12-08 16:14:22 start sim independence__vmatpop_bf16_acc_mxu0__r32__isolated
+2026-12-08 16:14:42 start joules independence__vmatmul_mxu1__r32__long
+2026-12-08 16:23:26 end joules independence__vmatmul_acc_mxu1__r32__dense OK
+2026-12-08 16:23:26 start sim independence__vmatpop_bf16_acc_mxu0__r32__long
+2026-12-08 16:23:53 start joules independence__vmatmul_mxu1__r8__long
+2026-12-08 16:27:27 end sim independence__vmatpop_bf16_acc_mxu0__r32__isolated PASS
+2026-12-08 16:37:20 end sim independence__vmatpop_bf16_acc_mxu0__r32__long PASS
+2026-12-08 17:21:06 end joules independence__vmatmul_mxu0__r32__dense OK
+2026-12-08 17:21:06 start sim independence__vmatpop_bf16_acc_mxu0__r8__dense
+2026-12-08 17:21:24 start joules independence__vmatpop_bf16_acc_mxu0__r32__dense
+2026-12-08 17:27:47 end joules independence__vmatmul_mxu1__r32__dense OK
+2026-12-08 17:27:47 start sim independence__vmatpop_bf16_acc_mxu0__r8__isolated
+2026-12-08 17:28:18 start joules independence__vmatmul_mxu1__r8__dense
+2026-12-08 17:30:04 end joules independence__vmatmul_mxu0__r8__long OK
+2026-12-08 17:30:04 start sim independence__vmatpop_bf16_acc_mxu0__r8__long
+2026-12-08 17:30:40 start joules independence__vmatpop_bf16_acc_mxu0__r32__isolated
+2026-12-08 17:39:55 end sim independence__vmatpop_bf16_acc_mxu0__r8__dense PASS
+2026-12-08 17:43:22 end sim independence__vmatpop_bf16_acc_mxu0__r8__isolated PASS
+2026-12-08 17:44:48 end sim independence__vmatpop_bf16_acc_mxu0__r8__long PASS
+2026-12-08 17:47:01 end joules independence__vmatmul_mxu1__r8__isolated OK
+2026-12-08 17:47:01 start sim independence__vmatpop_bf16_acc_mxu1__r32__dense
+2026-12-08 17:47:21 start joules independence__vmatpop_bf16_acc_mxu0__r8__isolated
+2026-12-08 18:00:20 end sim independence__vmatpop_bf16_acc_mxu1__r32__dense PASS
+2026-12-08 18:10:37 end joules independence__vmatmul_mxu1__r32__isolated OK
+2026-12-08 18:10:37 start sim independence__vmatpop_bf16_acc_mxu1__r32__isolated
+2026-12-08 18:10:54 start joules independence__vmatpop_bf16_acc_mxu0__r8__dense
+2026-12-08 18:26:15 end sim independence__vmatpop_bf16_acc_mxu1__r32__isolated PASS
+2026-12-08 18:54:31 end joules independence__vmatmul_mxu1__r32__long OK
+2026-12-08 18:54:31 start sim independence__vmatpop_bf16_acc_mxu1__r32__long
+2026-12-08 18:54:52 start joules independence__vmatpop_bf16_acc_mxu0__r8__long
+2026-12-08 18:55:36 end joules independence__vmatmul_mxu1__r8__long OK
+2026-12-08 18:55:36 start sim independence__vmatpop_bf16_acc_mxu1__r8__dense
+2026-12-08 18:55:56 start joules independence__vmatpop_bf16_acc_mxu1__r32__isolated
+2026-12-08 19:12:14 end sim independence__vmatpop_bf16_acc_mxu1__r32__long PASS
+2026-12-08 19:13:00 end sim independence__vmatpop_bf16_acc_mxu1__r8__dense PASS
+2026-12-08 20:02:50 end joules independence__vmatmul_acc_mxu1__r8__long OK
+2026-12-08 20:02:51 start sim independence__vmatpop_bf16_acc_mxu1__r8__isolated
+2026-12-08 20:03:28 start joules independence__vmatpop_bf16_acc_mxu1__r32__long
+2026-12-08 20:15:30 end joules independence__vmatmul_mxu1__r8__dense OK
+2026-12-08 20:15:30 start sim independence__vmatpop_bf16_acc_mxu1__r8__long
+2026-12-08 20:15:57 start joules independence__vmatpop_bf16_acc_mxu1__r32__dense
+2026-12-08 20:38:13 end sim independence__vmatpop_bf16_acc_mxu1__r8__isolated PASS
+2026-12-08 20:57:08 end sim independence__vmatpop_bf16_acc_mxu1__r8__long PASS
+2026-12-08 21:31:41 end joules independence__vmatpop_bf16_acc_mxu0__r8__isolated OK
+2026-12-08 21:31:41 start sim independence__vmatpop_fp8_acc_mxu0__r32__dense
+2026-12-08 21:32:08 start joules independence__vmatpop_bf16_acc_mxu1__r8__isolated
+2026-12-08 22:00:53 end sim independence__vmatpop_fp8_acc_mxu0__r32__dense PASS
+2026-12-08 22:43:35 end joules independence__vmatpop_bf16_acc_mxu0__r8__dense OK
+2026-12-08 22:43:35 start sim independence__vmatpop_fp8_acc_mxu0__r32__isolated
+2026-12-08 22:44:23 start joules independence__vmatpop_bf16_acc_mxu0__r32__long
+2026-12-08 23:31:14 end sim independence__vmatpop_fp8_acc_mxu0__r32__isolated PASS
+2026-12-09 00:50:22 end joules independence__vmatpop_bf16_acc_mxu0__r8__long OK
+2026-12-09 00:50:22 start sim independence__vmatpop_fp8_acc_mxu0__r32__long
+2026-12-09 00:51:14 start joules independence__vmatpop_bf16_acc_mxu1__r8__dense
+2026-12-09 01:24:57 end sim independence__vmatpop_fp8_acc_mxu0__r32__long PASS
+2026-12-09 03:23:21 end joules independence__vmatpop_bf16_acc_mxu1__r8__isolated OK
+2026-12-09 03:23:21 start sim independence__vmatpop_fp8_acc_mxu0__r8__dense
+2026-12-09 03:23:57 start joules independence__vmatpop_fp8_acc_mxu0__r32__long
+2026-12-09 03:47:41 end sim independence__vmatpop_fp8_acc_mxu0__r8__dense PASS
+2026-12-09 04:03:17 end joules independence__vmatpop_bf16_acc_mxu0__r32__dense OK
+2026-12-09 04:03:17 start sim independence__vmatpop_fp8_acc_mxu0__r8__isolated
+2026-12-09 04:03:45 start joules independence__vmatpop_fp8_acc_mxu0__r8__dense
+2026-12-09 04:15:31 end joules independence__vmatpop_bf16_acc_mxu0__r32__isolated OK
+2026-12-09 04:15:31 start sim independence__vmatpop_fp8_acc_mxu0__r8__long
+2026-12-09 04:16:09 start joules independence__vmatpop_fp8_acc_mxu0__r32__isolated
+2026-12-09 04:20:46 end sim independence__vmatpop_fp8_acc_mxu0__r8__isolated PASS
+2026-12-09 04:32:12 end sim independence__vmatpop_fp8_acc_mxu0__r8__long PASS
+2026-12-09 05:41:37 end joules independence__vmatpop_bf16_acc_mxu1__r8__dense OK
+2026-12-09 05:41:37 start sim independence__vmatpop_fp8_acc_mxu1__r32__dense
+2026-12-09 05:42:00 start joules independence__vmatpop_fp8_acc_mxu0__r8__isolated
+2026-12-09 06:02:10 end sim independence__vmatpop_fp8_acc_mxu1__r32__dense PASS
+2026-12-09 06:05:56 end joules independence__vmatpop_bf16_acc_mxu1__r32__long OK
+2026-12-09 06:05:56 start sim independence__vmatpop_fp8_acc_mxu1__r32__isolated
+2026-12-09 06:06:28 start joules independence__vmatpop_bf16_acc_mxu1__r8__long
+2026-12-09 06:10:13 end joules independence__vmatpop_bf16_acc_mxu1__r32__isolated OK
+2026-12-09 06:10:13 start sim independence__vmatpop_fp8_acc_mxu1__r32__long
+2026-12-09 06:10:51 start joules independence__vmatpop_fp8_acc_mxu0__r32__dense
+2026-12-09 06:24:11 end joules independence__vmatpop_bf16_acc_mxu1__r32__dense OK
+2026-12-09 06:24:11 start sim independence__vmatpop_fp8_acc_mxu1__r8__dense
+2026-12-09 06:24:32 start joules independence__vmatpop_fp8_acc_mxu1__r32__dense
+2026-12-09 06:27:29 end sim independence__vmatpop_fp8_acc_mxu1__r32__isolated PASS
+2026-12-09 06:31:03 end sim independence__vmatpop_fp8_acc_mxu1__r32__long PASS
+2026-12-09 06:43:57 end sim independence__vmatpop_fp8_acc_mxu1__r8__dense PASS
+2026-12-09 07:50:48 end joules independence__vmatpop_fp8_acc_mxu0__r8__dense OK
+2026-12-09 07:50:48 start sim independence__vmatpop_fp8_acc_mxu1__r8__isolated
+2026-12-09 07:51:12 start joules independence__vmatpop_fp8_acc_mxu1__r32__long
+2026-12-09 08:09:51 end sim independence__vmatpop_fp8_acc_mxu1__r8__isolated PASS
+2026-12-09 08:27:48 end joules independence__vmatpop_bf16_acc_mxu0__r32__long OK
+2026-12-09 08:27:48 start sim independence__vmatpop_fp8_acc_mxu1__r8__long
+2026-12-09 08:28:09 start joules independence__vmatpop_fp8_acc_mxu1__r8__isolated
+2026-12-09 08:47:35 end sim independence__vmatpop_fp8_acc_mxu1__r8__long PASS
+2026-12-09 08:55:48 end joules independence__vmatpop_fp8_acc_mxu0__r8__isolated OK
+2026-12-09 08:55:48 start sim independence__vmatpush_acc_bf16_mxu0__r32__dense
+2026-12-09 08:56:13 start joules independence__vmatpop_fp8_acc_mxu1__r8__dense
+2026-12-09 09:17:10 end sim independence__vmatpush_acc_bf16_mxu0__r32__dense PASS
+2026-12-09 09:40:28 end joules independence__vmatpop_bf16_acc_mxu1__r8__long OK
+2026-12-09 09:40:28 start sim independence__vmatpush_acc_bf16_mxu0__r32__isolated
+2026-12-09 09:40:58 start joules independence__vmatpush_acc_bf16_mxu0__r32__dense
+2026-12-09 10:04:05 end sim independence__vmatpush_acc_bf16_mxu0__r32__isolated PASS
+2026-12-09 11:39:34 end joules independence__vmatpop_fp8_acc_mxu0__r32__long OK
+2026-12-09 11:39:34 start sim independence__vmatpush_acc_bf16_mxu0__r32__long
+2026-12-09 11:39:55 start joules independence__vmatpush_acc_bf16_mxu0__r32__isolated
+2026-12-09 11:48:01 end joules independence__vmatpop_fp8_acc_mxu0__r32__isolated OK
+2026-12-09 11:48:01 start sim independence__vmatpush_acc_bf16_mxu0__r8__dense
+2026-12-09 11:48:34 start joules independence__vmatpop_fp8_acc_mxu1__r8__long
+2026-12-09 12:00:51 end sim independence__vmatpush_acc_bf16_mxu0__r32__long PASS
+2026-12-09 12:08:25 end sim independence__vmatpush_acc_bf16_mxu0__r8__dense PASS
+2026-12-09 12:09:16 end joules independence__vmatpop_fp8_acc_mxu1__r8__isolated OK
+2026-12-09 12:09:16 start sim independence__vmatpush_acc_bf16_mxu0__r8__isolated
+2026-12-09 12:09:47 start joules independence__vmatpop_fp8_acc_mxu0__r8__long
+2026-12-09 12:30:49 end sim independence__vmatpush_acc_bf16_mxu0__r8__isolated PASS
+2026-12-09 12:56:24 end joules independence__vmatpop_fp8_acc_mxu1__r8__dense OK
+2026-12-09 12:56:24 start sim independence__vmatpush_acc_bf16_mxu0__r8__long
+2026-12-09 12:56:47 start joules independence__vmatpop_fp8_acc_mxu1__r32__isolated
+2026-12-09 13:13:37 end sim independence__vmatpush_acc_bf16_mxu0__r8__long PASS
+2026-12-09 13:51:22 end joules independence__vmatpop_fp8_acc_mxu1__r32__dense OK
+2026-12-09 13:51:22 start sim independence__vmatpush_acc_bf16_mxu1__r32__dense
+2026-12-09 13:51:53 start joules independence__vmatpush_acc_bf16_mxu0__r8__dense
+2026-12-09 14:08:40 end sim independence__vmatpush_acc_bf16_mxu1__r32__dense PASS
+2026-12-09 14:10:28 end joules independence__vmatpop_fp8_acc_mxu0__r32__dense OK
+2026-12-09 14:10:28 start sim independence__vmatpush_acc_bf16_mxu1__r32__isolated
+2026-12-09 14:10:57 start joules independence__vmatpush_acc_bf16_mxu0__r8__isolated
+2026-12-09 14:29:48 end sim independence__vmatpush_acc_bf16_mxu1__r32__isolated PASS
+2026-12-09 14:42:10 end joules independence__vmatpop_fp8_acc_mxu1__r32__long OK
+2026-12-09 14:42:10 start sim independence__vmatpush_acc_bf16_mxu1__r32__long
+2026-12-09 14:42:52 start joules independence__vmatpush_acc_bf16_mxu1__r32__dense
+2026-12-09 15:03:55 end sim independence__vmatpush_acc_bf16_mxu1__r32__long PASS
+2026-12-09 15:26:11 end joules independence__vmatpop_fp8_acc_mxu1__r8__long OK
+2026-12-09 15:26:11 start sim independence__vmatpush_acc_bf16_mxu1__r8__dense
+2026-12-09 15:26:34 start joules independence__vmatpush_acc_bf16_mxu0__r8__long
+2026-12-09 15:39:43 end joules independence__vmatpop_fp8_acc_mxu0__r8__long OK
+2026-12-09 15:39:43 start sim independence__vmatpush_acc_bf16_mxu1__r8__isolated
+2026-12-09 15:40:28 start joules independence__vmatpush_acc_bf16_mxu1__r32__isolated
+2026-12-09 15:50:51 end sim independence__vmatpush_acc_bf16_mxu1__r8__dense PASS
+2026-12-09 16:02:14 end sim independence__vmatpush_acc_bf16_mxu1__r8__isolated PASS
+2026-12-09 17:31:34 end joules independence__vmatpush_acc_bf16_mxu0__r32__dense OK
+2026-12-09 17:31:34 start sim independence__vmatpush_acc_bf16_mxu1__r8__long
+2026-12-09 17:32:09 start joules independence__vmatpush_acc_bf16_mxu1__r8__dense
+2026-12-09 17:37:52 end joules independence__vmatpush_acc_bf16_mxu0__r8__dense OK
+2026-12-09 17:37:52 start sim independence__vmatpush_acc_fp8_mxu0__r32__dense
+2026-12-09 17:38:22 start joules independence__vmatpush_acc_bf16_mxu1__r32__long
+2026-12-09 17:53:08 end joules independence__vmatpush_acc_bf16_mxu0__r8__isolated OK
+2026-12-09 17:53:08 start sim independence__vmatpush_acc_fp8_mxu0__r32__isolated
+2026-12-09 17:53:45 start joules independence__vmatpush_acc_bf16_mxu0__r32__long
+2026-12-09 17:54:19 end sim independence__vmatpush_acc_bf16_mxu1__r8__long PASS
+2026-12-09 18:01:29 end sim independence__vmatpush_acc_fp8_mxu0__r32__dense PASS
+2026-12-09 18:14:32 end sim independence__vmatpush_acc_fp8_mxu0__r32__isolated PASS
+2026-12-09 18:57:07 end joules independence__vmatpush_acc_bf16_mxu0__r8__long OK
+2026-12-09 18:57:07 start sim independence__vmatpush_acc_fp8_mxu0__r32__long
+2026-12-09 18:57:30 start joules independence__vmatpush_acc_bf16_mxu1__r8__isolated
+2026-12-09 19:02:22 end joules independence__vmatpush_acc_bf16_mxu0__r32__isolated OK
+2026-12-09 19:02:22 start sim independence__vmatpush_acc_fp8_mxu0__r8__dense
+2026-12-09 19:02:42 start joules independence__vmatpush_acc_bf16_mxu1__r8__long
+2026-12-09 19:09:44 end sim independence__vmatpush_acc_fp8_mxu0__r32__long PASS
+2026-12-09 19:14:23 end sim independence__vmatpush_acc_fp8_mxu0__r8__dense PASS
+2026-12-09 19:35:47 end joules independence__vmatpop_fp8_acc_mxu1__r32__isolated OK
+2026-12-09 19:35:47 start sim independence__vmatpush_acc_fp8_mxu0__r8__isolated
+2026-12-09 19:36:17 start joules independence__vmatpush_acc_fp8_mxu0__r32__isolated
+2026-12-09 19:46:53 end sim independence__vmatpush_acc_fp8_mxu0__r8__isolated PASS
+2026-12-09 19:59:16 end joules independence__vmatpush_acc_bf16_mxu1__r8__dense OK
+2026-12-09 19:59:16 start sim independence__vmatpush_acc_fp8_mxu0__r8__long
+2026-12-09 19:59:38 start joules independence__vmatpush_acc_fp8_mxu0__r32__dense
+2026-12-09 20:10:52 end sim independence__vmatpush_acc_fp8_mxu0__r8__long PASS
+2026-12-09 20:50:54 end joules independence__vmatpush_acc_bf16_mxu1__r8__isolated OK
+2026-12-09 20:50:54 start sim independence__vmatpush_acc_fp8_mxu1__r32__dense
+2026-12-09 20:51:11 start joules independence__vmatpush_acc_fp8_mxu0__r8__long
+2026-12-09 21:03:05 end sim independence__vmatpush_acc_fp8_mxu1__r32__dense PASS
+2026-12-09 21:03:27 end joules independence__vmatpush_acc_bf16_mxu1__r32__dense OK
+2026-12-09 21:03:27 start sim independence__vmatpush_acc_fp8_mxu1__r32__isolated
+2026-12-09 21:03:49 start joules independence__vmatpush_acc_fp8_mxu0__r32__long
+2026-12-09 21:04:41 end joules independence__vmatpush_acc_bf16_mxu1__r8__long OK
+2026-12-09 21:04:41 start sim independence__vmatpush_acc_fp8_mxu1__r32__long
+2026-12-09 21:05:01 start joules independence__vmatpush_acc_fp8_mxu1__r32__dense
+2026-12-09 21:14:54 end sim independence__vmatpush_acc_fp8_mxu1__r32__isolated PASS
+2026-12-09 21:16:41 end sim independence__vmatpush_acc_fp8_mxu1__r32__long PASS
+2026-12-09 21:33:25 end joules independence__vmatpush_acc_fp8_mxu0__r32__isolated OK
+2026-12-09 21:33:25 start sim independence__vmatpush_acc_fp8_mxu1__r8__dense
+2026-12-09 21:33:52 start joules independence__vmatpush_acc_fp8_mxu0__r8__dense
+2026-12-09 21:44:00 end sim independence__vmatpush_acc_fp8_mxu1__r8__dense PASS
+2026-12-09 21:53:29 end joules independence__vmatpush_acc_bf16_mxu1__r32__isolated OK
+2026-12-09 21:53:29 start sim independence__vmatpush_acc_fp8_mxu1__r8__isolated
+2026-12-09 21:53:56 start joules independence__vmatpush_acc_fp8_mxu1__r32__isolated
+2026-12-09 21:54:43 end joules independence__vmatpush_acc_fp8_mxu0__r32__dense OK
+2026-12-09 21:54:43 start sim independence__vmatpush_acc_fp8_mxu1__r8__long
+2026-12-09 21:55:02 start joules independence__vmatpush_acc_fp8_mxu1__r32__long
+2026-12-09 22:12:03 end sim independence__vmatpush_acc_fp8_mxu1__r8__isolated PASS
+2026-12-09 22:13:23 end sim independence__vmatpush_acc_fp8_mxu1__r8__long PASS
+2026-12-09 22:53:20 end joules independence__vmatpush_acc_fp8_mxu0__r8__long OK
+2026-12-09 22:53:20 start sim independence__vmatpush_weight_mxu0__r32__dense
+2026-12-09 22:53:50 start joules independence__vmatpush_acc_fp8_mxu0__r8__isolated
+2026-12-09 23:12:57 end sim independence__vmatpush_weight_mxu0__r32__dense PASS
+2026-12-09 23:17:05 end joules independence__vmatpush_acc_bf16_mxu1__r32__long OK
+2026-12-09 23:17:05 start sim independence__vmatpush_weight_mxu0__r32__isolated
+2026-12-09 23:17:32 start joules independence__vmatpush_acc_fp8_mxu1__r8__dense
+2026-12-09 23:27:06 end joules independence__vmatpush_acc_bf16_mxu0__r32__long OK
+2026-12-09 23:27:06 start sim independence__vmatpush_weight_mxu0__r32__long
+2026-12-09 23:27:30 start joules independence__vmatpush_acc_fp8_mxu1__r8__isolated
+2026-12-09 23:33:57 end joules independence__vmatpush_acc_fp8_mxu0__r32__long OK
+2026-12-09 23:33:57 start sim independence__vmatpush_weight_mxu0__r8__dense
+2026-12-09 23:34:19 start joules independence__vmatpush_weight_mxu0__r32__dense
+2026-12-09 23:34:27 end joules independence__vmatpush_acc_fp8_mxu1__r32__dense OK
+2026-12-09 23:34:52 start joules independence__vmatpush_acc_fp8_mxu1__r8__long
+2026-12-09 23:34:58 start sim independence__vmatpush_weight_mxu0__r8__isolated
+2026-12-09 23:36:23 end sim independence__vmatpush_weight_mxu0__r32__isolated PASS
+2026-12-09 23:46:14 end sim independence__vmatpush_weight_mxu0__r32__long PASS
+2026-12-09 23:52:14 end sim independence__vmatpush_weight_mxu0__r8__dense PASS
+2026-12-09 23:53:42 end sim independence__vmatpush_weight_mxu0__r8__isolated PASS
+2026-12-10 01:02:52 end joules independence__vmatpush_acc_fp8_mxu0__r8__dense OK
+2026-12-10 01:02:52 start sim independence__vmatpush_weight_mxu0__r8__long
+2026-12-10 01:03:18 start joules independence__vmatpush_weight_mxu0__r32__isolated
+2026-12-10 01:22:50 end sim independence__vmatpush_weight_mxu0__r8__long PASS
+2026-12-10 01:44:01 end joules independence__vmatpush_acc_fp8_mxu1__r32__isolated OK
+2026-12-10 01:44:01 start sim independence__vmatpush_weight_mxu1__r32__dense
+2026-12-10 01:44:22 start joules independence__vmatpush_weight_mxu0__r8__dense
+2026-12-10 01:45:29 end joules independence__vmatpush_acc_fp8_mxu1__r32__long OK
+2026-12-10 01:45:29 start sim independence__vmatpush_weight_mxu1__r32__isolated
+2026-12-10 01:45:54 start joules independence__vmatpush_weight_mxu0__r8__isolated
+2026-12-10 02:03:52 end sim independence__vmatpush_weight_mxu1__r32__dense PASS
+2026-12-10 02:04:50 end sim independence__vmatpush_weight_mxu1__r32__isolated PASS
+2026-12-10 02:20:09 end joules independence__vmatpush_acc_fp8_mxu0__r8__isolated OK
+2026-12-10 02:20:09 start sim independence__vmatpush_weight_mxu1__r32__long
+2026-12-10 02:20:28 start joules independence__vmatpush_weight_mxu1__r32__isolated
+2026-12-10 02:32:34 end sim independence__vmatpush_weight_mxu1__r32__long PASS
+2026-12-10 02:38:23 end joules independence__vmatpush_acc_fp8_mxu1__r8__isolated OK
+2026-12-10 02:38:23 start sim independence__vmatpush_weight_mxu1__r8__dense
+2026-12-10 02:38:47 start joules independence__vmatpush_weight_mxu0__r32__long
+2026-12-10 02:49:48 end sim independence__vmatpush_weight_mxu1__r8__dense PASS
+2026-12-10 02:52:55 end joules independence__vmatpush_acc_fp8_mxu1__r8__dense OK
+2026-12-10 02:52:55 start sim independence__vmatpush_weight_mxu1__r8__isolated
+2026-12-10 02:53:14 start joules independence__vmatpush_weight_mxu1__r32__long
+2026-12-10 03:04:45 end sim independence__vmatpush_weight_mxu1__r8__isolated PASS
+2026-12-10 03:05:08 end joules independence__vmatpush_weight_mxu0__r32__dense OK
+2026-12-10 03:05:08 start sim independence__vmatpush_weight_mxu1__r8__long
+2026-12-10 03:05:25 start joules independence__vmatpush_weight_mxu1__r8__dense
+2026-12-10 03:06:56 end joules independence__vmatpush_acc_fp8_mxu1__r8__long OK
+2026-12-10 03:06:56 start sim independence__vmov__r32__dense
+2026-12-10 03:07:13 start joules independence__vmatpush_weight_mxu1__r32__dense
+2026-12-10 03:16:04 end sim independence__vmatpush_weight_mxu1__r8__long PASS
+2026-12-10 03:18:32 end sim independence__vmov__r32__dense PASS
+2026-12-10 03:26:43 end joules independence__vmatpush_weight_mxu0__r32__isolated OK
+2026-12-10 03:26:43 start sim independence__vmov__r32__isolated
+2026-12-10 03:27:00 start joules independence__vmatpush_weight_mxu1__r8__long
+2026-12-10 03:39:22 end sim independence__vmov__r32__isolated PASS
+2026-12-10 03:50:13 end joules independence__vmatpush_weight_mxu0__r8__isolated OK
+2026-12-10 03:50:13 start sim independence__vmov__r32__long
+2026-12-10 03:50:31 start joules independence__vmov__r32__dense
+2026-12-10 04:03:12 end sim independence__vmov__r32__long PASS
+2026-12-10 04:03:53 end joules independence__vmatpush_weight_mxu0__r8__dense OK
+2026-12-10 04:03:53 start sim independence__vmov__r8__dense
+2026-12-10 04:04:22 start joules independence__vmatpush_weight_mxu0__r8__long
+2026-12-10 04:15:41 end sim independence__vmov__r8__dense PASS
+2026-12-10 04:18:36 end joules independence__vmatpush_weight_mxu1__r32__isolated OK
+2026-12-10 04:18:36 start sim independence__vmov__r8__isolated
+2026-12-10 04:19:03 start joules independence__vmov__r8__dense
+2026-12-10 04:30:56 end sim independence__vmov__r8__isolated PASS
+2026-12-10 04:31:34 end joules independence__vmatpush_weight_mxu0__r32__long OK
+2026-12-10 04:31:34 start sim independence__vmov__r8__long
+2026-12-10 04:31:52 start joules independence__vmov__r8__isolated
+2026-12-10 04:42:38 end sim independence__vmov__r8__long PASS
+2026-12-10 04:44:12 end joules independence__vmatpush_weight_mxu1__r32__long OK
+2026-12-10 04:44:12 start sim independence__vmul_bf16__r32__dense
+2026-12-10 04:44:28 start joules independence__vmatpush_weight_mxu1__r8__isolated
+2026-12-10 04:53:10 end joules independence__vmatpush_weight_mxu1__r8__dense OK
+2026-12-10 04:53:10 start sim independence__vmul_bf16__r32__isolated
+2026-12-10 04:53:32 start joules independence__vmov__r32__long
+2026-12-10 04:55:43 end sim independence__vmul_bf16__r32__dense PASS
+2026-12-10 05:00:09 end joules independence__vmatpush_weight_mxu1__r32__dense OK
+2026-12-10 05:00:09 start sim independence__vmul_bf16__r32__long
+2026-12-10 05:00:38 start joules independence__vmov__r8__long
+2026-12-10 05:07:13 end sim independence__vmul_bf16__r32__isolated PASS
+2026-12-10 05:14:48 end sim independence__vmul_bf16__r32__long PASS
+2026-12-10 05:16:02 end joules independence__vmatpush_weight_mxu1__r8__long OK
+2026-12-10 05:16:02 start sim independence__vmul_bf16__r8__dense
+2026-12-10 05:16:25 start joules independence__vmul_bf16__r32__dense
+2026-12-10 05:28:33 end sim independence__vmul_bf16__r8__dense PASS
+2026-12-10 06:02:40 end joules independence__vmatpush_weight_mxu0__r8__long OK
+2026-12-10 06:02:40 start sim independence__vmul_bf16__r8__isolated
+2026-12-10 06:03:11 start joules independence__vmul_bf16__r32__long
+2026-12-10 06:15:40 end sim independence__vmul_bf16__r8__isolated PASS
+2026-12-10 06:29:32 end joules independence__vmov__r8__dense OK
+2026-12-10 06:29:32 start sim independence__vmul_bf16__r8__long
+2026-12-10 06:29:54 start joules independence__vmov__r32__isolated
+2026-12-10 06:41:16 end joules independence__vmov__r8__isolated OK
+2026-12-10 06:41:16 start sim independence__vpack_bf16_fp8__r32__dense
+2026-12-10 06:41:32 start joules independence__vmul_bf16__r8__dense
+2026-12-10 06:42:20 end sim independence__vmul_bf16__r8__long PASS
+2026-12-10 06:50:13 end joules independence__vmatpush_weight_mxu1__r8__isolated OK
+2026-12-10 06:50:13 start sim independence__vpack_bf16_fp8__r32__isolated
+2026-12-10 06:50:42 start joules independence__vmul_bf16__r32__isolated
+2026-12-10 06:55:36 end sim independence__vpack_bf16_fp8__r32__dense PASS
+2026-12-10 07:15:40 end sim independence__vpack_bf16_fp8__r32__isolated PASS
+2026-12-10 07:25:24 end joules independence__vmov__r8__long OK
+2026-12-10 07:25:24 start sim independence__vpack_bf16_fp8__r32__long
+2026-12-10 07:25:50 start joules independence__vmul_bf16__r8__long
+2026-12-10 07:42:32 end sim independence__vpack_bf16_fp8__r32__long PASS
+2026-12-10 09:02:40 end joules independence__vmul_bf16__r8__dense OK
+2026-12-10 09:02:40 start sim independence__vpack_bf16_fp8__r8__dense
+2026-12-10 09:03:04 start joules independence__vpack_bf16_fp8__r32__isolated
+2026-12-10 09:04:36 end joules independence__vmov__r32__dense OK
+2026-12-10 09:04:36 start sim independence__vpack_bf16_fp8__r8__isolated
+2026-12-10 09:04:53 start joules independence__vmul_bf16__r8__isolated
+2026-12-10 09:14:01 end sim independence__vpack_bf16_fp8__r8__dense PASS
+2026-12-10 09:15:53 end sim independence__vpack_bf16_fp8__r8__isolated PASS
+2026-12-10 09:22:47 end joules independence__vmul_bf16__r8__long OK
+2026-12-10 09:22:47 start sim independence__vpack_bf16_fp8__r8__long
+2026-12-10 09:23:07 start joules independence__vpack_bf16_fp8__r32__dense
+2026-12-10 09:33:40 end sim independence__vpack_bf16_fp8__r8__long PASS
+2026-12-10 10:09:07 end joules independence__vmov__r32__long OK
+2026-12-10 10:09:07 start sim independence__vrecip_bf16__r32__dense
+2026-12-10 10:09:32 start joules independence__vpack_bf16_fp8__r8__isolated
+2026-12-10 10:20:09 end sim independence__vrecip_bf16__r32__dense PASS
+2026-12-10 10:35:26 end joules independence__vmul_bf16__r32__dense OK
+2026-12-10 10:35:26 start sim independence__vrecip_bf16__r32__isolated
+2026-12-10 10:35:46 start joules independence__vrecip_bf16__r32__dense
+2026-12-10 10:46:49 end sim independence__vrecip_bf16__r32__isolated PASS
+2026-12-10 10:50:07 end joules independence__vmul_bf16__r8__isolated OK
+2026-12-10 10:50:07 start sim independence__vrecip_bf16__r32__long
+2026-12-10 10:50:25 start joules independence__vrecip_bf16__r32__isolated
+2026-12-10 11:01:22 end sim independence__vrecip_bf16__r32__long PASS
+2026-12-10 11:09:43 end joules independence__vmul_bf16__r32__long OK
+2026-12-10 11:09:43 start sim independence__vrecip_bf16__r8__dense
+2026-12-10 11:10:04 start joules independence__vpack_bf16_fp8__r32__long
+2026-12-10 11:20:23 end sim independence__vrecip_bf16__r8__dense PASS
+2026-12-10 11:38:19 end joules independence__vmov__r32__isolated OK
+2026-12-10 11:38:19 start sim independence__vrecip_bf16__r8__isolated
+2026-12-10 11:38:42 start joules independence__vrecip_bf16__r32__long
+2026-12-10 11:48:54 end sim independence__vrecip_bf16__r8__isolated PASS
+2026-12-10 11:52:34 end joules independence__vpack_bf16_fp8__r8__isolated OK
+2026-12-10 11:52:35 start sim independence__vrecip_bf16__r8__long
+2026-12-10 11:52:52 start joules independence__vrecip_bf16__r8__isolated
+2026-12-10 11:58:41 end joules independence__vmul_bf16__r32__isolated OK
+2026-12-10 11:58:41 start sim independence__vredmax_bf16__r32__dense
+2026-12-10 11:59:01 start joules independence__vrecip_bf16__r8__dense
+2026-12-10 12:03:11 end sim independence__vrecip_bf16__r8__long PASS
+2026-12-10 12:09:44 end sim independence__vredmax_bf16__r32__dense PASS
+2026-12-10 13:29:37 end joules independence__vpack_bf16_fp8__r32__isolated OK
+2026-12-10 13:29:37 start sim independence__vredmax_bf16__r32__isolated
+2026-12-10 13:29:57 start joules independence__vpack_bf16_fp8__r8__long
+2026-12-10 13:37:03 end joules independence__vrecip_bf16__r8__isolated OK
+2026-12-10 13:37:03 start sim independence__vredmax_bf16__r32__long
+2026-12-10 13:37:28 start joules independence__vredmax_bf16__r32__dense
+2026-12-10 13:41:16 end joules independence__vrecip_bf16__r8__dense OK
+2026-12-10 13:41:16 start sim independence__vredmax_bf16__r8__dense
+2026-12-10 13:41:37 start joules independence__vpack_bf16_fp8__r8__dense
+2026-12-10 13:43:42 end sim independence__vredmax_bf16__r32__isolated PASS
+2026-12-10 13:48:51 end sim independence__vredmax_bf16__r32__long PASS
+2026-12-10 13:52:00 end joules independence__vpack_bf16_fp8__r32__dense OK
+2026-12-10 13:52:00 start sim independence__vredmax_bf16__r8__isolated
+2026-12-10 13:52:18 start joules independence__vredmax_bf16__r32__isolated
+2026-12-10 13:53:14 end sim independence__vredmax_bf16__r8__dense PASS
+2026-12-10 14:10:11 end sim independence__vredmax_bf16__r8__isolated PASS
+2026-12-10 15:11:19 end joules independence__vrecip_bf16__r32__dense OK
+2026-12-10 15:11:19 start sim independence__vredmax_bf16__r8__long
+2026-12-10 15:11:46 start joules independence__vrecip_bf16__r8__long
+2026-12-10 15:25:31 end sim independence__vredmax_bf16__r8__long PASS
+2026-12-10 15:32:33 end joules independence__vrecip_bf16__r32__isolated OK
+2026-12-10 15:32:33 start sim independence__vredsum_row_bf16__r32__dense
+2026-12-10 15:32:54 start joules independence__vredmax_bf16__r8__isolated
+2026-12-10 15:44:10 end sim independence__vredsum_row_bf16__r32__dense PASS
+2026-12-10 15:48:11 end joules independence__vpack_bf16_fp8__r8__long OK
+2026-12-10 15:48:11 start sim independence__vredsum_row_bf16__r32__isolated
+2026-12-10 15:48:29 start joules independence__vredmax_bf16__r8__long
+2026-12-10 15:50:36 end joules independence__vpack_bf16_fp8__r32__long OK
+2026-12-10 15:50:36 start sim independence__vredsum_row_bf16__r32__long
+2026-12-10 15:51:02 start joules independence__vredmax_bf16__r32__long
+2026-12-10 15:59:44 end joules independence__vpack_bf16_fp8__r8__dense OK
+2026-12-10 15:59:44 start sim independence__vredsum_row_bf16__r8__dense
+2026-12-10 16:00:09 start joules independence__vredsum_row_bf16__r32__dense
+2026-12-10 16:01:16 end sim independence__vredsum_row_bf16__r32__isolated PASS
+2026-12-10 16:04:18 end sim independence__vredsum_row_bf16__r32__long PASS
+2026-12-10 16:14:04 end sim independence__vredsum_row_bf16__r8__dense PASS
+2026-12-10 16:23:25 end joules independence__vrecip_bf16__r32__long OK
+2026-12-10 16:23:25 start sim independence__vredsum_row_bf16__r8__isolated
+2026-12-10 16:23:48 start joules independence__vredsum_row_bf16__r8__dense
+2026-12-10 16:38:55 end sim independence__vredsum_row_bf16__r8__isolated PASS
+2026-12-10 17:14:46 end joules independence__vrecip_bf16__r8__long OK
+2026-12-10 17:14:47 start sim independence__vredsum_row_bf16__r8__long
+2026-12-10 17:15:08 start joules independence__vredmax_bf16__r8__dense
+2026-12-10 17:25:42 end sim independence__vredsum_row_bf16__r8__long PASS
+2026-12-10 17:37:57 end joules independence__vredmax_bf16__r8__isolated OK
+2026-12-10 17:37:57 start sim independence__vstore__r32__dense
+2026-12-10 17:38:16 start joules independence__vredsum_row_bf16__r8__isolated
+2026-12-10 17:49:34 end sim independence__vstore__r32__dense PASS
+2026-12-10 17:53:44 end joules independence__vredmax_bf16__r8__long OK
+2026-12-10 17:53:44 start sim independence__vstore__r32__isolated
+2026-12-10 17:54:01 start joules independence__vredsum_row_bf16__r32__long
+2026-12-10 18:04:16 end sim independence__vstore__r32__isolated PASS
+2026-12-10 18:18:43 end joules independence__vredsum_row_bf16__r8__dense OK
+2026-12-10 18:18:43 start sim independence__vstore__r32__long
+2026-12-10 18:19:01 start joules independence__vredsum_row_bf16__r8__long
+2026-12-10 18:29:34 end sim independence__vstore__r32__long PASS
+2026-12-10 18:38:32 end joules independence__vredmax_bf16__r32__dense OK
+2026-12-10 18:38:32 start sim independence__vstore__r8__dense
+2026-12-10 18:38:49 start joules independence__vstore__r32__long
+2026-12-10 18:48:39 end sim independence__vstore__r8__dense PASS
+2026-12-10 18:51:53 end joules independence__vredmax_bf16__r32__isolated OK
+2026-12-10 18:51:53 start sim independence__vstore__r8__isolated
+2026-12-10 18:52:12 start joules independence__vstore__r32__dense
+2026-12-10 18:56:36 end joules independence__vredmax_bf16__r8__dense OK
+2026-12-10 18:56:36 start sim independence__vstore__r8__long
+2026-12-10 18:56:53 start joules independence__vstore__r32__isolated
+2026-12-10 19:01:36 end sim independence__vstore__r8__isolated PASS
+2026-12-10 19:06:08 end sim independence__vstore__r8__long PASS
+2026-12-10 19:18:43 end joules independence__vredsum_row_bf16__r8__isolated OK
+2026-12-10 19:18:43 start sim independence__vtrpose_xlu__r32__dense
+2026-12-10 19:19:04 start joules independence__vredsum_row_bf16__r32__isolated
+2026-12-10 19:28:45 end sim independence__vtrpose_xlu__r32__dense PASS
+2026-12-10 19:56:49 end joules independence__vredsum_row_bf16__r8__long OK
+2026-12-10 19:56:49 start sim independence__vtrpose_xlu__r32__isolated
+2026-12-10 19:57:05 start joules independence__vstore__r8__long
+2026-12-10 20:07:04 end sim independence__vtrpose_xlu__r32__isolated PASS
+2026-12-10 20:30:19 end joules independence__vredmax_bf16__r32__long OK
+2026-12-10 20:30:19 start sim independence__vtrpose_xlu__r32__long
+2026-12-10 20:30:37 start joules independence__vstore__r8__isolated
+2026-12-10 20:40:11 end sim independence__vtrpose_xlu__r32__long PASS
+2026-12-10 20:42:38 end joules independence__vredsum_row_bf16__r32__dense OK
+2026-12-10 20:42:38 start sim independence__vtrpose_xlu__r8__dense
+2026-12-10 20:43:03 start joules independence__vstore__r8__dense
+2026-12-10 20:53:18 end sim independence__vtrpose_xlu__r8__dense PASS
+2026-12-10 21:33:55 end joules independence__vstore__r8__long OK
+2026-12-10 21:33:55 start sim independence__vtrpose_xlu__r8__isolated
+2026-12-10 21:34:16 start joules independence__vtrpose_xlu__r8__dense
+2026-12-10 21:44:16 end sim independence__vtrpose_xlu__r8__isolated PASS
+2026-12-10 22:09:10 end joules independence__vstore__r8__isolated OK
+2026-12-10 22:09:10 start sim independence__vtrpose_xlu__r8__long
+2026-12-10 22:09:28 start joules independence__vtrpose_xlu__r32__isolated
+2026-12-10 22:09:39 end joules independence__vredsum_row_bf16__r32__long OK
+2026-12-10 22:10:10 start joules independence__vtrpose_xlu__r32__dense
+2026-12-10 22:10:20 start sim independence__vunpack_fp8_bf16__r32__dense
+2026-12-10 22:19:14 end sim independence__vtrpose_xlu__r8__long PASS
+2026-12-10 22:20:12 end sim independence__vunpack_fp8_bf16__r32__dense PASS
+2026-12-10 22:22:20 end joules independence__vstore__r8__dense OK
+2026-12-10 22:22:20 start sim independence__vunpack_fp8_bf16__r32__isolated
+2026-12-10 22:22:47 start joules independence__vunpack_fp8_bf16__r32__dense
+2026-12-10 22:33:51 end sim independence__vunpack_fp8_bf16__r32__isolated PASS
+2026-12-10 22:52:36 end joules independence__vstore__r32__long OK
+2026-12-10 22:52:36 start sim independence__vunpack_fp8_bf16__r32__long
+2026-12-10 22:52:55 start joules independence__vtrpose_xlu__r32__long
+2026-12-10 23:02:33 end joules independence__vstore__r32__dense OK
+2026-12-10 23:02:33 start sim independence__vunpack_fp8_bf16__r8__dense
+2026-12-10 23:02:52 start joules independence__vtrpose_xlu__r8__long
+2026-12-10 23:02:57 end sim independence__vunpack_fp8_bf16__r32__long PASS
+2026-12-10 23:07:46 end joules independence__vstore__r32__isolated OK
+2026-12-10 23:07:46 start sim independence__vunpack_fp8_bf16__r8__isolated
+2026-12-10 23:08:10 start joules independence__vunpack_fp8_bf16__r32__isolated
+2026-12-10 23:12:39 end joules independence__vtrpose_xlu__r8__dense OK
+2026-12-10 23:12:39 start sim independence__vunpack_fp8_bf16__r8__long
+2026-12-10 23:12:42 end sim independence__vunpack_fp8_bf16__r8__dense PASS
+2026-12-10 23:12:58 start joules independence__vtrpose_xlu__r8__isolated
+2026-12-10 23:20:27 end sim independence__vunpack_fp8_bf16__r8__isolated PASS
+2026-12-10 23:25:07 end sim independence__vunpack_fp8_bf16__r8__long PASS
+2026-12-10 23:33:38 end joules independence__vredsum_row_bf16__r32__isolated OK
+2026-12-10 23:33:56 start joules independence__vunpack_fp8_bf16__r32__long
+2026-12-11 00:05:57 end joules independence__vunpack_fp8_bf16__r32__dense OK
+2026-12-11 00:06:22 start joules independence__vunpack_fp8_bf16__r8__dense
+2026-12-11 00:51:33 end joules independence__vtrpose_xlu__r8__long OK
+2026-12-11 00:51:37 end joules independence__vunpack_fp8_bf16__r32__isolated OK
+2026-12-11 00:52:07 start joules independence__vunpack_fp8_bf16__r8__long
+2026-12-11 00:52:07 start joules independence__vunpack_fp8_bf16__r8__isolated
+2026-12-11 00:59:49 end joules independence__vtrpose_xlu__r8__isolated OK
+2026-12-11 01:17:33 end joules independence__vunpack_fp8_bf16__r32__long OK
+2026-12-11 01:47:48 end joules independence__vunpack_fp8_bf16__r8__dense OK
+2026-12-11 02:32:50 end joules independence__vunpack_fp8_bf16__r8__long OK
+2026-12-11 02:33:09 end joules independence__vunpack_fp8_bf16__r8__isolated OK
+2026-12-11 02:36:31 end joules independence__vtrpose_xlu__r32__isolated OK
+2026-12-11 02:38:48 end joules independence__vtrpose_xlu__r32__dense OK
+2026-12-11 03:24:54 end joules independence__vtrpose_xlu__r32__long OK
+2026-12-11 03:24:54 all done

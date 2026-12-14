@@ -1,0 +1,1134 @@
+{
+ "scaling": {
+  "variable": "tile",
+  "reference": 32,
+  "form": "constant: one tile size"
+ },
+ "sizes": {
+  "32": {
+   "hardware": "DefaultHardwareConfig",
+   "source": "assumptions-gate-results/assumptions_gate_energy.csv",
+   "programs": "build/energy_assumptions",
+   "truth": "gate level (post-synthesis, unit delay), Joules"
+  }
+ },
+ "clock_period_seconds": 2.001534e-09,
+ "background_power_w": {
+  "scalar": {
+   "0": 0.00010171348018503913
+  },
+  "imem": {
+   "0": 0.0026795185453448683
+  },
+  "lsu": {
+   "0": 2.240971824950454e-05
+  },
+  "dma": {
+   "0": 0.00023356113039803804
+  },
+  "xlu": {
+   "0": 3.400407437995074e-06
+  },
+  "mreg": {
+   "0": 0.0026771604954221946
+  },
+  "vmem": {
+   "0": 0.0011373791047440704
+  },
+  "mxu0": {
+   "0": 0.0014245337619436494
+  },
+  "mxu1": {
+   "0": 0.0024940258937553956
+  },
+  "vpu": {
+   "0": 0.00023513158731227
+  }
+ },
+ "ops": {
+  "issue": {
+   "by": "mnemonic",
+   "joules": {
+    "*": {
+     "scalar": {
+      "0": 7.114858881632264e-15
+     },
+     "lsu": {
+      "0": 1.6497152440588677e-14
+     },
+     "dma": {
+      "0": 2.756838641810639e-13
+     },
+     "xlu": {
+      "0": 2.8564820705808973e-15
+     },
+     "mreg": {
+      "0": 8.779420024026943e-16
+     },
+     "vmem": {
+      "0": 3.160015884155336e-15
+     },
+     "mxu0": {
+      "0": 9.43571782790778e-15
+     },
+     "mxu1": {
+      "0": 1.8371054046699585e-14
+     },
+     "vpu": {
+      "0": 2.2446003288588952e-14
+     }
+    },
+    "delay": {
+     "scalar": {
+      "0": 4.2481959987767493e-13
+     },
+     "lsu": {
+      "0": 3.8707005527915266e-15
+     },
+     "dma": {
+      "0": 0.0
+     },
+     "xlu": {
+      "0": 4.2786646251565675e-16
+     },
+     "mreg": {
+      "0": 6.490185450406605e-14
+     },
+     "vmem": {
+      "0": 2.9294973501768164e-14
+     },
+     "mxu0": {
+      "0": 0.0
+     },
+     "mxu1": {
+      "0": 0.0
+     },
+     "vpu": {
+      "0": 3.188983587709667e-15
+     }
+    }
+   }
+  },
+  "scalar.execute": {
+   "by": "mnemonic",
+   "joules": {
+    "add": {
+     "0": 1.6830899069316493e-12
+    },
+    "addi": {
+     "0": 0.0
+    },
+    "csrrs": {
+     "0": 2.5109477923096266e-11
+    },
+    "sub": {
+     "0": 2.5109477923096266e-11
+    },
+    "*": {
+     "0": 1.3396283915013957e-11
+    }
+   }
+  },
+  "instruction_fetch": {
+   "by": null,
+   "joules": {
+    "*": {
+     "0": 3.2095197217961474e-12
+    }
+   }
+  },
+  "lsu.vector": {
+   "by": "mnemonic",
+   "joules": {
+    "vload": {
+     "0": 3.345670398868728e-11
+    },
+    "vstore": {
+     "0": 3.601760055855283e-11
+    },
+    "*": {
+     "0": 3.4737152273620055e-11
+    }
+   }
+  },
+  "dma.beat": {
+   "by": "direction",
+   "joules": {
+    "read": {
+     "0": 1.0067398501888643e-12
+    },
+    "write": {
+     "0": 1.6065285272382767e-11
+    },
+    "*": {
+     "0": 8.536012561285816e-12
+    }
+   }
+  },
+  "xlu.transpose": {
+   "by": null,
+   "joules": {
+    "*": {
+     "0": 1.3834288443599775e-10
+    }
+   }
+  },
+  "mrf.read": {
+   "by": "port",
+   "joules": {
+    "lsu": {
+     "0": 8.220049043496064e-12
+    },
+    "mxu0": {
+     "0": 8.222541985968125e-12
+    },
+    "mxu1": {
+     "0": 8.235467842193463e-12
+    },
+    "vpu": {
+     "0": 8.352352977336219e-12
+    },
+    "xlu": {
+     "0": 2.3753417769910773e-11
+    },
+    "*": {
+     "0": 8.235467842193463e-12
+    }
+   }
+  },
+  "mrf.write": {
+   "by": "port",
+   "joules": {
+    "xlu": {
+     "0": 2.3753417769910773e-11
+    },
+    "lsu": {
+     "0": 5.487534207726417e-12
+    },
+    "mxu0": {
+     "0": 5.7489603378593235e-12
+    },
+    "mxu1": {
+     "0": 5.59861150448645e-12
+    },
+    "vpu": {
+     "0": 5.171586143296007e-12
+    },
+    "*": {
+     "0": 5.59861150448645e-12
+    }
+   }
+  },
+  "vmem.read": {
+   "by": "port",
+   "joules": {
+    "dma": {
+     "0": 2.990726770003244e-11
+    },
+    "vector": {
+     "0": 2.9390119504299636e-11
+    },
+    "*": {
+     "0": 2.964869360216604e-11
+    }
+   }
+  },
+  "vmem.write": {
+   "by": "port",
+   "joules": {
+    "dma": {
+     "0": 3.5970628060251035e-11
+    },
+    "vector": {
+     "0": 3.1143823134832015e-11
+    },
+    "*": {
+     "0": 3.355722559754153e-11
+    }
+   }
+  },
+  "mxu0.compute": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatmul.acc.mxu0": {
+     "0": 7.958693972983842e-09
+    },
+    "vmatmul.mxu0": {
+     "0": 7.642991708123807e-09
+    }
+   },
+   "joules_per_cycle": {
+    "vmatmul.acc.mxu0": {
+     "0": 1.430833551764745e-10
+    },
+    "vmatmul.mxu0": {
+     "0": 1.430833551764745e-10
+    }
+   },
+   "data": {
+    "vmatmul.acc.mxu0": {
+     "intercept": 0.6561679296628432,
+     "sign": 0.22371880361418212,
+     "exponent": 0.06917541582198831,
+     "mantissa": 0.10697738459522678
+    },
+    "vmatmul.mxu0": {
+     "intercept": 0.6525681955676428,
+     "sign": 0.22930881467265624,
+     "exponent": 0.07090388626422407,
+     "mantissa": 0.10965040426649794
+    }
+   }
+  },
+  "mxu0.pop_bf16": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpop.bf16.acc.mxu0": {
+     "0": 4.902817484131074e-10
+    }
+   },
+   "data": {
+    "vmatpop.bf16.acc.mxu0": {
+     "intercept": 0.8952923702331976,
+     "sign": 0.03989236470846155,
+     "exponent": 0.012334997649948557,
+     "mantissa": 0.019075646628210426
+    }
+   }
+  },
+  "mxu0.pop_fp8": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpop.fp8.acc.mxu0": {
+     "0": 5.08560851105742e-10
+    }
+   },
+   "data": {
+    "vmatpop.fp8.acc.mxu0": {
+     "intercept": 0.8570286069849885,
+     "sign": 0.054470404551549854,
+     "exponent": 0.01684262933635017,
+     "mantissa": 0.026046542904001768
+    }
+   }
+  },
+  "mxu0.push_bf16": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpush.acc.bf16.mxu0": {
+     "0": 3.648992636831963e-10
+    }
+   },
+   "data": {
+    "vmatpush.acc.bf16.mxu0": {
+     "intercept": 0.7350164966120346,
+     "sign": 0.10099324121156036,
+     "exponent": 0.031227815199961036,
+     "mantissa": 0.04829273459391371
+    }
+   }
+  },
+  "mxu0.push_fp8": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpush.acc.fp8.mxu0": {
+     "0": 3.2382377702518065e-10
+    }
+   },
+   "data": {
+    "vmatpush.acc.fp8.mxu0": {
+     "intercept": 0.7961379347215403,
+     "sign": 0.13455120673854337,
+     "exponent": 0.04160417240358878,
+     "mantissa": 0.06433941161174955
+    }
+   }
+  },
+  "mxu0.push_weight": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpush.weight.mxu0": {
+     "0": 3.010571456449362e-10
+    }
+   },
+   "data": {
+    "vmatpush.weight.mxu0": {
+     "intercept": 0.10066128668676658,
+     "sign": 0.5935734486830501,
+     "exponent": 0.18353705397224235,
+     "mantissa": 0.28383369694212146
+    }
+   }
+  },
+  "mxu1.compute": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatmul.acc.mxu1": {
+     "0": 9.667556595772393e-09
+    },
+    "vmatmul.mxu1": {
+     "0": 8.988317662444633e-09
+    }
+   },
+   "joules_per_cycle": {
+    "vmatmul.acc.mxu1": {
+     "0": 2.313134468058708e-11
+    },
+    "vmatmul.mxu1": {
+     "0": 2.313134468058708e-11
+    }
+   },
+   "data": {
+    "vmatmul.acc.mxu1": {
+     "intercept": 0.21654811087543285,
+     "sign": 0.5097631502272285,
+     "exponent": 0.15762232462367687,
+     "mantissa": 0.24375746559229136
+    },
+    "vmatmul.mxu1": {
+     "intercept": 0.18793607324997325,
+     "sign": 0.5359711290269221,
+     "exponent": 0.16572601462216804,
+     "mantissa": 0.2562895414939374
+    }
+   }
+  },
+  "mxu1.pop_bf16": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpop.bf16.acc.mxu1": {
+     "0": 4.891622660433597e-10
+    }
+   },
+   "data": {
+    "vmatpop.bf16.acc.mxu1": {
+     "intercept": 0.8959538904372827,
+     "sign": 0.039640333358863133,
+     "exponent": 0.012257067797262976,
+     "mantissa": 0.01895513081022607
+    }
+   }
+  },
+  "mxu1.pop_fp8": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpop.fp8.acc.mxu1": {
+     "0": 5.083601745034109e-10
+    }
+   },
+   "data": {
+    "vmatpop.fp8.acc.mxu1": {
+     "intercept": 0.8575727434726632,
+     "sign": 0.05426309500528426,
+     "exponent": 0.016778527777450713,
+     "mantissa": 0.02594741206339812
+    }
+   }
+  },
+  "mxu1.push_bf16": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpush.acc.bf16.mxu1": {
+     "0": 3.661169379606771e-10
+    }
+   },
+   "data": {
+    "vmatpush.acc.bf16.mxu1": {
+     "intercept": 0.7336906314033738,
+     "sign": 0.1014985686116448,
+     "exponent": 0.031384065959675314,
+     "mantissa": 0.04853437098187941
+    }
+   }
+  },
+  "mxu1.push_fp8": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpush.acc.fp8.mxu1": {
+     "0": 3.2396034667063024e-10
+    }
+   },
+   "data": {
+    "vmatpush.acc.fp8.mxu1": {
+     "intercept": 0.7961265687599036,
+     "sign": 0.1345587083983145,
+     "exponent": 0.04160649196915787,
+     "mantissa": 0.0643429987395612
+    }
+   }
+  },
+  "mxu1.push_weight": {
+   "by": "mnemonic",
+   "joules": {
+    "vmatpush.weight.mxu1": {
+     "0": 2.680666886725254e-10
+    }
+   },
+   "data": {
+    "vmatpush.weight.mxu1": {
+     "intercept": 0.11031977692491353,
+     "sign": 0.5871987388269521,
+     "exponent": 0.1815659491839269,
+     "mantissa": 0.28078545165856966
+    }
+   }
+  },
+  "vpu.compute": {
+   "by": "mnemonic",
+   "joules": {
+    "vadd.bf16": {
+     "0": 7.102682879167755e-10
+    },
+    "vexp.bf16": {
+     "0": 1.040319491915813e-09
+    },
+    "vli.all": {
+     "0": 2.5586711356944174e-11
+    },
+    "vmov": {
+     "0": 2.1823587486387114e-10
+    },
+    "vmul.bf16": {
+     "0": 5.026501907452992e-10
+    },
+    "vpack.bf16.fp8": {
+     "0": 2.1185460591931353e-10
+    },
+    "vrecip.bf16": {
+     "0": 2.860855808553715e-10
+    },
+    "vredmax.bf16": {
+     "0": 3.161816090192457e-10
+    },
+    "vredsum.row.bf16": {
+     "0": 6.887427060764736e-10
+    },
+    "vunpack.fp8.bf16": {
+     "0": 3.2210563466089517e-10
+    },
+    "vcos.bf16": {
+     "0": 1.2419583646074842e-09
+    },
+    "vcube.bf16": {
+     "0": 8.021599609918325e-10
+    },
+    "vexp2.bf16": {
+     "0": 1.261750529780512e-09
+    },
+    "vli.col": {
+     "0": 2.5586711356944174e-11
+    },
+    "vli.one": {
+     "0": 2.5586711356944174e-11
+    },
+    "vli.row": {
+     "0": 2.5586711356944174e-11
+    },
+    "vlog2.bf16": {
+     "0": 4.267685615434084e-10
+    },
+    "vmaximum.bf16": {
+     "0": 2.895428830104168e-10
+    },
+    "vminimum.bf16": {
+     "0": 2.920993710119329e-10
+    },
+    "vredmax.row.bf16": {
+     "0": 1.5652303957669357e-10
+    },
+    "vredmin.bf16": {
+     "0": 3.161816090192457e-10
+    },
+    "vredmin.row.bf16": {
+     "0": 1.5429642099472796e-10
+    },
+    "vredsum.bf16": {
+     "0": 1.683158713256225e-09
+    },
+    "vrelu.bf16": {
+     "0": 1.5726524577068206e-10
+    },
+    "vsin.bf16": {
+     "0": 1.2419583646074842e-09
+    },
+    "vsqrt.bf16": {
+     "0": 7.442678778607268e-10
+    },
+    "vsquare.bf16": {
+     "0": 7.986963320865527e-10
+    },
+    "vsub.bf16": {
+     "0": 7.102682879167755e-10
+    },
+    "vtanh.bf16": {
+     "0": 1.083621043223263e-09
+    }
+   },
+   "data": {
+    "vadd.bf16": {
+     "intercept": 0.16678731884339282,
+     "sign": 0.31756259620953414,
+     "exponent": 0.0981925716006829,
+     "mantissa": 0.15185141096299187
+    },
+    "vmul.bf16": {
+     "intercept": 0.2572474753049728,
+     "sign": 0.2830854899566822,
+     "exponent": 0.08753200966824497,
+     "mantissa": 0.13536522117582267
+    },
+    "vredsum.row.bf16": {
+     "intercept": 0.2892469049095239,
+     "sign": 0.2708895378639469,
+     "exponent": 0.08376093614321863,
+     "mantissa": 0.12953338658502303
+    },
+    "vredmax.bf16": {
+     "intercept": 0.32863360527078045,
+     "sign": 0.25587807307744703,
+     "exponent": 0.0791192864386453,
+     "mantissa": 0.12235523608600389
+    },
+    "vexp.bf16": {
+     "intercept": 0.2895500725239081,
+     "sign": 0.27077399150119014,
+     "exponent": 0.08372520840124391,
+     "mantissa": 0.12947813486953233
+    },
+    "vrecip.bf16": {
+     "intercept": 0.31929647874628475,
+     "sign": 0.25943673487810487,
+     "exponent": 0.08021964950984638,
+     "mantissa": 0.1240569094632219
+    },
+    "vmov": {
+     "intercept": 0.3582298855779943,
+     "sign": 0.24459803398891874,
+     "exponent": 0.07563141960835906,
+     "mantissa": 0.11696137083941635
+    },
+    "vpack.bf16.fp8": {
+     "intercept": 0.3296106243207976,
+     "sign": 0.25550570151723634,
+     "exponent": 0.07900414655276303,
+     "mantissa": 0.12217717624049497
+    },
+    "vunpack.fp8.bf16": {
+     "intercept": 0.3369008161211306,
+     "sign": 0.43765275926335995,
+     "exponent": 0.1353252883467694,
+     "mantissa": 0.20927587127464276
+    },
+    "*": {
+     "intercept": 0.31929647874628475,
+     "sign": 0.27077399150119014,
+     "exponent": 0.08372520840124391,
+     "mantissa": 0.12947813486953233
+    },
+    "vsub.bf16": {
+     "intercept": 0.16678731884339282,
+     "sign": 0.31756259620953414,
+     "exponent": 0.0981925716006829,
+     "mantissa": 0.15185141096299187
+    },
+    "vredmin.bf16": {
+     "intercept": 0.32863360527078045,
+     "sign": 0.25587807307744703,
+     "exponent": 0.0791192864386453,
+     "mantissa": 0.12235523608600389
+    }
+   }
+  }
+ },
+ "quality": {
+  "programs_fitted": 296,
+  "programs_predicted": 374,
+  "estimated_vpu_costs": {
+   "vcos.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vcube.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vexp2.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vli.col": {
+    "from": "gate cost of vli.all"
+   },
+   "vli.one": {
+    "from": "gate cost of vli.all"
+   },
+   "vli.row": {
+    "from": "gate cost of vli.all"
+   },
+   "vlog2.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vmaximum.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vminimum.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vredmax.row.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vredmin.bf16": {
+    "from": "gate cost of vredmax.bf16"
+   },
+   "vredmin.row.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vredsum.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vrelu.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vsin.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vsqrt.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vsquare.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   },
+   "vsub.bf16": {
+    "from": "gate cost of vadd.bf16"
+   },
+   "vtanh.bf16": {
+    "from": "RTL x 0.825 (median gate/RTL over 10 gate-measured VPU ops)"
+   }
+  },
+  "shared_coefficients": {
+   "scalar": [
+    [
+     [
+      "scalar.execute",
+      "csrrs"
+     ],
+     [
+      "scalar.execute",
+      "sub"
+     ]
+    ]
+   ],
+   "mreg": [
+    [
+     [
+      "mrf.read",
+      "xlu"
+     ],
+     [
+      "mrf.write",
+      "xlu"
+     ]
+    ]
+   ]
+  },
+  "data_models": {
+   "mxu0.compute|vmatmul.acc.mxu0": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 1.0057216566451783,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.008961765969067,
+      "model": 1.0144526203131357
+     },
+     "zeros": {
+      "measured": 0.6559371273617319,
+      "model": 0.6561679296628432
+     }
+    }
+   },
+   "mxu0.compute|vmatmul.mxu0": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 1.0177719919072286,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.0007002078887322,
+      "model": 1.017614645013274
+     },
+     "zeros": {
+      "measured": 0.6517106407849568,
+      "model": 0.6525681955676428
+     }
+    }
+   },
+   "mxu0.pop_bf16|vmatpop.bf16.acc.mxu0": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9933501910433208,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.0358099373396163,
+      "model": 1.0306665201151066
+     },
+     "zeros": {
+      "measured": 0.8967987619653675,
+      "model": 0.8952923702331976
+     }
+    }
+   },
+   "mxu0.pop_fp8|vmatpop.fp8.acc.mxu0": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9908055879586538,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.0489847069082037,
+      "model": 1.0418731195572315
+     },
+     "zeros": {
+      "measured": 0.8591114316753632,
+      "model": 0.8570286069849885
+     }
+    }
+   },
+   "mxu0.push_bf16|vmatpush.acc.bf16.mxu0": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9874171528284292,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.0863705402208252,
+      "model": 1.0766096691189568
+     },
+     "zeros": {
+      "measured": 0.7378384726817379,
+      "model": 0.7350164966120346
+     }
+    }
+   },
+   "mxu0.push_fp8|vmatpush.acc.fp8.mxu0": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9519672751704896,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.0560507142141442,
+      "model": 1.0103357201780072
+     },
+     "zeros": {
+      "measured": 0.7984556655149146,
+      "model": 0.7961379347215403
+     }
+    }
+   },
+   "mxu0.push_weight|vmatpush.weight.mxu0": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9680817271016094,
+      "model": 0.9999999999999999
+     },
+     "wide": {
+      "measured": 1.0759742063750197,
+      "model": 1.0455960910302653
+     },
+     "zeros": {
+      "measured": 0.10220144424040305,
+      "model": 0.10066128668676658
+     }
+    }
+   },
+   "mxu1.compute|vmatmul.acc.mxu1": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9937900460055681,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.0388910327020444,
+      "model": 1.032931578127727
+     },
+     "zeros": {
+      "measured": 0.2167986102955466,
+      "model": 0.21654811087543285
+     }
+    }
+   },
+   "mxu1.compute|vmatmul.mxu1": {
+    "fit": "free",
+    "classes": {
+     "actpos": {
+      "measured": 0.735597296228269,
+      "model": 0.7355972962282691
+     },
+     "narrow": {
+      "measured": 0.9999999999999998,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.041171296396303,
+      "model": 1.041171296396303
+     },
+     "zeros": {
+      "measured": 0.18793607324997308,
+      "model": 0.18793607324997325
+     }
+    }
+   },
+   "mxu1.pop_bf16|vmatpop.bf16.acc.mxu1": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9935034041951337,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.0354976873503943,
+      "model": 1.030472775660282
+     },
+     "zeros": {
+      "measured": 0.8974255745520378,
+      "model": 0.8959538904372827
+     }
+    }
+   },
+   "mxu1.pop_fp8|vmatpop.fp8.acc.mxu1": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.990572832573368,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.049005370455441,
+      "model": 1.0417137541644534
+     },
+     "zeros": {
+      "measured": 0.8597082946083084,
+      "model": 0.8575727434726632
+     }
+    }
+   },
+   "mxu1.push_bf16|vmatpush.acc.bf16.mxu1": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9870538124346011,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.0870357159938067,
+      "model": 1.0769929914527367
+     },
+     "zeros": {
+      "measured": 0.7365940944277026,
+      "model": 0.7336906314033738
+     }
+    }
+   },
+   "mxu1.push_fp8|vmatpush.acc.fp8.mxu1": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9519645971925784,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.056053839220587,
+      "model": 1.0103362964274378
+     },
+     "zeros": {
+      "measured": 0.7984444287741764,
+      "model": 0.7961265687599036
+     }
+    }
+   },
+   "mxu1.push_weight|vmatpush.weight.mxu1": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9580172446391452,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.085063364391749,
+      "model": 1.045106409674849
+     },
+     "zeros": {
+      "measured": 0.11234557756886875,
+      "model": 0.11031977692491353
+     }
+    }
+   },
+   "vpu.compute|vadd.bf16": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 1.0298733677737746,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.217717407382068,
+      "model": 1.2408910252638226
+     },
+     "zeros": {
+      "measured": 0.1600875689513734,
+      "model": 0.16678731884339282
+     }
+    }
+   },
+   "vpu.compute|vexp.bf16": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 1.118325750607604,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.113610314254728,
+      "model": 1.2053989519107633
+     },
+     "zeros": {
+      "measured": 0.26301295957233956,
+      "model": 0.2895500725239081
+     }
+    }
+   },
+   "vpu.compute|vmov": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9653440449618392,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.212426462738953,
+      "model": 1.1855428563955575
+     },
+     "zeros": {
+      "measured": 0.36600223427275924,
+      "model": 0.3582298855779943
+     }
+    }
+   },
+   "vpu.compute|vmul.bf16": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 1.0112096455664508,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.206042351251162,
+      "model": 1.2147379909565348
+     },
+     "zeros": {
+      "measured": 0.2547334694438946,
+      "model": 0.2572474753049728
+     }
+    }
+   },
+   "vpu.compute|vpack.bf16.fp8": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.986023105571644,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.2046592752328906,
+      "model": 1.1938170021718428
+     },
+     "zeros": {
+      "measured": 0.3327452456881063,
+      "model": 0.3296106243207976
+     }
+    }
+   },
+   "vpu.compute|vrecip.bf16": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 1.0256068103975122,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.176935007599921,
+      "model": 1.196798936026613
+     },
+     "zeros": {
+      "measured": 0.31355359677546446,
+      "model": 0.31929647874628475
+     }
+    }
+   },
+   "vpu.compute|vredmax.bf16": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9845007370882455,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.2061226866448072,
+      "model": 1.194099469212952
+     },
+     "zeros": {
+      "measured": 0.33210965075067994,
+      "model": 0.32863360527078045
+     }
+    }
+   },
+   "vpu.compute|vredsum.row.bf16": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 1.0235045711678668,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.1872534391431289,
+      "model": 1.2054866010297787
+     },
+     "zeros": {
+      "measured": 0.283975495628307,
+      "model": 0.2892469049095239
+     }
+    }
+   },
+   "vpu.compute|vunpack.fp8.bf16": {
+    "fit": "per-bit ratio fixed",
+    "classes": {
+     "narrow": {
+      "measured": 0.9374575606007923,
+      "model": 1.0
+     },
+     "wide": {
+      "measured": 1.0931434161785316,
+      "model": 1.0336188471625427
+     },
+     "zeros": {
+      "measured": 0.3399186865043495,
+      "model": 0.3369008161211306
+     }
+    }
+   }
+  },
+  "data_models_per_bit_ratio": {
+   "sign": 2.0913,
+   "exponent": 0.6466,
+   "mantissa": 1.0
+  }
+ }
+}

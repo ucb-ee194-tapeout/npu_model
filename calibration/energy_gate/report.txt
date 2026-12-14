@@ -1,0 +1,103 @@
+Background power (mW)
+unit         P
+------  ------
+scalar  0.1017
+imem    2.6795
+lsu     0.0224
+dma     0.2336
+xlu     0.0034
+mreg    2.6772
+vmem    1.1374
+mxu0    1.4245
+mxu1    2.494
+vpu     0.2351
+
+MXU compute: cost per op and per array cycle (pJ)
+  mxu0: cycles 143.1, vmatmul.acc.mxu0 7958.7, vmatmul.mxu0 7643.0
+  mxu1: cycles 23.1, vmatmul.acc.mxu1 9667.6, vmatmul.mxu1 8988.3
+
+Model dynamic energy vs measured above background: median / worst, per family
+family                 mxu0              mxu1              vpu                mreg              vmem             sum
+---------------------  ----------------  ----------------  -----------------  ----------------  ---------------  ----------------
+additivity/pair        +0.0% / -0.2%     +0.1% / +0.1%                        -0.4% / -2.3%                      +0.0% / -0.3%
+additivity/single      -0.1% / -9.4%     -2.3% / -7.7%                        +0.6% / -3.0%                      -1.8% / -64.6%
+background/delay                                                                                                 +4.5% / +48.3%
+background/dma.wait                                                                             +0.0% / +0.2%    +9.3% / +10.7%
+background/scalar                                                                                                +0.3% / +0.3%
+data/narrow            +0.4% / +1.5%     +0.0% / +1.1%     +0.2% / +1.0%      -0.6% / -4.8%     -9.1% / -18.2%   +0.1% / -14.5%
+data/wide              -5.6% / -10.1%    -5.6% / -11.9%    -15.5% / -20.0%    -2.9% / -8.4%     -12.8% / -19.2%  -5.8% / -16.1%
+data/zeros             +33.6% / +856.5%  +33.9% / +751.9%  +228.7% / +542.5%  +11.4% / +255.3%  +1.4% / +18.3%   +30.9% / +382.6%
+independence/dense     +0.5% / +1.9%     +0.6% / +4.3%     +1.3% / +16.0%     -0.1% / +8.2%     +5.9% / +11.9%   +0.1% / +8.8%
+independence/isolated  -0.2% / -4.4%     -0.1% / -0.9%     -0.6% / -2.6%      -0.4% / +8.2%     +5.9% / +11.9%   -0.2% / +8.6%
+independence/long      -0.2% / -4.3%     -0.1% / -0.8%     -1.3% / -10.3%     -0.4% / +8.2%     +5.9% / +11.9%   +0.0% / +9.1%
+scalar: columns share one cost (data can't separate them): [('scalar.execute', 'csrrs'), ('scalar.execute', 'sub')]
+mreg: columns share one cost (data can't separate them): [('mrf.read', 'xlu'), ('mrf.write', 'xlu')]
+
+Data models: factor = intercept + sum(coefficient x flips per element), 1 on narrow data
+op                                       intercept    sign    exponent    mantissa  class: measured/model                                             fit
+-------------------------------------  -----------  ------  ----------  ----------  ----------------------------------------------------------------  -------------------
+mxu0.compute|vmatmul.acc.mxu0                0.656  0.2237      0.0692      0.107   narrow 1.01/1.00 wide 1.01/1.01 zeros 0.66/0.66                   per-bit ratio fixed
+mxu0.compute|vmatmul.mxu0                    0.653  0.2293      0.0709      0.1097  narrow 1.02/1.00 wide 1.00/1.02 zeros 0.65/0.65                   per-bit ratio fixed
+mxu0.pop_bf16|vmatpop.bf16.acc.mxu0          0.895  0.0399      0.0123      0.0191  narrow 0.99/1.00 wide 1.04/1.03 zeros 0.90/0.90                   per-bit ratio fixed
+mxu0.pop_fp8|vmatpop.fp8.acc.mxu0            0.857  0.0545      0.0168      0.026   narrow 0.99/1.00 wide 1.05/1.04 zeros 0.86/0.86                   per-bit ratio fixed
+mxu0.push_bf16|vmatpush.acc.bf16.mxu0        0.735  0.101       0.0312      0.0483  narrow 0.99/1.00 wide 1.09/1.08 zeros 0.74/0.74                   per-bit ratio fixed
+mxu0.push_fp8|vmatpush.acc.fp8.mxu0          0.796  0.1346      0.0416      0.0643  narrow 0.95/1.00 wide 1.06/1.01 zeros 0.80/0.80                   per-bit ratio fixed
+mxu0.push_weight|vmatpush.weight.mxu0        0.101  0.5936      0.1835      0.2838  narrow 0.97/1.00 wide 1.08/1.05 zeros 0.10/0.10                   per-bit ratio fixed
+mxu1.compute|vmatmul.acc.mxu1                0.217  0.5098      0.1576      0.2438  narrow 0.99/1.00 wide 1.04/1.03 zeros 0.22/0.22                   per-bit ratio fixed
+mxu1.compute|vmatmul.mxu1                    0.188  0.536       0.1657      0.2563  actpos 0.74/0.74 narrow 1.00/1.00 wide 1.04/1.04 zeros 0.19/0.19  free
+mxu1.pop_bf16|vmatpop.bf16.acc.mxu1          0.896  0.0396      0.0123      0.019   narrow 0.99/1.00 wide 1.04/1.03 zeros 0.90/0.90                   per-bit ratio fixed
+mxu1.pop_fp8|vmatpop.fp8.acc.mxu1            0.858  0.0543      0.0168      0.0259  narrow 0.99/1.00 wide 1.05/1.04 zeros 0.86/0.86                   per-bit ratio fixed
+mxu1.push_bf16|vmatpush.acc.bf16.mxu1        0.734  0.1015      0.0314      0.0485  narrow 0.99/1.00 wide 1.09/1.08 zeros 0.74/0.73                   per-bit ratio fixed
+mxu1.push_fp8|vmatpush.acc.fp8.mxu1          0.796  0.1346      0.0416      0.0643  narrow 0.95/1.00 wide 1.06/1.01 zeros 0.80/0.80                   per-bit ratio fixed
+mxu1.push_weight|vmatpush.weight.mxu1        0.11   0.5872      0.1816      0.2808  narrow 0.96/1.00 wide 1.09/1.05 zeros 0.11/0.11                   per-bit ratio fixed
+vpu.compute|vadd.bf16                        0.167  0.3176      0.0982      0.1519  narrow 1.03/1.00 wide 1.22/1.24 zeros 0.16/0.17                   per-bit ratio fixed
+vpu.compute|vexp.bf16                        0.29   0.2708      0.0837      0.1295  narrow 1.12/1.00 wide 1.11/1.21 zeros 0.26/0.29                   per-bit ratio fixed
+vpu.compute|vmov                             0.358  0.2446      0.0756      0.117   narrow 0.97/1.00 wide 1.21/1.19 zeros 0.37/0.36                   per-bit ratio fixed
+vpu.compute|vmul.bf16                        0.257  0.2831      0.0875      0.1354  narrow 1.01/1.00 wide 1.21/1.21 zeros 0.25/0.26                   per-bit ratio fixed
+vpu.compute|vpack.bf16.fp8                   0.33   0.2555      0.079       0.1222  narrow 0.99/1.00 wide 1.20/1.19 zeros 0.33/0.33                   per-bit ratio fixed
+vpu.compute|vrecip.bf16                      0.319  0.2594      0.0802      0.1241  narrow 1.03/1.00 wide 1.18/1.20 zeros 0.31/0.32                   per-bit ratio fixed
+vpu.compute|vredmax.bf16                     0.329  0.2559      0.0791      0.1224  narrow 0.98/1.00 wide 1.21/1.19 zeros 0.33/0.33                   per-bit ratio fixed
+vpu.compute|vredsum.row.bf16                 0.289  0.2709      0.0838      0.1295  narrow 1.02/1.00 wide 1.19/1.21 zeros 0.28/0.29                   per-bit ratio fixed
+vpu.compute|vunpack.fp8.bf16                 0.337  0.4377      0.1353      0.2093  narrow 0.94/1.00 wide 1.09/1.03 zeros 0.34/0.34                   per-bit ratio fixed
+per-bit cost ratio (mantissa = 1): {'sign': 2.09, 'exponent': 0.65, 'mantissa': 1.0}
+
+Predictions for 45 data programs with no result yet: pending_predictions.csv (the unit's energy per op above background)
+program                                       unit      x narrow    pJ per op
+--------------------------------------------  ------  ----------  -----------
+data__vmatpush_weight_mxu0__r16__actpos_s1    mxu0        0.7072        210.8
+data__vmatpush_acc_fp8_mxu0__r16__actpos_s1   mxu0        0.9336        302.9
+data__vmatpush_acc_bf16_mxu0__r16__actpos_s1  mxu0        0.9515        347.7
+data__vmatmul_acc_mxu0__r16__actpos_s1        mxu0        0.8863      18913.6
+data__vmatmul_mxu0__r16__actpos_s1            mxu0        0.8869      18670.9
+data__vmatpop_fp8_acc_mxu0__r16__actpos_s1    mxu0        0.9735        495.3
+data__vmatpop_bf16_acc_mxu0__r16__actpos_s1   mxu0        0.9806        478.9
+data__vmatpush_weight_mxu1__r16__actpos_s1    mxu1        0.7103        190.5
+data__vmatpush_acc_fp8_mxu1__r16__actpos_s1   mxu1        0.9336        302.9
+data__vmatpush_acc_bf16_mxu1__r16__actpos_s1  mxu1        0.9512        348.6
+data__vmatmul_acc_mxu1__r16__actpos_s1        mxu1        0.7409       7704
+data__vmatpop_fp8_acc_mxu1__r16__actpos_s1    mxu1        0.9736        495.2
+data__vmatpop_bf16_acc_mxu1__r16__actpos_s1   mxu1        0.9807        478.6
+data__vadd_bf16__r16__actpos_s1               vpu         0.8474        602.5
+data__vmul_bf16__r16__actpos_s1               vpu         0.8639        432.4
+data__vredsum_row_bf16__r16__actpos_s1        vpu         0.8698        596.3
+data__vredmax_bf16__r16__actpos_s1            vpu         0.877         276.9
+data__vexp_bf16__r16__actpos_s1               vpu         0.8699        902.6
+data__vrecip_bf16__r16__actpos_s1             vpu         0.8753        249.2
+data__vmov__r16__actpos_s1                    vpu         0.8824        191.3
+data__vpack_bf16_fp8__r16__actpos_s1          vpu         0.8772        184.9
+data__vunpack_fp8_bf16__r16__actpos_s1        vpu         0.7841        252.4
+
+Kernel build/long_kernels/attention_tile32.S: dynamic energy of one loop repetition (uJ)
+unit      gate    no data term  error      data term  error    old RTL model
+------  ------  --------------  -------  -----------  -------  ---------------
+scalar  0.0027          0.0014  -46.6%        0.0014  -46.6%   +30.6%
+imem    0.0127          0.0126  -0.6%         0.0126  -0.6%    -77.3%
+lsu     0.009           0.0088  -2.5%         0.0088  -2.5%    +35.4%
+dma     0.0023          0.0027  +19.4%        0.0027  +19.4%   -22.8%
+xlu     0               0       -53.3%        0       -53.3%   -54.9%
+mreg    1.388           1.4188  +2.2%         1.4188  +2.2%    +16.4%
+vmem    0.2546          0.2528  -0.7%         0.2528  -0.7%    +25.9%
+mxu0    2.63            2.5804  -1.9%         2.5926  -1.4%    +19.8%
+mxu1    1.034           1.3511  +30.7%        1.1164  +8.0%    +137.1%
+vpu     0.4338          0.5632  +29.8%        0.461   +6.3%    +84.2%
+sum     5.7671          6.1918  +7.4%         5.8671  +1.7%    +44.9%

@@ -100,6 +100,8 @@ class HardwareConfig:
 
     clock_period_seconds: float = 1.0
     energy_op_models: dict = {}
+    energy_background_power_w: dict = {}
+    """Unit (``npu_model.energy.UNITS``) -> watts drawn every cycle; see ``EnergyParameters``."""
 
 
 def scaled_arch_state(arch: ArchStateConfig, tile: int) -> ArchStateConfig:
@@ -132,7 +134,7 @@ def scaled_config(base: type[HardwareConfig] | HardwareConfig, tile: int, **over
 
     config = base() if isinstance(base, type) else copy.copy(base)
     # Never mutate the class-level objects other instances share.
-    for name in ("execution_units", "dma_memory_params", "energy_op_models"):
+    for name in ("execution_units", "dma_memory_params", "energy_op_models", "energy_background_power_w"):
         setattr(config, name, dict(getattr(config, name)))
     config.arch_state_config = scaled_arch_state(config.arch_state_config, tile)
     apply_overrides(config, overrides)

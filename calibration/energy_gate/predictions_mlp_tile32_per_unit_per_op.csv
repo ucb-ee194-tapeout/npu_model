@@ -1,0 +1,41 @@
+W_dram,window,unit,ops_counted,ops_per_window,unit_dynamic_nJ,pJ_per_op,matmuls_per_window,pJ_per_matmul
+seed2,token_tile,mxu0,mxu0 instructions,19.0,175.6337,9243.88,8.0,21954.2
+seed2,token_tile,mxu1,mxu1 instructions,49.0,182.1444,3717.23,16.0,11384.0
+seed2,token_tile,vpu,VPU instructions,9.0,5.171,574.56,,
+seed2,token_tile,mreg,"instructions that access the MRF (MXU, VPU, vload, vstore)",141.0,45.3388,321.55,,
+seed2,token_tile,vmem,vload + vstore + dma.load,64.0,61.0925,954.57,,
+seed2,token_tile,lsu,vload + vstore,64.0,2.185,34.14,,
+seed2,token_tile,imem,instructions fetched,253.0,0.812,3.21,,
+seed2,token_tile,scalar,scalar instructions (incl. delay),112.0,0.0633,0.56,,
+seed2,token_tile,dma,dma.load,0.0,0.0402,,,
+seed2,token_tile,xlu,vtrpose,0.0,0.0005,,,
+seed2,ffn_block_1,mxu0,mxu0 instructions,608.0,5620.6767,9244.53,256.0,21955.8
+seed2,ffn_block_1,mxu1,mxu1 instructions,1568.0,5831.579,3719.12,512.0,11389.8
+seed2,ffn_block_1,vpu,VPU instructions,288.0,165.5116,574.69,,
+seed2,ffn_block_1,mreg,"instructions that access the MRF (MXU, VPU, vload, vstore)",4512.0,1450.8417,321.55,,
+seed2,ffn_block_1,vmem,vload + vstore + dma.load,2054.0,1982.5842,965.23,,
+seed2,ffn_block_1,lsu,vload + vstore,2048.0,69.9215,34.14,,
+seed2,ffn_block_1,imem,instructions fetched,8136.0,26.1127,3.21,,
+seed2,ffn_block_1,scalar,scalar instructions (incl. delay),3612.0,2.084,0.58,,
+seed2,ffn_block_1,dma,dma.load,6.0,2.0716,345.27,,
+seed2,ffn_block_1,xlu,vtrpose,0.0,0.0149,,,
+zero,token_tile,mxu0,mxu0 instructions,19.0,173.2205,9116.87,8.0,21652.6
+zero,token_tile,mxu1,mxu1 instructions,49.0,107.5638,2195.18,16.0,6722.7
+zero,token_tile,vpu,VPU instructions,9.0,1.4892,165.47,,
+zero,token_tile,mreg,"instructions that access the MRF (MXU, VPU, vload, vstore)",141.0,45.3388,321.55,,
+zero,token_tile,vmem,vload + vstore + dma.load,64.0,61.0925,954.57,,
+zero,token_tile,lsu,vload + vstore,64.0,2.185,34.14,,
+zero,token_tile,imem,instructions fetched,253.0,0.812,3.21,,
+zero,token_tile,scalar,scalar instructions (incl. delay),112.0,0.0633,0.56,,
+zero,token_tile,dma,dma.load,0.0,0.0402,,,
+zero,token_tile,xlu,vtrpose,0.0,0.0005,,,
+zero,ffn_block_1,mxu0,mxu0 instructions,608.0,5543.4481,9117.51,256.0,21654.1
+zero,ffn_block_1,mxu1,mxu1 instructions,1568.0,3442.4728,2195.45,512.0,6723.6
+zero,ffn_block_1,vpu,VPU instructions,288.0,47.6551,165.47,,
+zero,ffn_block_1,mreg,"instructions that access the MRF (MXU, VPU, vload, vstore)",4512.0,1450.8417,321.55,,
+zero,ffn_block_1,vmem,vload + vstore + dma.load,2054.0,1982.5842,965.23,,
+zero,ffn_block_1,lsu,vload + vstore,2048.0,69.9215,34.14,,
+zero,ffn_block_1,imem,instructions fetched,8136.0,26.1127,3.21,,
+zero,ffn_block_1,scalar,scalar instructions (incl. delay),3612.0,2.084,0.58,,
+zero,ffn_block_1,dma,dma.load,6.0,2.0716,345.27,,
+zero,ffn_block_1,xlu,vtrpose,0.0,0.0149,,,

@@ -104,8 +104,6 @@ class VectorExecutionUnit(ExecutionUnit):
         return self.geometry.vpu_latency(uop.insn.mnemonic)
 
     def _accept(self, uop: Uop) -> None:
-        uop.energy_ops.record("vpu.compute", mnemonic=uop.insn.mnemonic,
-                              rows=self.arch_state.cfg.mrf_depth)
         insn = uop.insn
         name = insn.mnemonic
         # VectorFSM's done includes the final write in this cycle.
@@ -131,6 +129,10 @@ class VectorExecutionUnit(ExecutionUnit):
                 if source2 & 1:
                     raise RuntimeError("VPU pair-read secondary bank must be even")
                 reads.update({source2, source2 + 1})
+        energy = {"mnemonic": name, "rows": self.arch_state.cfg.mrf_depth}
+        if reads:
+            energy["flips"] = self._operand_flips(sorted(reads), "fp8" if name == "vunpack.fp8.bf16" else "bf16")
+        uop.energy_ops.record("vpu.compute", **energy)
         read_last = self.geometry.vpu_read_last(name)
         owner = f"{self.name}:{uop.id}:{name}"
         self.arch_state.conflict_checker.reserve_mreg(owner, frozenset(reads), writes)

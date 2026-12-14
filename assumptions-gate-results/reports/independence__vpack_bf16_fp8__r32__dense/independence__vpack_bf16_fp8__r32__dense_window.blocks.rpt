@@ -1,0 +1,55 @@
+Source: /bwrcq/C/anshmaroo/tapeout-chipyard/vlsi/assumptions-gate/runs/independence__vpack_bf16_fp8__r32__dense/reports/independence__vpack_bf16_fp8__r32__dense_window.hier.power.rpt
+Instance: /ChipTop
+Power Unit: mW
+  ---------------------------------------------------------------------
+  Block               Count     Cells         Total     Top%   Instance
+  ---------------------------------------------------------------------
+  total                   1   2008475   5.60108e+01  100.00%   /ChipTop
+  shuttle_tile            1    454604   3.27606e+01   58.49%   /ChipTop/system/tile_prci_domain
+  atlas_tile              1   1496735   1.25590e+01   22.42%   /ChipTop/system/domain/atlasTile
+  scalar                  1      6327   1.07622e-01    0.19%   /ChipTop/system/domain/atlasTile/core/scalar
+  lsu                     1      1216   2.23912e-02    0.04%   /ChipTop/system/domain/atlasTile/core/lsu
+  dma                     1     61414   2.34239e-01    0.42%   /ChipTop/system/domain/atlasTile/core/dma
+  xlu                     1     14810   3.40118e-03    0.01%   /ChipTop/system/domain/atlasTile/core/xlu
+  mreg                    1    107464   3.79733e+00    6.78%   /ChipTop/system/domain/atlasTile/core/mreg
+  imem                    1      2207   2.68991e+00    4.80%   /ChipTop/system/domain/atlasTile/core/imem
+  vmem                    1     12297   1.13810e+00    2.03%   /ChipTop/system/domain/atlasTile/core/vmem
+  mxu0                    1    538028   1.42353e+00    2.54%   /ChipTop/system/domain/atlasTile/core/mxu0
+  mxu0_array              1    510140   9.97406e-01    1.78%   /ChipTop/system/domain/atlasTile/core/mxu0/core
+  mxu0_wbuf               1     17568   6.38486e-02    0.11%   /ChipTop/system/domain/atlasTile/core/mxu0/wbuf
+  mxu0_pe(sum)         1024    474225   9.84058e-01    1.76%   system/domain/atlasTile/core/mxu0/core/peMesh/pe_*
+  mxu0_pe(mean)        1024       463   9.60994e-04    0.00%   system/domain/atlasTile/core/mxu0/core/peMesh/pe_*
+  mxu0_pe(min)            1       464   7.97527e-04    0.00%   /ChipTop/system/domain/atlasTile/core/mxu0/core/peMesh/pe_6_2
+  mxu0_pe(max)            1       532   1.34933e-03    0.00%   /ChipTop/system/domain/atlasTile/core/mxu0/core/peMesh/pe_0_0
+  mxu1                    1    522042   2.49326e+00    4.45%   /ChipTop/system/domain/atlasTile/core/mxu1
+  mxu1_array              1    493874   2.07218e+00    3.70%   /ChipTop/system/domain/atlasTile/core/mxu1/core
+  mxu1_wbuf               1     17581   6.38433e-02    0.11%   /ChipTop/system/domain/atlasTile/core/mxu1/wbuf
+  mxu1_lane(sum)         32    490238   2.05758e+00    3.67%   system/domain/atlasTile/core/mxu1/core/lane*
+  mxu1_lane(mean)        32     15319   6.42994e-02    0.11%   system/domain/atlasTile/core/mxu1/core/lane*
+  mxu1_lane(min)          1     15338   5.74395e-02    0.10%   /ChipTop/system/domain/atlasTile/core/mxu1/core/lane_6
+  mxu1_lane(max)          1     15700   7.21589e-02    0.13%   /ChipTop/system/domain/atlasTile/core/mxu1/core/lane_1
+  vpu                     1    226549   5.52682e-01    0.99%   /ChipTop/system/domain/atlasTile/core/vpu
+  vpu[addSubSum]          1     16375   3.75120e-02    0.07%   /ChipTop/system/domain/atlasTile/core/vpu/core/addSubSum
+  vpu[csum]               1     22296   4.44022e-02    0.08%   /ChipTop/system/domain/atlasTile/core/vpu/core/csum
+  vpu[exp]                1     18636   1.22404e-02    0.02%   /ChipTop/system/domain/atlasTile/core/vpu/core/exp
+  vpu[fp8pack]            1      1804   1.11470e-01    0.20%   /ChipTop/system/domain/atlasTile/core/vpu/core/fp8pack
+  vpu[fp8unpack]          1     16562   1.02030e-02    0.02%   /ChipTop/system/domain/atlasTile/core/vpu/core/fp8unpack
+  vpu[fsm]                1       554   1.02788e-02    0.02%   /ChipTop/system/domain/atlasTile/core/vpu/core/fsm
+  vpu[log2]               1      8945   7.67842e-04    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/log2
+  vpu[mov]                1       260   5.65250e-04    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/mov
+  vpu[mul]                1      8074   7.95532e-04    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/mul
+  vpu[pairMax]            1      1644   6.22270e-04    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/pairMax
+  vpu[pairMin]            1      1643   6.30327e-04    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/pairMin
+  vpu[rcp]                1      2908   6.09570e-04    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/rcp
+  vpu[relu]               1       500   5.81519e-04    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/relu
+  vpu[rowMaxHi]           1      1458   2.10383e-03    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/rowMaxHi
+  vpu[rowMaxLo]           1      1469   2.73977e-03    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/rowMaxLo
+  vpu[rowMinHi]           1      1306   1.64806e-03    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/rowMinHi
+  vpu[rowMinLo]           1      1317   1.81422e-03    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/rowMinLo
+  vpu[rowSumPair]         1     36332   5.62583e-02    0.10%   /ChipTop/system/domain/atlasTile/core/vpu/core/rowSumPair
+  vpu[sinCos]             1     19781   1.90070e-02    0.03%   /ChipTop/system/domain/atlasTile/core/vpu/core/sinCos
+  vpu[sqcb]               1      9145   2.26245e-03    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/sqcb
+  vpu[sqrt]               1     11379   5.07904e-03    0.01%   /ChipTop/system/domain/atlasTile/core/vpu/core/sqrt
+  vpu[tanh]               1     18671   1.47641e-02    0.03%   /ChipTop/system/domain/atlasTile/core/vpu/core/tanh
+  vpu[vli]                1        37   6.63457e-07    0.00%   /ChipTop/system/domain/atlasTile/core/vpu/core/vli
+  ---------------------------------------------------------------------

@@ -425,7 +425,7 @@ class DmaExecutionUnit(ExecutionUnit):
                 self.backend.issue(BeatRequest(self._next_source, address, head.is_store, cycle))
                 self._source_meta[self._next_source] = _BeatMeta(head, index, not head.is_store)
                 record.a = [self._next_source, address, head.is_store]
-                # Engine and TileLink side; the beat's VMEM line is a vmem.* op.
+                # The atlas DMA unit only, nothing outside the tile; the beat's VMEM line is a vmem.* op.
                 head.uop.energy_ops.record("dma.beat", direction="write" if head.is_store else "read",
                                            bytes=self.beat_bytes, index=index)
                 a_fire = True

@@ -1,0 +1,2 @@
+op,window_ns,Ewin_mxu1_pJ,source
+data__vmatmul_mxu1__r16__actpos_s1,1318,118528,"gate level, sim agent 2026-12-12: 7204 pJ per op above background x 16 + 3264 pJ background (their narrow_s1 accounting: (159600 - 16 x 9771) pJ). Only mxu1 reported."

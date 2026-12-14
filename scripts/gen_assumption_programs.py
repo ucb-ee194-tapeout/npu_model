@@ -37,6 +37,9 @@ Data classes (setup fills VMEM with xorshift32 words, ``(x & mask) + add``):
   (+-[2^-3, 2)). The old per-instruction set's data, and the base point here.
 * wide: BF16 sign, exponent 112..143 (+-[2^-15, 2^17)); E4M3 every encoding
   but NaN (mantissa LSB 0: zero, subnormals, up to +-448).
+* actpos: narrow with every sign bit cleared (the same seeds give the same
+  magnitudes). Separates the cost of sign flips, which narrow and wide share,
+  from the other bits: kernel intermediates after softmax or ReLU are positive.
 
 Programs reuse ``gen_energy_programs.py``'s register layout and instruction
 bodies, and its window markers: CSR_DBG1 <- start mcycle opens the window,
@@ -98,6 +101,8 @@ DATA = {
     "narrow": dict(base.FILL),
     "wide": {"bf16": (0x8FFF8FFF, 0x38003800), "bf16+": (0x0FFF0FFF, 0x38003800),
              "fp8": (0xFEFEFEFE, 0), "word": (0xFFFFFFFF, 0)},
+    "actpos": {"bf16": base.FILL["bf16+"], "bf16+": base.FILL["bf16+"],
+               "fp8": (base.FILL["fp8"][0] & 0x7F7F7F7F, base.FILL["fp8"][1]), "word": base.FILL["word"]},
 }
 
 VPU_SAMPLE = ("vadd.bf16", "vmul.bf16", "vredsum.row.bf16", "vredmax.bf16", "vexp.bf16",
@@ -299,7 +304,7 @@ def independence(L: base.Layout, long_gap: int, reps: tuple[int, ...], ops) -> l
 def data(L: base.Layout, reps: int, seeds: int, ops) -> list[Plan]:
     g, plans = L.g, []
     specs = {s.mnemonic: s for s in base.specs(L)}
-    classes = [("zeros", 1)] + [(c, s) for c in ("narrow", "wide") for s in range(1, seeds + 1)]
+    classes = [("zeros", 1)] + [(c, s) for c in ("narrow", "wide", "actpos") for s in range(1, seeds + 1)]
     for m in ops:
         spec, iso = specs[m], done(m, g)
         lines = spec_lines(spec, reps, 1)

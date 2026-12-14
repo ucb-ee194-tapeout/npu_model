@@ -20,7 +20,7 @@ from .config import HardwareConfig
 PORT_CHOICES = {
     "compute": ((0,),),
     "push_bf16": ((0, 1),),
-    "weight": ((1,), (0,)),
+    "push_weight": ((1,), (0,)),
     "push_fp8": ((1,), (0,)),
     "pop_fp8": ((2,),),
     "pop_bf16": ((2, 3),),
@@ -30,7 +30,7 @@ ports 0 and 1, write ports 2 and 3."""
 _PORTS_BUSY = {
     "compute": "compute issued while read port or in-flight tracker is busy",
     "push_bf16": "BF16 push issued while read ports are busy",
-    "weight": "push issued while read ports are busy",
+    "push_weight": "push issued while read ports are busy",
     "push_fp8": "push issued while read ports are busy",
     "pop_fp8": "pop issued while write ports are busy",
     "pop_bf16": "pop issued while write ports are busy",
@@ -83,6 +83,7 @@ class _MatrixExecutionUnit(ExecutionUnit):
         self._total_instructions = 0
         self._busy_cycles = 0
         self._last_compute: dict[int, int] = {}
+        self._last_compute_issue: int | None = None
 
     @property
     def in_flight(self) -> list[Uop]:
@@ -102,7 +103,7 @@ class _MatrixExecutionUnit(ExecutionUnit):
         if mnemonic.startswith("vmatmul"):
             return "compute"
         if mnemonic.startswith("vmatpush.weight"):
-            return "weight"
+            return "push_weight"
         if mnemonic.startswith("vmatpush"):
             return "push_bf16" if "bf16" in mnemonic else "push_fp8"
         return "pop_bf16" if "bf16" in mnemonic else "pop_fp8"
@@ -111,13 +112,36 @@ class _MatrixExecutionUnit(ExecutionUnit):
     def _push_path(kind: str) -> str | None:
         """Weight and accumulator pushes each write through one output mux,
         which writes a single push per cycle and drops the others' rows."""
-        return "weight" if kind == "weight" else "accumulator" if kind.startswith("push") else None
+        return "weight" if kind == "push_weight" else "accumulator" if kind.startswith("push") else None
+
+    def _streamed_flips(self, insn, kind: str) -> dict[str, float]:
+        """``operand_flips`` of the operand this command streams through the unit: a
+        matmul's activations (the weights stay put), a push's source registers, a pop's
+        accumulator."""
+        from ..energy import operand_flips
+
+        if kind.startswith("pop"):
+            acc = self.arch_state.acc[self.mxu][int(insn.vs2) & 1]
+            return operand_flips([acc.contiguous().view(torch.int16)], "bf16")
+        source = int(insn.vs1)
+        if kind == "push_bf16":
+            return self._operand_flips((source, source + 1), "bf16")
+        return self._operand_flips((source,), "fp8")
 
     def _accept(self, uop: Uop) -> None:
         assert uop.insn.exu == self.exu_type, "Instruction sent to wrong MXU"
         insn, kind = uop.insn, self._kind(uop.insn.mnemonic)
-        uop.energy_ops.record(f"{self.mxu}.{kind}", mnemonic=insn.mnemonic,
-                              rows=self.rows, columns=self.geometry.mxu_n)
+        params = {"mnemonic": insn.mnemonic, "rows": self.rows, "columns": self.geometry.mxu_n}
+        if kind == "compute":
+            # Array cycles this matmul adds to the unit's busy time: a matmul keeps the
+            # array busy for its latency, so one issued before the previous one drained
+            # adds only the gap between them (gate-level energy follows these cycles).
+            latency = self._execution_latency(uop)
+            last = self._last_compute_issue
+            params["cycles"] = latency if last is None else min(self.cycle - last, latency)
+            self._last_compute_issue = self.cycle
+        params["flips"] = self._streamed_flips(insn, kind)
+        uop.energy_ops.record(f"{self.mxu}.{kind}", **params)
         pop = kind.startswith("pop")
         acc = int(insn.vs2 if pop else insn.vd) & 1
         weight = int(insn.vs2 if kind == "compute" else insn.vd) & 1
@@ -125,7 +149,7 @@ class _MatrixExecutionUnit(ExecutionUnit):
         active = [op for op in self._ops if self.cycle - op.issued < self.geometry.mxu_port_cycles]
         compute = [op for op in self._ops if op.kind == "compute"]
         free = lambda port: not any(port in op.ports for op in active)
-        if kind != "weight" and any(op.acc == acc and self.cycle - op.issued <= self.compute_first for op in compute):
+        if kind != "push_weight" and any(op.acc == acc and self.cycle - op.issued <= self.compute_first for op in compute):
             raise RuntimeError(f"{self.mxu}: command issued before previous compute row-0 writeback")
         # Take the first choice whose ports are all free.
         ports = None
@@ -135,14 +159,14 @@ class _MatrixExecutionUnit(ExecutionUnit):
                 break
         if ports is None or (kind == "compute" and len(compute) >= self.inflight_depth):
             raise RuntimeError(f"{self.mxu}: {_PORTS_BUSY[kind]}")
-        if self.mxu == "mxu0" and kind == "weight":
+        if self.mxu == "mxu0" and kind == "push_weight":
             if weight in self._last_compute and self.cycle - self._last_compute[weight] <= self.geometry.mxu0_wslot_drain:
                 raise RuntimeError("mxu0: weight push issued before previous matmul on same slot drained")
         if self.mxu == "mxu1":
-            weight_pushes = [op for op in active if op.kind == "weight" and op.weight == weight]
-            acc_pushes = [op for op in self._ops if op.kind.startswith("push") and op.acc == acc
+            weight_pushes = [op for op in active if op.kind == "push_weight" and op.weight == weight]
+            acc_pushes = [op for op in self._ops if self._push_path(op.kind) == "accumulator" and op.acc == acc
                           and self.cycle - op.issued <= self.geometry.mxu1_acc_push_gate]
-            if kind == "weight" and (weight_pushes or any(op.kind == "compute" and op.weight == weight for op in active)):
+            if kind == "push_weight" and (weight_pushes or any(op.kind == "compute" and op.weight == weight for op in active)):
                 raise RuntimeError("mxu1: weight slot busy")
             if kind == "compute" and (weight_pushes or acc_pushes):
                 raise RuntimeError("mxu1: compute reads buffer with an active push")
@@ -164,7 +188,7 @@ class _MatrixExecutionUnit(ExecutionUnit):
         accumulator, weights = ("acc", self.mxu, acc), ("wb", self.mxu, weight)
         if pop:
             reads, writes = [accumulator], mregs
-        elif kind == "weight":
+        elif kind == "push_weight":
             reads, writes = mregs, [weights]
         elif kind == "compute":
             reads = mregs + [weights] + ([accumulator] if ".acc." in insn.mnemonic else [])
@@ -254,8 +278,9 @@ class _MatrixExecutionUnit(ExecutionUnit):
             if op.kind == "compute" and self.compute_first <= age < self.compute_first + self.rows:
                 compute_writes.append((op, age - self.compute_first))
             if 1 <= age <= self.rows:
-                if op.kind == "weight" and (weight_push is None or op.ports[0] > weight_push.ports[0]):
-                    weight_push = op
+                if op.kind == "push_weight":
+                    if weight_push is None or op.ports[0] > weight_push.ports[0]:
+                        weight_push = op
                 elif op.kind.startswith("push") and (acc_push is None or op.ports[0] > acc_push.ports[0]):
                     acc_push = op
                 elif op.kind.startswith("pop"):

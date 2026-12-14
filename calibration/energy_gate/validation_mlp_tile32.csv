@@ -1,0 +1,10 @@
+unit,ops_counted,ops_per_ffn_block,gate_dynamic_pJ_per_op,model_dynamic_pJ_per_op,dynamic_error,gate_total_pJ_per_op,model_total_pJ_per_op,total_error
+mxu0,vmatmul* on mxu0,256,22112,21956,-0.7%,23490,23343,-0.6%
+mxu1,vmatmul* on mxu1,512,8869,11390,+28.4%,10081,12604,+25.0%
+vpu,"vmul, vadd, vtanh, vcube",288,487,575,+18.0%,691,778,+12.6%
+mreg,all vector instructions,4512,309,322,+4.1%,456,469,+3.0%
+vmem,vload + vstore,2048,897,968,+7.9%,1035,1107,+6.9%
+lsu,vload + vstore,2048,31,34,+10.1%,34,37,+8.4%
+dma,dma.load,6,155,345,+122.8%,9873,10050,+1.8%
+imem,all instructions,8104,3,3,+7.4%,86,86,-0.4%
+atlas_tile,all instructions,8104,1689,1870,+10.7%,2030,2208,+8.8%

@@ -224,6 +224,11 @@ class Core(Module):
         state.in_delay_slot = False
         self.issued_uop = self.s1_uop
         self.s1_uop = None
+        # Issuing costs energy in every unit, whatever executes the instruction.
+        if insn.mnemonic == "delay":
+            self.issued_uop.energy_ops.record("issue", mnemonic="delay", cycles=int(insn.imm) & 0xFFF)
+        else:
+            self.issued_uop.energy_ops.record("issue", mnemonic=insn.mnemonic)
         target: ExecutionUnit | None = None
         if insn.mnemonic.startswith("dma.wait"):
             insn.exec(state)
